@@ -1,0 +1,125 @@
+---
+# TEMPORARY probe workflow, to be deleted once the macOS signals that tell an x86_64
+# Python under Rosetta 2 apart from an Intel Mac are measured.
+name: 🔍 Rosetta probe
+"on":
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/rosetta-probe.yaml
+      - extra_platforms/detection.py
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Supply-chain cooldown: same window as tests.yaml.
+env:
+  NPM_CONFIG_MIN_RELEASE_AGE: 7
+  UV_EXCLUDE_NEWER: "1 week"
+
+jobs:
+
+  probe:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            interpreters: macos-aarch64 macos-x86_64
+          - os: macos-26
+            interpreters: macos-aarch64 macos-x86_64
+          # Control: an x86_64 Python on Intel must never read as translated.
+          - os: macos-15-intel
+            interpreters: macos-x86_64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.6"
+      - name: Measure each interpreter
+        # `bash` sets pipefail, so a crash of the script is not hidden by `tee`.
+        shell: bash
+        env:
+          INTERPRETERS: ${{ matrix.interpreters }}
+        run: |
+          cat > "$RUNNER_TEMP/probe.py" <<'EOF'
+          import ctypes
+          import errno
+          import json
+          import os
+          import platform
+          import subprocess
+
+          from extra_platforms import current_architecture, machine_architecture
+
+          libc = ctypes.CDLL(None, use_errno=True)
+
+
+          def sysctl(name):
+              """An integer sysctl read through the C library."""
+              value = ctypes.c_int(0)
+              size = ctypes.c_size_t(ctypes.sizeof(value))
+              code = libc.sysctlbyname(
+                  name.encode(), ctypes.byref(value), ctypes.byref(size), None, ctypes.c_size_t(0)
+              )
+              if code:
+                  return errno.errorcode.get(ctypes.get_errno(), str(ctypes.get_errno()))
+              return value.value
+
+
+          def spawned(name):
+              """The same sysctl read through `/usr/sbin/sysctl`."""
+              run = subprocess.run(["/usr/sbin/sysctl", "-n", name], capture_output=True, text=True)
+              return run.stdout.strip() if not run.returncode else run.stderr.strip()
+
+
+          print(json.dumps({
+              "machine": platform.machine(),
+              "processor": platform.processor(),
+              "uname_machine": os.uname().machine,
+              "current_architecture": current_architecture().id,
+              "machine_architecture": machine_architecture().id,
+              "proc_translated": sysctl("sysctl.proc_translated"),
+              "proc_translated_spawned": spawned("sysctl.proc_translated"),
+              "hw_optional_arm64": sysctl("hw.optional.arm64"),
+              "hw_optional_arm64_spawned": spawned("hw.optional.arm64"),
+              "hw_cputype": sysctl("hw.cputype"),
+          }, indent=2))
+          EOF
+          sw_vers
+          uname -m
+          for interpreter in $INTERPRETERS; do
+            uv --no-progress python install "cpython-3.13-${interpreter}-none"
+            python="$(uv --no-progress python find "cpython-3.13-${interpreter}-none")"
+            echo "=== ${interpreter}: ${python}"
+            PYTHONPATH="$GITHUB_WORKSPACE" "$python" "$RUNNER_TEMP/probe.py" | tee "$RUNNER_TEMP/${interpreter}.json"
+          done
+
+      - name: Gate the translated interpreter
+        if: runner.arch == 'ARM64'
+        run: |
+          grep -q '"machine": "x86_64"' "$RUNNER_TEMP/macos-x86_64.json"
+          grep -q '"proc_translated": 1,' "$RUNNER_TEMP/macos-x86_64.json"
+          # The gap under measurement: the machine is ARM64.
+          grep -q '"machine_architecture": "x86_64"' "$RUNNER_TEMP/macos-x86_64.json"
+
+      - name: Gate the native interpreter
+        if: runner.arch == 'ARM64'
+        run: |
+          grep -q '"proc_translated": 0,' "$RUNNER_TEMP/macos-aarch64.json"
+          grep -q '"machine_architecture": "aarch64"' "$RUNNER_TEMP/macos-aarch64.json"
+
+      - name: Gate Intel against a false positive
+        if: runner.arch == 'X64'
+        run: |
+          grep -q '"machine": "x86_64"' "$RUNNER_TEMP/macos-x86_64.json"
+          if grep -q '"proc_translated": 1,' "$RUNNER_TEMP/macos-x86_64.json"; then exit 1; fi
