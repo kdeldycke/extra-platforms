@@ -74,7 +74,7 @@ from extra_platforms import (
     machine_architecture,
     shell_from_path,
 )
-from extra_platforms.pytest import skip_windows
+from extra_platforms.pytest import skip_windows, unless_macos
 
 
 @pytest.mark.parametrize(
@@ -267,6 +267,22 @@ def test_interpreter_and_machine_architectures(
     # Both architectures describe the host, so both report its machine.
     assert interpreter.info()["machine"] == machine
     assert native.info()["machine"] == machine
+
+
+@pytest.mark.parametrize(("translated", "native"), ((True, AARCH64), (False, X86_64)))
+def test_rosetta_machine_architecture(monkeypatch, fresh_caches, translated, native):
+    """Under Rosetta 2, macOS reports x86_64 to a process on an ARM machine."""
+    monkeypatch.setattr(detection_module.sys, "platform", "darwin")
+    monkeypatch.setattr(detection_module.platform, "machine", lambda: "x86_64")
+    monkeypatch.setattr(detection_module, "_rosetta_translated", lambda: translated)
+    assert current_architecture() is X86_64
+    assert machine_architecture() is native
+
+
+@unless_macos
+def test_rosetta_reads_native_process():
+    """macOS answers that a natively run interpreter is not translated."""
+    assert not detection_module._rosetta_translated()
 
 
 def test_architecture_width_follows_interpreter():

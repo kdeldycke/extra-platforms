@@ -388,6 +388,29 @@ def _interpreter_machine() -> str:
     return machine
 
 
+def _rosetta_translated() -> bool:
+    """Whether Rosetta 2 translates this macOS process.
+
+    The `sysctl.proc_translated` name reads `1` in a process Rosetta 2 translates,
+    and `0` in a native process on Apple Silicon. An Intel Mac has no such name,
+    so the call fails there. Measured with Python `3.13` on macOS `15.8.2` and
+    `26.7.2` on Apple Silicon, and on `15.7.9` on Intel.
+    """
+    # Deferred import: only an x86 interpreter on macOS needs ctypes.
+    import ctypes
+
+    value = ctypes.c_int(0)
+    size = ctypes.c_size_t(ctypes.sizeof(value))
+    status = ctypes.CDLL(None).sysctlbyname(
+        b"sysctl.proc_translated",
+        ctypes.byref(value),
+        ctypes.byref(size),
+        None,
+        ctypes.c_size_t(0),
+    )
+    return status == 0 and value.value == 1
+
+
 @cache
 def is_aarch64() -> bool:
     """Return {data}`True` if current architecture is {data}`~extra_platforms.AARCH64`.
@@ -2237,12 +2260,16 @@ def machine_architecture(strict: bool = False) -> Architecture:
     """Return the {class}`~extra_platforms.Architecture` of the machine.
 
     This is the architecture the operating system reports, from
-    {func}`platform.machine`. It differs from {func}`current_architecture` only on
-    a 64-bit ARM or x86 machine, for an interpreter that is narrower or emulated:
+    {func}`platform.machine`. Rosetta 2 is the exception: macOS reports the
+    translated architecture there, and this function returns
+    {data}`~extra_platforms.AARCH64`. It differs from
+    {func}`current_architecture` only on a 64-bit ARM or x86 machine, for an
+    interpreter that is narrower or emulated:
 
     - a 32-bit Python on a 64-bit Linux kernel, like the one of LG's webOS TVs,
     - a 32-bit Python on 64-bit Windows,
-    - an x64 Python emulated on Windows for ARM.
+    - an x64 Python emulated on Windows for ARM,
+    - an x86_64 Python under Rosetta 2 on an Apple Silicon Mac.
 
     Everywhere else, it returns {func}`current_architecture`, with the same
     `strict` behavior.
@@ -2253,16 +2280,13 @@ def machine_architecture(strict: bool = False) -> Architecture:
     runs a static 64-bit binary, but lacks the loader and libraries that a
     dynamically linked one needs.
     ```
-
-    ```{todo}
-    Read the CPU under Rosetta 2 on macOS, where `platform.machine` reports the
-    translated architecture, once a measured host shows how.
-    ```
     """
     machine = platform.machine().lower()
     if machine in _AARCH64_MACHINES:
         return AARCH64
     if machine in _X86_64_MACHINES:
+        if sys.platform == "darwin" and _rosetta_translated():
+            return AARCH64
         return X86_64
     # A call without arguments shares the cache entry of a plain
     # current_architecture() call, so an unrecognized machine logs one warning.

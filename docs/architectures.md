@@ -49,7 +49,7 @@ Architecture detection follows the Python interpreter. It reads {func}`platform.
 
 Some systems report a machine family instead of the instruction set. Solaris and illumos answer `i86pc` on 64-bit x86, which resolves to {data}`~X86_64`. On SPARC they answer `sun4u` or `sun4v`, which both resolve to {data}`~SPARC64`.
 
-Under a translation layer like Rosetta 2 or qemu user-mode emulation, {func}`platform.machine` itself reports the emulated architecture, not the CPU underneath. {func}`~current_architecture` and {func}`~machine_architecture` then both return the emulated architecture.
+Under a translation layer like Rosetta 2 or qemu user-mode emulation, {func}`platform.machine` itself reports the emulated architecture, not the CPU underneath, and {func}`~current_architecture` follows it. Under qemu, {func}`~machine_architecture` does too. Under Rosetta 2, it asks macOS whether the process is translated, and returns {data}`~AARCH64`.
 
 Unlike [shells](shells.md), architectures are mutually exclusive: at most one detection function returns `True` at any time. {func}`~is_arm` preserves that property while acting as a fallback: it only matches ARM machines not covered by the more precise {data}`~ARMV5TEL`, {data}`~ARMV6L`, {data}`~ARMV7L`, {data}`~ARMV8L` and {data}`~AARCH64` variants. {func}`~current_architecture` treats several simultaneous matches as a bug and raises `RuntimeError`.
 
@@ -63,6 +63,7 @@ Unlike [shells](shells.md), architectures are mutually exclusive: at most one de
 | 32-bit Python, 64-bit x86 kernel | `x86_64`                 | {data}`~I686`                 | {data}`~X86_64`               |
 | 32-bit Python, 64-bit Windows    | `AMD64`                  | {data}`~I686`                 | {data}`~X86_64`               |
 | x64 Python, Windows for ARM      | `ARM64`                  | {data}`~X86_64`               | {data}`~AARCH64`              |
+| x86_64 Python, Rosetta 2         | `x86_64`                 | {data}`~X86_64`               | {data}`~AARCH64`              |
 
 A 32-bit interpreter on a 64-bit kernel gets the name that the kernel itself gives a 32-bit process under the `linux32` personality: `armv8l` or `i686`. On Windows, {func}`platform.machine` reads the CPU, so the platform the interpreter was built for, from {func}`sysconfig.get_platform`, names the machine of the interpreter.
 
