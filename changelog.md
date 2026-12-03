@@ -7,6 +7,9 @@
 
 ## [`15.0.0` (2026-12-03)](https://github.com/kdeldycke/extra-platforms/compare/v14.0.1...v15.0.0)
 
+> [!NOTE]
+> `15.0.0` is available on [🐍 PyPI](https://pypi.org/project/extra-platforms/15.0.0/) and [🐙 GitHub](https://github.com/kdeldycke/extra-platforms/releases/tag/v15.0.0).
+
 - **Breaking:** Detect the architecture of the interpreter: a 32-bit Python on a 64-bit ARM or x86 kernel is now `ARMV8L` or `I686`, and an x64 Python on Windows for ARM is `X86_64`. Use `machine_architecture()` for the architecture of the machine.
 - **Deprecated:** `_types._TNestedReferences`, replaced by `NestedReferences`, and the `_utils._remove_blanks()` and `_utils._recursive_update()` helpers, which now warn. `16.0.0` removes all three.
 - Add webOS platform detection: `WEBOS` and `is_webos()` match the `ID=starfish` of LG TVs, and `Platform.info()` reports their codename from `/etc/starfish-release`.
