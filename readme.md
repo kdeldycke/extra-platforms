@@ -575,4 +575,4 @@ Check these projects to get real-life examples of `extra-platforms` usage:
 - ![GitHub stars](https://img.shields.io/github/stars/kdeldycke/mail-deduplicate?label=%E2%AD%90&style=flat-square) [Mail Deduplicate](https://github.com/kdeldycke/mail-deduplicate) - Deduplicate emails in mail files and folders.
 - ![GitHub stars](https://img.shields.io/github/stars/kdeldycke/click-extra?label=%E2%AD%90&style=flat-square) [Click Extra](https://github.com/kdeldycke/click-extra) - Drop-in replacement for Click to make user-friendly and colorful CLI.
 
-Feel free to send a PR to add your project in this list if you are relying on Extra Platforms in any way.
+[Open an issue](https://github.com/kdeldycke/extra-platforms/issues/new) to add your project to this list if you rely on Extra Platforms.
