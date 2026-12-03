@@ -343,7 +343,7 @@ jobs:
           # `pipx run` calls below still fetch the release under test with no window.
           COOLDOWN_DAYS: ${{ fromJSON(needs.metadata.outputs.metadata).npm_min_release_age_days }}
         run: |
-          uv --no-progress tool install --exclude-newer "P${COOLDOWN_DAYS}D" 'pipx==1.18.19'
+          uv --no-progress tool install --exclude-newer "P${COOLDOWN_DAYS}D" 'pipx==1.19.1'
           pipx run                                                                      extra-platforms
           pipx run --spec extra-platforms                                                extra-platforms
           pipx run --spec git+https://github.com/kdeldycke/extra-platforms              extra-platforms
