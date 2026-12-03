@@ -427,9 +427,13 @@ class Architecture(Trait):
     def info(self) -> dict[str, str | bool | None]:
         """Returns all architecture attributes we can gather.
 
-        The `machine` and `processor` fields describe the host. They are filled
+        The `machine` and `processor` fields hold the raw values of
+        {func}`platform.machine` and {func}`platform.processor`. They are filled
         for the architecture of the interpreter, and for the one
         {func}`~extra_platforms.machine_architecture` returns when it differs.
+        Rosetta 2 translates both values: under it, the info of
+        {data}`~extra_platforms.AARCH64` reports the `x86_64` machine of the
+        interpreter.
         """
         # Avoid circular import.
         from .detection import machine_architecture
