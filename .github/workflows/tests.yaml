@@ -110,7 +110,7 @@ jobs:
         # (`repomatic.release.self_pin.cooldown_exemption()`), so
         # `sync-workflow-pins` recognizes and moves it with the pin.
         run: >
-          uvx --no-progress --exclude-newer-package repomatic=P0D 'repomatic==8.3.1' show-metadata
+          uvx --no-progress --exclude-newer-package repomatic=P0D 'repomatic==8.4.0' show-metadata
           --output-format github-json --output "$GITHUB_OUTPUT"
           test_matrix test_matrix_pr latest_stable_python npm_min_release_age_days
 
@@ -230,7 +230,7 @@ jobs:
         if: ${{ !cancelled() && matrix.source != 'sdist' }}
         run: >
           uv --no-progress run --frozen -- coverage json --quiet -o "${{ runner.temp }}/coverage.json"
-          && uvx --no-progress --exclude-newer-package repomatic=P0D 'repomatic==8.3.1' lint-coverage
+          && uvx --no-progress --exclude-newer-package repomatic=P0D 'repomatic==8.4.0' lint-coverage
           --report "${{ runner.temp }}/coverage.json" --no-fatal
 
       # click-extra owns the test-suite engine and CLI, and ships in the locked
