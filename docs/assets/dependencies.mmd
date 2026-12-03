@@ -44,7 +44,7 @@ flowchart LR
     urllib3(["`urllib3`"])
 
     subgraph ext_pytest [--extra pytest]
-        ext_pytest_pytest{{"`pytest >=8.4`"}}
+        ext_pytest_pytest{{"`pytest >=7.3.2`"}}
     end
 
     subgraph grp_docs [--group docs]
@@ -58,15 +58,15 @@ flowchart LR
         sphinx_design{{"`sphinx-design >=0.8`"}}
         sphinx_sitemap{{"`sphinx-sitemap >=2.6`"}}
         sphinxext_opengraph{{"`sphinxext-opengraph >=0.11`"}}
-        grp_docs_pytest{{"`pytest >=8.4`"}}
+        grp_docs_pytest{{"`pytest >=7.3.2`"}}
     end
 
     subgraph grp_test [--group test]
         pytest{{"`pytest >=9`"}}
         requests{{"`requests >=2.34`"}}
-        pytest_xdist{{"`pytest-xdist >=3.7`"}}
-        pytest_github_actions_annotate_failures{{"`pytest-github-actions-annotate-failures >=0.3`"}}
-        pytest_randomly{{"`pytest-randomly >=4`"}}
+        pytest_xdist{{"`pytest-xdist >=3.0.2`"}}
+        pytest_github_actions_annotate_failures{{"`pytest-github-actions-annotate-failures >=0.4.2`"}}
+        pytest_randomly{{"`pytest-randomly >=3.8`"}}
         coverage{{"`coverage >=7.13`"}}
     end
 
