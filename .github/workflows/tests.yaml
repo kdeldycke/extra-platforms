@@ -96,6 +96,8 @@ jobs:
     timeout-minutes: 15
     outputs:
       metadata: ${{ steps.metadata.outputs.metadata }}
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
@@ -150,6 +152,8 @@ jobs:
       # it makes uv replace the cell's interpreter with a newer one, so the cell would test the wrong Python. Those
       # cells run without it, the way distribution builds do.
       WITH_DOCS_GROUP: ${{ !contains(fromJSON('["3.11"]'), matrix.python-version) }}
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
