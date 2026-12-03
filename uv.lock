@@ -477,7 +477,7 @@ test = [
 docs = ">=3.12"
 
 [package.metadata]
-requires-dist = [{ name = "pytest", marker = "extra == 'pytest'", specifier = ">=8.4" }]
+requires-dist = [{ name = "pytest", marker = "extra == 'pytest'", specifier = ">=7.3.2" }]
 provides-extras = ["pytest"]
 
 [package.metadata.requires-dev]
@@ -485,7 +485,7 @@ docs = [
     { name = "click-extra", extras = ["sphinx"], marker = "python_full_version >= '3.12'", specifier = ">=10.4" },
     { name = "furo", marker = "python_full_version >= '3.12'", specifier = ">=2025.12.19" },
     { name = "myst-parser", marker = "python_full_version >= '3.12'", specifier = ">=5.2" },
-    { name = "pytest", marker = "python_full_version >= '3.12'", specifier = ">=8.4" },
+    { name = "pytest", marker = "python_full_version >= '3.12'", specifier = ">=7.3.2" },
     { name = "sphinx", marker = "python_full_version >= '3.12'", specifier = ">=9.1" },
     { name = "sphinx-autodoc-typehints", marker = "python_full_version >= '3.12'", specifier = ">=3.14" },
     { name = "sphinx-copybutton", marker = "python_full_version >= '3.12'", specifier = ">=0.5.2" },
@@ -497,9 +497,9 @@ docs = [
 test = [
     { name = "coverage", specifier = ">=7.13" },
     { name = "pytest", specifier = ">=9" },
-    { name = "pytest-github-actions-annotate-failures", specifier = ">=0.3" },
-    { name = "pytest-randomly", specifier = ">=4" },
-    { name = "pytest-xdist", extras = ["psutil"], specifier = ">=3.7" },
+    { name = "pytest-github-actions-annotate-failures", specifier = ">=0.4.2" },
+    { name = "pytest-randomly", specifier = ">=3.8" },
+    { name = "pytest-xdist", extras = ["psutil"], specifier = ">=3.0.2" },
     { name = "requests", specifier = ">=2.34" },
 ]
 

@@ -105,7 +105,7 @@ mermaid_d3_zoom = True
 
 # Enable the `{python:render}` and `{python:run}` execution directives. They
 # render the trait and group tables, the diagrams and the CLI `--help` screen
-# live at build time. Disabled by default upstream since click-extra `v7.15.0`
+# live at build time. Disabled by default upstream since click-extra `7.15.0`
 # because these directives execute arbitrary Python at build time; without the
 # flag every directive reference logs an "Unknown directive" warning and the
 # live block renders empty.

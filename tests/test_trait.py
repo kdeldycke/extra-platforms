@@ -48,6 +48,19 @@ from extra_platforms import (
     Trait,
 )
 from extra_platforms._docstrings import _parse_module_docstrings
+from extra_platforms.trait import _Identifiable
+
+
+def _package_metadata_classes() -> list[type[_Identifiable]]:
+    """Every trait and group class of the package, the base classes included."""
+    found: set[type[_Identifiable]] = set()
+    pending = [_Identifiable]
+    while pending:
+        for subclass in pending.pop().__subclasses__():
+            if subclass.__module__.startswith("extra_platforms."):
+                found.add(subclass)
+            pending.append(subclass)
+    return sorted(found, key=attrgetter("__name__"))
 
 
 @pytest.mark.parametrize(
@@ -86,6 +99,24 @@ def test_trait_class_metadata(klass):
         rf"# \{{octicon}}`\S+` {klass.type_name[0].upper()}{klass.type_name[1:]}s",
         doc_file.read_text(encoding="UTF-8").splitlines()[0],
     )
+
+
+@pytest.mark.parametrize(
+    "klass", _package_metadata_classes(), ids=attrgetter("__name__")
+)
+def test_doc_page_exists(klass):
+    """Every trait and group class names a page of the docs, the base classes too.
+
+    The `doc_page` of a class derives from its `type_id` unless the class sets it,
+    and the derived name of a base class, like `traits.md`, names no page.
+    """
+    doc_file = Path(__file__).parent.parent / "docs" / klass.doc_page
+    assert doc_file.is_file(), f"{klass.__name__}.doc_page names no page: {doc_file}"
+
+
+def test_package_metadata_classes():
+    """The population of `test_doc_page_exists` holds both base classes."""
+    assert {Group, Trait} <= set(_package_metadata_classes())
 
 
 @pytest.mark.parametrize("trait", tuple(ALL_TRAITS | UNKNOWN), ids=attrgetter("id"))

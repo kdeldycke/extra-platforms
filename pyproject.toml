@@ -265,10 +265,12 @@ classifiers = [
 # - security fixes,
 # - new code path we depends on,
 # - aligns minimal Python requirements to ours,
-# - adds new explicit support Python version.
+# - fixes a failure on a Python version we support.
 optional-dependencies.pytest = [
-  # pytest 8.4.0 is the first version to support Python 3.14.
-  "pytest>=8.4",
+  # pytest 7.3.2 is the oldest release that collects tests on Python 3.14 and
+  # later: the assertion rewriter of older ones reads `ast.Str`, which 3.14
+  # removed.
+  "pytest>=7.3.2",
 ]
 urls.Changelog = "https://github.com/kdeldycke/extra-platforms/blob/main/changelog.md"
 urls.Documentation = "https://kdeldycke.github.io/extra-platforms"
@@ -291,12 +293,17 @@ test = [
   # pytest 9.0.0 is the first version to read the native [tool.pytest] table that
   # configures this suite: older versions ignore it, and run without its options.
   "pytest>=9",
-  # pytest-github-actions-annotate-failures 0.3.0 is the first version to support Python 3.13.
-  "pytest-github-actions-annotate-failures>=0.3",
-  # pytest-randomly 4.0.0 is the first version to support Python 3.14.
-  "pytest-randomly>=4",
-  # pytest-xdist 3.7.0 is the first version to support Python 3.13.
-  "pytest-xdist[psutil]>=3.7",
+  # pytest-github-actions-annotate-failures 0.4.1 stops annotating a failure once
+  # per pytest-xdist worker, and 0.4.2 stops a `ValueError` on a Windows runner
+  # when a warning comes from another drive than the checkout.
+  "pytest-github-actions-annotate-failures>=0.4.2",
+  # pytest-randomly 3.8.0 is the oldest release that runs this suite on Python
+  # 3.14 and later: 3.6 and 3.7 fail to import a backport, and 3.5 crashes the
+  # pytest-xdist workers.
+  "pytest-randomly>=3.8",
+  # pytest-xdist 2.5 imports `py.log`, which the `py` shim of pytest 9 lacks, and
+  # stops at startup: 3.0.2 is the oldest release without that import.
+  "pytest-xdist[psutil]>=3.0.2",
   # requests 2.34 is the first version to ship inline type hints (PEP 561): mypy
   # reads them to check the test that calls it, with no types-requests stub.
   "requests>=2.34",
@@ -314,7 +321,7 @@ docs = [
   "myst-parser>=5.2",
   # Autodoc imports extra_platforms.pytest to document its decorators, which needs
   # the pytest of the pytest extra.
-  "pytest>=8.4",
+  "pytest>=7.3.2",
   # We hard code links with a format that Sphinx only supports from 9.1 onwards.
   "sphinx>=9.1",
   # sphinx-autodoc-typehints 3.14 resolves the `Mark` forward reference of the

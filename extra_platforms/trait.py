@@ -289,8 +289,8 @@ def _check_alternative_names(trait: Trait, kind: str, names: tuple[str, ...]) ->
 
 
 @dataclass(frozen=True)
-class Trait(_Identifiable):
-    """Base class for system traits like platforms and architectures.
+class Trait(_Identifiable, doc_page="trait.md"):
+    """Base class for system traits like architectures and platforms.
 
     A trait is a distinguishing characteristic of the runtime environment that can
     be detected and identified.
