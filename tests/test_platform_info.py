@@ -82,6 +82,12 @@ WEBOS_TV_OS_RELEASE = (
 )
 """The os-release file of an LG OLED77B46LA TV, running webOS TV `10.3.2`."""
 
+WEBOS_TV_FILES = {
+    "/etc/os-release": WEBOS_TV_OS_RELEASE,
+    "/etc/starfish-release": "Rockhopper release 10.3.2-33 (ponytail-papikonda)\n",
+}
+"""Release files of an LG OLED77B46LA TV, running webOS TV `10.3.2`."""
+
 
 @pytest.fixture
 def fresh_os_release_caches():
@@ -624,13 +630,6 @@ def test_macos_codenames_key_each_major_one_way():
     by_major_alone = {major for major, minor in MACOS_CODENAMES if minor is None}
     with_minor = {major for major, minor in MACOS_CODENAMES if minor is not None}
     assert not by_major_alone & with_minor
-
-
-WEBOS_TV_FILES = {
-    "/etc/os-release": WEBOS_TV_OS_RELEASE,
-    "/etc/starfish-release": "Rockhopper release 10.3.2-33 (ponytail-papikonda)\n",
-}
-"""Release files of an LG OLED77B46LA TV, running webOS TV `10.3.2`."""
 
 
 def _serve_files(monkeypatch, files: dict[str, str]) -> None:

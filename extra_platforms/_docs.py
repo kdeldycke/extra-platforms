@@ -33,7 +33,6 @@ from __future__ import annotations
 
 from operator import attrgetter
 from textwrap import dedent, indent
-from types import UnionType
 
 from click_extra import TableFormat, render_table
 
@@ -507,8 +506,13 @@ def generate_extra_platforms_automodule() -> str:
     documented on a dedicated page: detection functions in detection.md, group
     operations and their `NestedReferences` type in groups.md,
     {func}`~extra_platforms.shell_from_path` in shells.md, and the classes in
-    trait.md and groups.md. This automodule renders the data alone: the traits,
-    the groups and their collections.
+    trait.md and groups.md.
+
+    This automodule renders the package docstring and no member. The directive
+    excludes the callables. Autodoc skips the other members by itself: it renders
+    a module variable only where that module gives it an attribute docstring. The
+    package imports its traits, groups, collections and type alias, so none of
+    them has one there.
 
     Uses ``{eval-rst}`` for the same reason as {func}`generate_sphinx_directives`.
     """
@@ -517,7 +521,6 @@ def generate_extra_platforms_automodule() -> str:
             name
             for name in extra_platforms.__all__
             if callable(getattr(extra_platforms, name))
-            or isinstance(getattr(extra_platforms, name), UnionType)
         )
     )
 

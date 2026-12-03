@@ -111,6 +111,39 @@ def test_group_data_ordering():
         assert group_id in ALL_GROUP_IDS or group_id == UNKNOWN.id
 
 
+def test_group_members_ordering():
+    """A group that spells out its members lists them alphabetically.
+
+    `UNKNOWN` lists its traits in the canonical category order instead, from the
+    architecture to the agent. A group derived from other groups, like `UNIX`,
+    spells out no member.
+    """
+    listed: dict[str, list[str]] = {}
+    tree = ast.parse(Path(inspect.getfile(group_data_module)).read_bytes())
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call):
+            target, members = node.targets[0], node.value.args[3]
+            assert isinstance(target, ast.Name)
+            if isinstance(members, ast.Tuple):
+                listed[target.id] = []
+                for member in members.elts:
+                    assert isinstance(member, ast.Name)
+                    listed[target.id].append(member.id)
+    # A change of the call shape would leave nothing to check.
+    assert UNKNOWN.symbol_id in listed
+    assert len(listed) > 20
+
+    category_order = [
+        getattr(extra_platforms, klass.unknown_symbol).symbol_id
+        for klass in (Architecture, Platform, Shell, Terminal, CI, Agent)
+    ]
+    for symbol_id, member_ids in listed.items():
+        expected = (
+            category_order if symbol_id == UNKNOWN.symbol_id else sorted(member_ids)
+        )
+        assert member_ids == expected, f"{symbol_id} lists its members out of order"
+
+
 @pytest.mark.parametrize(
     "group", sorted(ALL_GROUPS, key=attrgetter("id")), ids=attrgetter("id")
 )

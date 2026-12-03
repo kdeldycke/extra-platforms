@@ -30,7 +30,7 @@ because `TYPE_CHECKING` is always evaluated to `False` at runtime, and to
 ```
 
 ```{important}
-[Click Extra](https://github.com/kdeldycke/click-extra) `10.0.0` to `10.2.0`
+[Click Extra](https://github.com/kdeldycke/click-extra) `8.0.0` to `10.4.0`
 import `_TNestedReferences` from this module to type their test-suite fields.
 Keep that name as an alias of `NestedReferences` until `16.0.0`.
 ```

@@ -325,7 +325,7 @@ def get_expected_page_for_symbol(role: str, symbol: str) -> str:
     if role == "func" and (symbol_clean.startswith(("is_", "current_"))):
         return "detection.html"
 
-    # Cache management and the machine architecture go to detection.html
+    # Cache management and the machine architecture go to detection.html.
     if role == "func" and symbol_clean in ("invalidate_caches", "machine_architecture"):
         return "detection.html"
 

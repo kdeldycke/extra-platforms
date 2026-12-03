@@ -43,7 +43,7 @@ $ uv run --group test pytest -n auto
 $ uvx --exclude-newer '1 week' repomatic run mypy
 ```
 
-Pass no file list. The tool runner resolves mypy's targets from the repository's Python file inventory, which covers `extra_platforms`, `tests` and `docs`. This is the exact command the Lint workflow runs, so naming a single package here would type-check less than CI does.
+Pass no file list. The tool runner resolves mypy's targets from the repository's Python file inventory, which covers `extra_platforms`, `tests` and `docs`. The Lint workflow also runs `repomatic run mypy` with no file list, so naming a single package here would type-check less than CI does. CI pins `repomatic` to the release that its `uses:` refs name.
 
 ### Documentation
 
@@ -151,7 +151,7 @@ The canonical statement of this policy lives in the `platform_data.py` module do
 
 ### API documentation lives on the guide pages
 
-Each guide page is the documented home of the objects it covers: `architectures.md` documents every `Architecture` instance, `detection.md` every detection function, `trait.md` the trait classes. `extra_platforms.md` holds only `:no-index:` stubs. The `sphinx-docs` agent of repomatic puts each module on an API page of its own. It exempts a self-contained library like this one, where a reader finds each object on the page that explains it. `Trait.doc_page`, `Group.doc_page` and `tests/test_sphinx_crossrefs.py` encode this layout: do not split the API out.
+Each guide page is the documented home of the objects it covers: `architectures.md` documents every `Architecture` instance, `detection.md` every detection function, `trait.md` the trait classes. `extra_platforms.md` documents no member of the package: it renders the package docstring and `:no-index:` stubs of its submodules. The `sphinx-docs` agent of repomatic puts each module on an API page of its own. It exempts a self-contained library like this one, where a reader finds each object on the page that explains it. `Trait.doc_page`, `Group.doc_page` and `tests/test_sphinx_crossrefs.py` encode this layout: do not split the API out.
 
 ### Icon conventions
 

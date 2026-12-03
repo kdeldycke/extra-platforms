@@ -39,5 +39,5 @@ No per-module ignore list is needed, and the selection stays correct as tests ar
 
 The `extra_platforms.pytest` module (installed with the `[pytest]` extra) exposes utilities that other packages' test suites reuse:
 
-- `@skip_<trait>` / `@unless_<trait>` decorators for every detected platform, architecture, shell, terminal, CI system and agent, including `@skip_hermetic_build` for tests that cannot run in a `HOME=/homeless-shelter` build sandbox.
+- `@skip_<trait>` / `@unless_<trait>` decorators for every detected architecture, platform, shell, terminal, CI system and agent, including `@skip_hermetic_build` for tests that cannot run in a `HOME=/homeless-shelter` build sandbox.
 - `write_fake_executable(path, *, stdout="", stderr="", returncode=0)` writes a portable fake command under a Python shebang (not `#!/bin/sh`), so a stand-in CLI a test drives through a real subprocess still execs in a sandbox that ships no `/bin/sh`.
