@@ -693,11 +693,6 @@ exclude = [
 # 1.0.1 was frozen but never published to PyPI (the changelog marks it "not
 # available"), so lint-changelog skips it instead of warning it is missing.
 abandoned-versions = [ "1.0.1" ]
-# docs_update.py was removed: every generated region now renders live via
-# click_extra.sphinx {python:render} / :mirror: / <!-- mirror-src --> blocks,
-# refreshed by `click-extra refresh-directives` (update-docs Phase 4). Disable
-# the Phase 3 update-script (its default points at the deleted file).
-docs.update-script = ""
 # Bundled template entries the seeded tool configs leave out on purpose.
 # lint-repo prints each reason in place of a missing-entry warning.
 lint-repo.declined.pytest.addopts."--cov-report=term" = """\
