@@ -8,6 +8,9 @@
   reached from any depth, so a relative asset path would break on half of them,
   and a page that explains a missing file must not depend on another file. Links
   start from the /extra-platforms/ root of the project site for the same reason.
+
+  The colors are the brand ink and wash of `assets/logo-square.svg`, plus the
+  next step down the same zinc scale for the dark background.
 -->
 <html lang="en">
 <head>
@@ -25,12 +28,19 @@
     justify-content: center;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.6;
+    color: #27272a;
+    background: #ffffff;
   }
   main { max-width: 32rem; padding: 2rem; text-align: center; }
   h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
   p { margin: 0 0 1.5rem; }
+  a { color: #27272a; }
   ul { list-style: none; padding: 0; margin: 0; }
   li { display: inline-block; margin: 0 0.75rem; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #d4d4d8; background: #18181b; }
+    a { color: #d4d4d8; }
+  }
 </style>
 </head>
 <body>

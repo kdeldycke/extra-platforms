@@ -126,9 +126,8 @@ suppress_warnings = [
 linkcheck_ignore = [
     # claude.ai/code requires authentication.
     r"https://claude\.ai/code",
-    # These sites return 403/418 to bots but are valid.
+    # This site returns 403/418 to bots but is valid.
     r"https://www\.slackware\.com",
-    r"https://software\.opensuse\.org/",
     # Intermittently unreachable from CI.
     r"https://([^/]+\.)?gnu\.org",
     r"https://midnightbsd\.org",
@@ -255,6 +254,9 @@ html_show_sourcelink = False
 # plain ones as bare text, so no output line carries `.go`.
 copybutton_prompt_text = r"\$ |>>> |\.\.\. "
 copybutton_prompt_is_regexp = True
+# Also copy the line after a trailing backslash, which continues the command. When
+# the docs indent that line with no prompt, the pattern above alone drops it.
+copybutton_line_continuation_character = "\\"
 
 # Footer content.
 html_last_updated_fmt = "%Y-%m-%d"
