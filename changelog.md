@@ -1,5 +1,10 @@
 # Changelog
 
+## [`15.0.2.dev0` (unreleased)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.1...main)
+
+> [!WARNING]
+> This version is **not released yet** and is under active development.
+
 ## [`15.0.1` (2026-12-08)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.0...v15.0.1)
 
 - Detect Fedora Asahi Remix as `FEDORA`: `is_fedora()` now matches every `fedora-*` remix ID, not only `fedora`. Closes [#780](https://github.com/kdeldycke/extra-platforms/issues/780)
