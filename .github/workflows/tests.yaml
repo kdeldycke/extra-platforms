@@ -129,12 +129,13 @@ jobs:
         || fromJSON(needs.metadata.outputs.metadata).test_matrix_pr }}
     # `python-label` is set by repomatic show-metadata only where the plain version
     # would hide why a cell is continue-on-error (a prerelease reads `3.16-dev`);
-    # every other cell falls back to the version itself. A cell carrying a `source`
-    # key appends it, which tells that cell from the twin sharing its runner and
-    # Python.
+    # every other cell falls back to the version itself. A cell carrying a
+    # `resolution` or a `source` key appends it, which tells that cell from the twin
+    # sharing its runner and Python.
     name: >-
       ${{ matrix.state == 'stable' && '✅' || '⁉️' }} ${{ matrix.os }} /
       py${{ matrix.python-label || matrix.python-version }}${{
+      matrix.resolution && format(' / {0}', matrix.resolution) || '' }}${{
       matrix.source && format(' / {0}', matrix.source) || '' }}
     runs-on: ${{ matrix.os }}
     # We keep going when a job flagged as not stable fails.
@@ -172,6 +173,19 @@ jobs:
         if: matrix.source != 'sdist'
         run: >
           uv --no-progress sync --frozen --all-extras --group test
+          ${{ env.WITH_DOCS_GROUP == 'true' && '--group docs' || '' }}
+      - name: Resolve again (${{ matrix.resolution || 'not requested' }})
+        # A `resolution` cell resolves the project again with it: `lowest-direct` installs every direct dependency at
+        # the floor its specifier declares, which the lockfile never does. The rewritten `uv.lock` stays in this
+        # checkout, where the `--frozen` steps below read it. The step repeats the groups of the one above, so a cell
+        # without the docs group keeps it out.
+        # See https://repomatic.net/test-matrix#run-every-declared-floor-in-one-cell
+        if: matrix.resolution
+        shell: bash
+        env:
+          RESOLUTION: ${{ matrix.resolution }}
+        run: >
+          uv --no-progress sync --resolution "${RESOLUTION}" --all-extras --group test
           ${{ env.WITH_DOCS_GROUP == 'true' && '--group docs' || '' }}
       - name: Unpack the source distribution
         # A cell carrying `source = "sdist"` tests the project the way a distribution builds it: from the sdist,
