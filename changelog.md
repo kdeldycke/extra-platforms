@@ -7,6 +7,9 @@
 
 ## [`15.0.1` (2026-12-08)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.0...v15.0.1)
 
+> [!NOTE]
+> `15.0.1` is available on [🐍 PyPI](https://pypi.org/project/extra-platforms/15.0.1/) and [🐙 GitHub](https://github.com/kdeldycke/extra-platforms/releases/tag/v15.0.1).
+
 - Detect Fedora Asahi Remix as `FEDORA`: `is_fedora()` now matches every `fedora-*` remix ID, not only `fedora`. Closes [#780](https://github.com/kdeldycke/extra-platforms/issues/780)
 
 ## [`15.0.0` (2026-12-03)](https://github.com/kdeldycke/extra-platforms/compare/v14.0.1...v15.0.0)
