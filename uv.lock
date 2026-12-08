@@ -438,7 +438,7 @@ wheels = [
 
 [[package]]
 name = "extra-platforms"
-version = "15.0.1.dev0"
+version = "15.0.1"
 source = { editable = "." }
 
 [package.optional-dependencies]
