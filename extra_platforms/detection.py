@@ -778,8 +778,26 @@ def is_exherbo() -> bool:
 
 @cache
 def is_fedora() -> bool:
-    """Return {data}`True` if current platform is {data}`~extra_platforms.FEDORA`."""
-    return os_release_id() == "fedora"
+    """Return {data}`True` if current platform is {data}`~extra_platforms.FEDORA`.
+
+    ```{note}
+    Matches the main ``fedora`` ID as well as any ``fedora-*`` remix built and
+    released by the Fedora Project, like
+    [Fedora Asahi Remix](https://asahilinux.org/fedora/) and its
+    ``ID=fedora-asahi-remix``, per the granularity policy documented in the
+    ``platform_data`` module. The raw remix ID remains available through
+    `Platform.info()`.
+
+    A remix is Fedora and not Asahi because the Fedora Project owns the
+    package repositories and drives the day-to-day maintenance, so updates,
+    release cadence and bug tracking are Fedora's. The Asahi Linux project
+    supplies the kernel, the drivers and the installer for Apple Silicon, and
+    ships no userland of its own. The installer is a delivery path, not the
+    maintainer of the system it writes.
+    ```
+    """
+    distro_id = os_release_id()
+    return distro_id == "fedora" or distro_id.startswith("fedora-")
 
 
 @cache

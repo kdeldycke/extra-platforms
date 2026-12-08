@@ -61,6 +61,7 @@ from extra_platforms import (
     is_arm,
     is_armv7l,
     is_bash,
+    is_fedora,
     is_fish,
     is_github_ci,
     is_gitlab_ci,
@@ -188,6 +189,19 @@ def test_is_arm_depends_on_arm_variants(fresh_caches, monkeypatch):
     monkeypatch.setattr(detection_module, "_interpreter_machine", lambda: "armv4tl")
     assert not is_armv7l()
     assert is_arm()
+
+
+@pytest.mark.parametrize(
+    "distro_id",
+    (
+        "fedora",
+        "fedora-asahi-remix",
+    ),
+)
+def test_fedora_remix_folding(monkeypatch, distro_id, fresh_caches):
+    """Fedora Asahi Remix is detected as the FEDORA platform."""
+    monkeypatch.setattr("extra_platforms.detection.os_release_id", lambda: distro_id)
+    assert is_fedora()
 
 
 @pytest.mark.parametrize(

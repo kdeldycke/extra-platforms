@@ -25,8 +25,9 @@ Not every distribution gets a dedicated entry. The granularity policy is:
   the same organization as the parent, are folded into the parent's platform.
   Every openSUSE channel (Tumbleweed, Leap, Slowroll, MicroOS, ...) is
   detected as {data}`~extra_platforms.OPENSUSE` by its ``is_opensuse()``
-  detection function, while the raw channel ID remains available through
-  ``Platform.info()``.
+  detection function, and Fedora Asahi Remix is detected as
+  {data}`~extra_platforms.FEDORA` by its ``is_fedora()`` function, while the
+  raw channel ID remains available through ``Platform.info()``.
 ```
 
 ```{note}

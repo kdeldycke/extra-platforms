@@ -5,6 +5,8 @@
 > [!WARNING]
 > This version is **not released yet** and is under active development.
 
+- Detect Fedora Asahi Remix as `FEDORA`: `is_fedora()` now matches every `fedora-*` remix ID, not only `fedora`. Closes [#780](https://github.com/kdeldycke/extra-platforms/issues/780)
+
 ## [`15.0.0` (2026-12-03)](https://github.com/kdeldycke/extra-platforms/compare/v14.0.1...v15.0.0)
 
 > [!NOTE]
