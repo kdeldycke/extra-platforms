@@ -93,6 +93,7 @@ print(generate_trait_table(ALL_PLATFORMS))
 |  😈  | {data}`~FREEBSD`       | FreeBSD                        | {func}`~is_freebsd`       |
 |  🥚  | {data}`~GENERIC_LINUX` | Generic Linux                  | {func}`~is_generic_linux` |
 |  🗜️  | {data}`~GENTOO`        | Gentoo Linux                   | {func}`~is_gentoo`        |
+|  🪐  | {data}`~GRAVITY`       | Gravity Linux                  | {func}`~is_gravity`       |
 |  🐃  | {data}`~GUIX`          | Guix System                    | {func}`~is_guix`          |
 |  🍂  | {data}`~HAIKU`         | Haiku                          | {func}`~is_haiku`         |
 |  🦬  | {data}`~HURD`          | GNU/Hurd                       | {func}`~is_hurd`          |
@@ -210,7 +211,7 @@ config: {"sankey": {"showValues": false, "width": 800, "height": 800}}
 ---
 sankey-beta
 
-ALL_PLATFORMS,LINUX,53
+ALL_PLATFORMS,LINUX,54
 ALL_PLATFORMS,BSD,7
 ALL_PLATFORMS,SYSTEM_V,3
 ALL_PLATFORMS,UNIX_LAYERS,2
@@ -237,6 +238,7 @@ LINUX,EXHERBO,1
 LINUX,FEDORA,1
 LINUX,GENERIC_LINUX,1
 LINUX,GENTOO,1
+LINUX,GRAVITY,1
 LINUX,GUIX,1
 LINUX,IBM_POWERKVM,1
 LINUX,KALI,1
@@ -343,6 +345,7 @@ mindmap
             (🎩 FEDORA)
             (🥚 GENERIC_LINUX)
             (🗜️ GENTOO)
+            (🪐 GRAVITY)
             (🐃 GUIX)
             (🤹 IBM_POWERKVM)
             (🔱 KALI)

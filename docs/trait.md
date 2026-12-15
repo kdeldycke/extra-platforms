@@ -200,6 +200,7 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  🦊  | {data}`~GITLAB_CI`            | GitLab CI                      | {func}`~is_gitlab_ci`            | CI           |
 |  𝐆   | {data}`~GNOME_TERMINAL`       | GNOME Terminal                 | {func}`~is_gnome_terminal`       | Terminal     |
 |  📺  | {data}`~GNU_SCREEN`           | GNU Screen                     | {func}`~is_gnu_screen`           | Terminal     |
+|  🪐  | {data}`~GRAVITY`              | Gravity Linux                  | {func}`~is_gravity`              | Platform     |
 |  🐃  | {data}`~GUIX`                 | Guix System                    | {func}`~is_guix`                 | Platform     |
 |  🍂  | {data}`~HAIKU`                | Haiku                          | {func}`~is_haiku`                | Platform     |
 |  🥫  | {data}`~HERMETIC_BUILD`       | Hermetic Build                 | {func}`~is_hermetic_build`       | CI           |

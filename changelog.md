@@ -5,6 +5,8 @@
 > [!WARNING]
 > This version is **not released yet** and is under active development.
 
+- Add Gravity Linux platform detection: `GRAVITY` / `is_gravity()` (via `ID=gravity` in `os-release`).
+
 ## [`15.0.1` (2026-12-08)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.0...v15.0.1)
 
 > [!NOTE]

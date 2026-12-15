@@ -840,6 +840,20 @@ def is_gentoo() -> bool:
 
 
 @cache
+def is_gravity() -> bool:
+    """Return {data}`True` if current platform is {data}`~extra_platforms.GRAVITY`.
+
+    ```{note}
+    Gravity Linux, a Fedora remix for Apple Silicon Macs, sets ``ID_LIKE=fedora``
+    in its ``os-release`` file. That field is ignored: the remix comes from its
+    own project, with its own kernel and package repository, and not from the
+    Fedora Project, so it stays distinct from {func}`~extra_platforms.is_fedora`.
+    ```
+    """
+    return os_release_id() == "gravity"
+
+
+@cache
 def is_guix() -> bool:
     """Return {data}`True` if current platform is {data}`~extra_platforms.GUIX`."""
     return os_release_id() == "guix"

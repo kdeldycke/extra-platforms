@@ -178,6 +178,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_gnome_terminal`       | {deco}`~pytest.unless_gnome_terminal`       |  𝐆   | {data}`~GNOME_TERMINAL`       |
 | {deco}`~pytest.skip_gnu_screen`           | {deco}`~pytest.unless_gnu_screen`           |  📺  | {data}`~GNU_SCREEN`           |
 | {deco}`~pytest.skip_gpu_terminals`        | {deco}`~pytest.unless_gpu_terminals`        |  🎮  | {data}`~GPU_TERMINALS`        |
+| {deco}`~pytest.skip_gravity`              | {deco}`~pytest.unless_gravity`              |  🪐  | {data}`~GRAVITY`              |
 | {deco}`~pytest.skip_guix`                 | {deco}`~pytest.unless_guix`                 |  🐃  | {data}`~GUIX`                 |
 | {deco}`~pytest.skip_haiku`                | {deco}`~pytest.unless_haiku`                |  🍂  | {data}`~HAIKU`                |
 | {deco}`~pytest.skip_hermetic_build`       | {deco}`~pytest.unless_hermetic_build`       |  🥫  | {data}`~HERMETIC_BUILD`       |

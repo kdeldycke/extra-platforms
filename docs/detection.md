@@ -101,6 +101,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_gnome_terminal`       |  𝐆   | {data}`~GNOME_TERMINAL`       |
 | {func}`~is_gnu_screen`           |  📺  | {data}`~GNU_SCREEN`           |
 | {func}`~is_gpu_terminals`        |  🎮  | {data}`~GPU_TERMINALS`        |
+| {func}`~is_gravity`              |  🪐  | {data}`~GRAVITY`              |
 | {func}`~is_guix`                 |  🐃  | {data}`~GUIX`                 |
 | {func}`~is_haiku`                |  🍂  | {data}`~HAIKU`                |
 | {func}`~is_hermetic_build`       |  🥫  | {data}`~HERMETIC_BUILD`       |

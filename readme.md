@@ -164,6 +164,7 @@ mappingproxy({
     'fedora': Platform(id='fedora', name='Fedora'),
     'generic_linux': Platform(id='generic_linux', name='Generic Linux'),
     'gentoo': Platform(id='gentoo', name='Gentoo Linux'),
+    'gravity': Platform(id='gravity', name='Gravity Linux'),
     'guix': Platform(id='guix', name='Guix System'),
     'ibm_powerkvm': Platform(id='ibm_powerkvm', name='IBM PowerKVM'),
     'kali': Platform(id='kali', name='Kali Linux'),
@@ -199,7 +200,7 @@ mappingproxy({
     'xenserver': Platform(id='xenserver', name='XenServer'),
 })
 >>> LINUX.member_ids
-frozenset({'rocky', 'kvmibm', 'pidora', 'pikaos', 'sourcemage', 'sles', 'tuxedo', 'rhel', 'opensuse', 'android', 'ultramarine', 'fedora', 'ubuntu', 'nixos', 'generic_linux', 'oracle', 'buildroot', 'gentoo', 'void', 'webos', 'chromeos', 'almalinux', 'alpine', 'slackware', 'arch', 'artix', 'centos', 'amzn', 'xenserver', 'nobara', 'cachyos', 'cloudlinux', 'crux', 'nutyx', 'omarchy', 'ibm_powerkvm', 'kali', 'exherbo', 'mandriva', 'openwrt', 'raspbian', 'debian', 'endeavouros', 'altlinux', 'guix', 'slitaz', 'linuxmint', 'mageia', 'scientific', 'manjaro', 'parallels', 'clearlinux', 'solus'})
+frozenset({'rocky', 'kvmibm', 'pidora', 'pikaos', 'sourcemage', 'sles', 'tuxedo', 'rhel', 'opensuse', 'android', 'ultramarine', 'fedora', 'ubuntu', 'nixos', 'generic_linux', 'oracle', 'buildroot', 'gentoo', 'gravity', 'void', 'webos', 'chromeos', 'almalinux', 'alpine', 'slackware', 'arch', 'artix', 'centos', 'amzn', 'xenserver', 'nobara', 'cachyos', 'cloudlinux', 'crux', 'nutyx', 'omarchy', 'ibm_powerkvm', 'kali', 'exherbo', 'mandriva', 'openwrt', 'raspbian', 'debian', 'endeavouros', 'altlinux', 'guix', 'slitaz', 'linuxmint', 'mageia', 'scientific', 'manjaro', 'parallels', 'clearlinux', 'solus'})
 >>> print("\n".join([p.name for p in LINUX]))
 AlmaLinux
 Alpine Linux
@@ -221,6 +222,7 @@ Exherbo Linux
 Fedora
 Generic Linux
 Gentoo Linux
+Gravity Linux
 Guix System
 IBM PowerKVM
 Kali Linux
@@ -376,6 +378,7 @@ mindmap
             (🎩 FEDORA)
             (🥚 GENERIC_LINUX)
             (🗜️ GENTOO)
+            (🪐 GRAVITY)
             (🐃 GUIX)
             (🤹 IBM_POWERKVM)
             (🔱 KALI)

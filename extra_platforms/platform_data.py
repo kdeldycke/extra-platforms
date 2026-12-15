@@ -108,6 +108,14 @@ GENERIC_LINUX = Platform("generic_linux", "Generic Linux", "🥚", "https://kern
 
 GENTOO = Platform("gentoo", "Gentoo Linux", "🗜️", "https://gentoo.org")
 
+GRAVITY = Platform("gravity", "Gravity Linux", "🪐", "https://gravitylinux.org")
+"""
+```{note}
+The Gravity Linux logo is an apple, the icon {data}`~extra_platforms.MACOS`
+already uses, so this platform takes a planet for gravity instead.
+```
+"""
+
 GUIX = Platform("guix", "Guix System", "🐃", "https://guix.gnu.org")
 
 HAIKU = Platform("haiku", "Haiku", "🍂", "https://www.haiku-os.org")

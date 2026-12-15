@@ -258,6 +258,7 @@ if TYPE_CHECKING:
     skip_gnome_terminal: MarkDecorator
     skip_gnu_screen: MarkDecorator
     skip_gpu_terminals: MarkDecorator
+    skip_gravity: MarkDecorator
     skip_guix: MarkDecorator
     skip_haiku: MarkDecorator
     skip_hermetic_build: MarkDecorator
@@ -452,6 +453,7 @@ if TYPE_CHECKING:
     unless_gnome_terminal: MarkDecorator
     unless_gnu_screen: MarkDecorator
     unless_gpu_terminals: MarkDecorator
+    unless_gravity: MarkDecorator
     unless_guix: MarkDecorator
     unless_haiku: MarkDecorator
     unless_hermetic_build: MarkDecorator

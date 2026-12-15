@@ -40,6 +40,7 @@ from extra_platforms import (
     ARMV8L,
     BASH,
     FISH,
+    GRAVITY,
     I686,
     ILLUMOS,
     POWERSHELL,
@@ -202,6 +203,19 @@ def test_fedora_remix_folding(monkeypatch, distro_id, fresh_caches):
     """Fedora Asahi Remix is detected as the FEDORA platform."""
     monkeypatch.setattr("extra_platforms.detection.os_release_id", lambda: distro_id)
     assert is_fedora()
+
+
+def test_fedora_remix_of_another_project(monkeypatch, fresh_caches):
+    """A Fedora remix released outside the Fedora Project keeps its own platform.
+
+    Gravity Linux writes ``ID=gravity`` and ``ID_LIKE=fedora`` to its
+    [`os-release` file](https://github.com/GravityLinux/packages/blob/244ea67627d8c33ea27a69189a87f34ec5b2b237/gravity-release/gravity-release.spec#L1818-L1838).
+    Such a host resolves to GRAVITY: a FEDORA match beside it would make
+    :func:`~extra_platforms.current_platform` raise.
+    """
+    mock_platform_host(monkeypatch, sys_platform="linux", os_release="gravity")
+
+    assert current_platform() is GRAVITY
 
 
 @pytest.mark.parametrize(
