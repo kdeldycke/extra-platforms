@@ -668,6 +668,20 @@ def is_arch() -> bool:
 
 
 @cache
+def is_archarm() -> bool:
+    """Return {data}`True` if current platform is {data}`~extra_platforms.ARCHARM`.
+
+    ```{note}
+    Arch Linux ARM sets ``ID_LIKE=arch`` in its ``os-release`` file. That field
+    is ignored: the port comes from its own project, with its own package
+    repositories, and not from Arch Linux, so it stays distinct from
+    {func}`~extra_platforms.is_arch`.
+    ```
+    """
+    return os_release_id() == "archarm"
+
+
+@cache
 def is_artix() -> bool:
     """Return {data}`True` if current platform is {data}`~extra_platforms.ARTIX`."""
     return os_release_id() == "artix"

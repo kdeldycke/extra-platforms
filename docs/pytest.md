@@ -124,6 +124,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_arch`                 | {deco}`~pytest.unless_arch`                 |  🎗️  | {data}`~ARCH`                 |
 | {deco}`~pytest.skip_arch_32_bit`          | {deco}`~pytest.unless_arch_32_bit`          |  ³²  | {data}`~ARCH_32_BIT`          |
 | {deco}`~pytest.skip_arch_64_bit`          | {deco}`~pytest.unless_arch_64_bit`          |  ⁶⁴  | {data}`~ARCH_64_BIT`          |
+| {deco}`~pytest.skip_archarm`              | {deco}`~pytest.unless_archarm`              |  🦾  | {data}`~ARCHARM`              |
 | {deco}`~pytest.skip_arm`                  | {deco}`~pytest.unless_arm`                  |  📱  | {data}`~ARM`                  |
 | {deco}`~pytest.skip_armv5tel`             | {deco}`~pytest.unless_armv5tel`             |  📱  | {data}`~ARMV5TEL`             |
 | {deco}`~pytest.skip_armv6l`               | {deco}`~pytest.unless_armv6l`               |  📱  | {data}`~ARMV6L`               |

@@ -47,6 +47,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_arch`                 |  🎗️  | {data}`~ARCH`                 |
 | {func}`~is_arch_32_bit`          |  ³²  | {data}`~ARCH_32_BIT`          |
 | {func}`~is_arch_64_bit`          |  ⁶⁴  | {data}`~ARCH_64_BIT`          |
+| {func}`~is_archarm`              |  🦾  | {data}`~ARCHARM`              |
 | {func}`~is_arm`                  |  📱  | {data}`~ARM`                  |
 | {func}`~is_armv5tel`             |  📱  | {data}`~ARMV5TEL`             |
 | {func}`~is_armv6l`               |  📱  | {data}`~ARMV6L`               |

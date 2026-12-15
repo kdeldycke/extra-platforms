@@ -76,6 +76,7 @@ print(generate_trait_table(ALL_PLATFORMS))
 |  ⤻   | {data}`~AMZN`          | Amazon Linux                   | {func}`~is_amzn`          |
 |  🤖  | {data}`~ANDROID`       | Android                        | {func}`~is_android`       |
 |  🎗️  | {data}`~ARCH`          | Arch Linux                     | {func}`~is_arch`          |
+|  🦾  | {data}`~ARCHARM`       | Arch Linux ARM                 | {func}`~is_archarm`       |
 |  ⟁   | {data}`~ARTIX`         | Artix Linux                    | {func}`~is_artix`         |
 |  ⛑️  | {data}`~BUILDROOT`     | Buildroot                      | {func}`~is_buildroot`     |
 |  ⌬   | {data}`~CACHYOS`       | CachyOS                        | {func}`~is_cachyos`       |
@@ -211,7 +212,7 @@ config: {"sankey": {"showValues": false, "width": 800, "height": 800}}
 ---
 sankey-beta
 
-ALL_PLATFORMS,LINUX,54
+ALL_PLATFORMS,LINUX,55
 ALL_PLATFORMS,BSD,7
 ALL_PLATFORMS,SYSTEM_V,3
 ALL_PLATFORMS,UNIX_LAYERS,2
@@ -224,6 +225,7 @@ LINUX,ALTLINUX,1
 LINUX,AMZN,1
 LINUX,ANDROID,1
 LINUX,ARCH,1
+LINUX,ARCHARM,1
 LINUX,ARTIX,1
 LINUX,BUILDROOT,1
 LINUX,CACHYOS,1
@@ -331,6 +333,7 @@ mindmap
             (⤻ AMZN)
             (🤖 ANDROID)
             (🎗️ ARCH)
+            (🦾 ARCHARM)
             (⟁ ARTIX)
             (⛑️ BUILDROOT)
             (⌬ CACHYOS)

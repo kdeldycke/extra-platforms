@@ -70,6 +70,14 @@ ANDROID = Platform("android", "Android", "🤖", "https://android.com")
 
 ARCH = Platform("arch", "Arch Linux", "🎗️", "https://archlinux.org")
 
+ARCHARM = Platform("archarm", "Arch Linux ARM", "🦾", "https://archlinuxarm.org")
+"""
+```{note}
+The ribbon of {data}`~extra_platforms.ARCH` stays with Arch Linux, so this
+platform takes a mechanical arm, for ARM.
+```
+"""
+
 ARTIX = Platform("artix", "Artix Linux", "⟁", "https://artixlinux.org")
 
 BUILDROOT = Platform("buildroot", "Buildroot", "⛑️", "https://buildroot.org")

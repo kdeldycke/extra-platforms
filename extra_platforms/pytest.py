@@ -204,6 +204,7 @@ if TYPE_CHECKING:
     skip_arch: MarkDecorator
     skip_arch_32_bit: MarkDecorator
     skip_arch_64_bit: MarkDecorator
+    skip_archarm: MarkDecorator
     skip_arm: MarkDecorator
     skip_armv5tel: MarkDecorator
     skip_armv6l: MarkDecorator
@@ -399,6 +400,7 @@ if TYPE_CHECKING:
     unless_arch: MarkDecorator
     unless_arch_32_bit: MarkDecorator
     unless_arch_64_bit: MarkDecorator
+    unless_archarm: MarkDecorator
     unless_arm: MarkDecorator
     unless_armv5tel: MarkDecorator
     unless_armv6l: MarkDecorator

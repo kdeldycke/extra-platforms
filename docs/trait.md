@@ -152,6 +152,7 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  🤖  | {data}`~ANDROID`              | Android                        | {func}`~is_android`              | Platform     |
 |  🍏  | {data}`~APPLE_TERMINAL`       | Apple Terminal                 | {func}`~is_apple_terminal`       | Terminal     |
 |  🎗️  | {data}`~ARCH`                 | Arch Linux                     | {func}`~is_arch`                 | Platform     |
+|  🦾  | {data}`~ARCHARM`              | Arch Linux ARM                 | {func}`~is_archarm`              | Platform     |
 |  📱  | {data}`~ARM`                  | ARM (32-bit)                   | {func}`~is_arm`                  | Architecture |
 |  📱  | {data}`~ARMV5TEL`             | ARMv5TE (little-endian)        | {func}`~is_armv5tel`             | Architecture |
 |  📱  | {data}`~ARMV6L`               | ARMv6 (little-endian)          | {func}`~is_armv6l`               | Architecture |

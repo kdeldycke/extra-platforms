@@ -36,6 +36,7 @@ from extra_platforms import (
     ALL_SHELLS,
     ALL_TRAITS,
     ARCH_64_BIT,
+    ARCHARM,
     ARMV7L,
     ARMV8L,
     BASH,
@@ -216,6 +217,19 @@ def test_fedora_remix_of_another_project(monkeypatch, fresh_caches):
     mock_platform_host(monkeypatch, sys_platform="linux", os_release="gravity")
 
     assert current_platform() is GRAVITY
+
+
+def test_arch_linux_arm_keeps_its_own_platform(monkeypatch, fresh_caches):
+    """Arch Linux ARM resolves to its own platform, not to Arch Linux.
+
+    Its [`os-release` file](https://github.com/archlinuxarm/PKGBUILDs/blob/32340242c71139a39086deba1e83d168260e8bf7/core/filesystem/os-release#L3-L4)
+    sets ``ID=archarm`` and ``ID_LIKE=arch``. Such a host resolves to ARCHARM:
+    an ARCH match beside it would make
+    :func:`~extra_platforms.current_platform` raise.
+    """
+    mock_platform_host(monkeypatch, sys_platform="linux", os_release="archarm")
+
+    assert current_platform() is ARCHARM
 
 
 @pytest.mark.parametrize(
