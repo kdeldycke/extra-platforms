@@ -100,7 +100,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.13.9"
       - name: Run repomatic show-metadata
@@ -157,7 +157,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.13.9"
       - name: Install Python ${{ matrix.python-version }}
@@ -318,7 +318,7 @@ jobs:
         # command that fails, while a pwsh step fails only on the exit code of its last command.
         shell: bash
     steps:
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           # The directory setup-uv uses when the cache is on. On the Windows x86 runners, the default uv cache is on
           # `C:`. From there, uv cannot hardlink into the tool and venv directories on `D:`, so it copies every file.
