@@ -481,7 +481,7 @@ from .trait import (
     Trait,
 )
 
-__version__ = "15.1.0.dev0"
+__version__ = "15.1.0"
 
 
 __all__ = (
