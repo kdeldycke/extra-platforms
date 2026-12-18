@@ -12,6 +12,7 @@ flowchart LR
     cloup(["`cloup`"])
     colorama(["`colorama`"])
     mdit_py_plugins(["`mdit-py-plugins`"])
+    pluggy(["`pluggy`"])
     pyyaml(["`pyyaml`"])
     sphinx_basic_ng(["`sphinx-basic-ng`"])
     sphinx_last_updated_by_git(["`sphinx-last-updated-by-git`"])
@@ -30,7 +31,6 @@ flowchart LR
     iniconfig(["`iniconfig`"])
     markupsafe(["`markupsafe`"])
     mdurl(["`mdurl`"])
-    pluggy(["`pluggy`"])
     psutil(["`psutil`"])
     roman_numerals(["`roman-numerals`"])
     snowballstemmer(["`snowballstemmer`"])
@@ -101,8 +101,8 @@ flowchart LR
     pytest --> pygments
     pytest --> packaging
     pytest --> colorama
-    pytest --> iniconfig
     pytest --> pluggy
+    pytest --> iniconfig
     myst_parser --> sphinx
     myst_parser --> docutils
     myst_parser --> jinja2
@@ -118,13 +118,14 @@ flowchart LR
     requests --> charset_normalizer
     requests --> idna
     requests --> urllib3
+    pytest_xdist --> pytest
+    pytest_xdist --> pluggy
+    pytest_xdist --> execnet
+    pytest_xdist --> psutil
     sphinx_autodoc_typehints --> sphinx
     sphinx_autodoc_typehints --> pygments
     sphinx_autodoc_typehints --> docutils
     sphinx_autodoc_typehints --> typing_extensions
-    pytest_xdist --> pytest
-    pytest_xdist --> execnet
-    pytest_xdist --> psutil
     sphinxcontrib_mermaid --> sphinx
     sphinxcontrib_mermaid --> jinja2
     sphinxcontrib_mermaid --> pyyaml
