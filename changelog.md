@@ -1,5 +1,10 @@
 # Changelog
 
+## [`15.1.1.dev0` (unreleased)](https://github.com/kdeldycke/extra-platforms/compare/v15.1.0...main)
+
+> [!WARNING]
+> This version is **not released yet** and is under active development.
+
 ## [`15.1.0` (2026-12-18)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.1...v15.1.0)
 
 - Add Gravity Linux platform detection: `GRAVITY` / `is_gravity()` (via `ID=gravity` in `os-release`).
