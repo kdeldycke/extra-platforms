@@ -88,8 +88,11 @@ class _LazyDocstring:
         # Avoid circular import.
         from .group_data import ALL_GROUPS, ALL_TRAITS
 
-        registry = ALL_TRAITS if isinstance(instance, Trait) else ALL_GROUPS
-        if instance not in registry:
+        if isinstance(instance, Trait):
+            registered = instance in ALL_TRAITS
+        else:
+            registered = instance in ALL_GROUPS
+        if not registered:
             return self.class_doc
 
         doc = instance.generate_docstring()
@@ -192,7 +195,7 @@ class _Identifiable(_ClassMetadata):
         cls = type(self)
         class_doc = cls.__dict__.get("__doc__")
         if not isinstance(class_doc, _LazyDocstring):
-            cls.__doc__ = _LazyDocstring(class_doc)  # type: ignore[assignment]
+            cls.__doc__ = _LazyDocstring(class_doc)  # ty: ignore[invalid-assignment]
 
         assert self.id, f"{cls.__name__} ID cannot be empty."
         assert self.name, f"{cls.__name__} name cannot be empty."
@@ -485,13 +488,13 @@ class Platform(Trait):
             # Its ID is renamed so it does not clash with the trait's own ID.
             os_release = dict(linux_info())
             os_release["distro_id"] = os_release.pop("id")
-            info = recursive_update(info, remove_blanks(os_release), strict=True)
+            recursive_update(info, remove_blanks(os_release), strict=True)
             if self.id == "macos":
-                info = recursive_update(info, macos_info(), strict=True)
+                recursive_update(info, macos_info(), strict=True)
             elif self.id == "webos":
-                info = recursive_update(info, webos_info(), strict=True)
+                recursive_update(info, webos_info(), strict=True)
             elif self.id == "windows":
-                info = recursive_update(info, windows_info(), strict=True)
+                recursive_update(info, windows_info(), strict=True)
         return info
 
 

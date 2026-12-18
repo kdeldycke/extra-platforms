@@ -54,7 +54,7 @@ from extra_platforms.trait import _Identifiable
 def _package_metadata_classes() -> list[type[_Identifiable]]:
     """Every trait and group class of the package, the base classes included."""
     found: set[type[_Identifiable]] = set()
-    pending = [_Identifiable]
+    pending: list[type[_Identifiable]] = [_Identifiable]
     while pending:
         for subclass in pending.pop().__subclasses__():
             if subclass.__module__.startswith("extra_platforms."):
@@ -411,7 +411,7 @@ def test_attribute_docstrings_without_source(kind, expected, tmp_path, monkeypat
         module.__file__ = str(source)
     if kind == "missing_file_with_loader":
         # A loader makes inspect.getsourcefile() trust a path that is missing.
-        module.__loader__ = object()  # type: ignore[assignment]
+        module.__loader__ = object()  # ty: ignore[invalid-assignment]
     monkeypatch.setitem(sys.modules, "fruit_data", module)
 
     assert _parse_module_docstrings("fruit_data") == expected
@@ -563,7 +563,7 @@ def _roster_rows(page: str) -> list[tuple[str, list[str]]]:
     doc = Path(__file__).parent.parent / "docs" / page
     lines = doc.read_text(encoding="UTF-8").splitlines()
     start = next(i for i, line in enumerate(lines) if line.startswith(header))
-    rows = []
+    rows: list[tuple[str, list[str]]] = []
     # Step over the header and its alignment row, then read the body until the
     # first line that is not a row.
     for line in lines[start + 2 :]:
@@ -638,7 +638,7 @@ def _readme_block(pattern: str, region: str) -> str:
     match = re.search(pattern, text, re.MULTILINE | re.DOTALL)
     if not match:
         pytest.fail(f"readme.md no longer holds the {region} block")
-    return match.group(1)
+    return str(match.group(1))
 
 
 def _linux_members_dict() -> frozenset[str]:

@@ -215,7 +215,7 @@ def main() -> None:
     # cp1252, cannot represent Unicode box-drawing characters and emoji.
     for stream in (sys.stdout, sys.stderr):
         if stream.encoding and stream.encoding.lower().replace("-", "") != "utf8":
-            stream.reconfigure(encoding="UTF-8")  # type: ignore[union-attr]
+            stream.reconfigure(encoding="UTF-8")  # ty: ignore[missing-union-attribute]
 
     # Add a trailing newline to log messages so warnings are visually
     # separated from the CLI output.

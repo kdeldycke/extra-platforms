@@ -500,28 +500,11 @@ files.extend-exclude = [ ".git", ".gitignore", ".mailmap" ]
 # file type, so no glob is needed here. Filenames stay checked.
 type.svg.check-file = false
 
-[tool.mypy]
-check_untyped_defs = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-warn_return_any = true
-warn_unreachable = true
-pretty = true
-warn_unused_configs = true
-overrides = [
-  # extra_platforms._docs imports click_extra (a docs-group dependency) to
-  # render the Sphinx trait/group tables. The lint job installs every group, so
-  # this only matters in a venv without the docs group, like one on Python 3.11:
-  # it tolerates the missing import, but mypy still reports the `Any`
-  # that `render_table` then returns.
-  { module = "click_extra.*", ignore_missing_imports = true },
-  # `repomatic run mypy` checks at the `requires-python` floor. Sphinx 9.1.0
-  # uses the `type` statement of Python 3.12, which stops the whole run on a
-  # syntax error below that floor. Skipping the import types every Sphinx
-  # name as `Any`. No checked module imports Sphinx yet, so each run notes this
-  # section as unused.
-  { module = [ "sphinx.*" ], ignore_missing_imports = true, follow_imports = "skip" },
-]
+[tool.ty]
+# https://docs.astral.sh/ty/reference/rules/#unsound-return
+# Flag a value returned under a declared type it fits only through `Any`, even
+# in part, like a `str | Any` returned as a `str`.
+rules.unsound-return = "error"
 
 [tool.pytest]
 # The tests workflow passes the xdist flags (--numprocesses, --dist) and runs
@@ -747,4 +730,4 @@ test-matrix.variations.os = [
 # rosters and mindmap in readme.md, so a change to any of them must trigger the
 # test suite. The canonical `paths:` filter tests.yaml inherits lists only
 # source, tests and packaging files.
-workflow.extra-paths = [ "AGENTS.md", "docs/**", "readme.md" ]
+workflow.extend-paths."tests.yaml" = [ "AGENTS.md", "docs/**", "readme.md" ]

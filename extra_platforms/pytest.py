@@ -164,7 +164,7 @@ def _generate_decorators() -> None:
             (False, obj.unless_decorator_id, f"Requires {obj.name}"),
         ):
             decorator = pytest.mark.skipif(
-                _DeferredCondition(detect, invert=not skip),  # type: ignore[arg-type]
+                _DeferredCondition(detect, invert=not skip),  # ty: ignore[invalid-argument-type]
                 # Use the name verbatim: down-casing its first letter would
                 # mangle acronyms and brands (like CI, GitHub or iTerm2).
                 reason=reason,
@@ -177,7 +177,7 @@ def _generate_decorators() -> None:
 _generate_decorators()
 
 
-# Explicitly declare all generated decorators after their generation, as mypy
+# Explicitly declare all generated decorators after their generation, as ty
 # doesn't understand dynamic type annotation. See the module docstring. These
 # annotations are checked and enforced in unittests.
 if TYPE_CHECKING:

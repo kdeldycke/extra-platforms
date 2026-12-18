@@ -40,10 +40,11 @@ $ uv run --group test pytest -n auto
 ### Type checking
 
 ```shell-session
-$ uvx --exclude-newer '1 week' repomatic run mypy
+$ uv sync --frozen --all-extras --all-groups
+$ uvx --exclude-newer '1 week' repomatic run ty
 ```
 
-Pass no file list. The tool runner resolves mypy's targets from the repository's Python file inventory, which covers `extra_platforms`, `tests` and `docs`. The Lint workflow also runs `repomatic run mypy` with no file list, so naming a single package here would type-check less than CI does. CI pins `repomatic` to the release that its `uses:` refs name.
+Pass no file list. The tool runner resolves ty's targets from the repository's Python file inventory, which covers `extra_platforms`, `tests` and `docs`. The Lint workflow also runs `repomatic run ty` with no file list, so naming a single package here would type-check less than CI does. ty reads the types of each dependency from the project virtualenv, so sync every group first, as the Lint workflow does: a missing group turns its imports into `import-not-found` errors. CI pins `repomatic` to the release that its `uses:` refs name.
 
 ### Documentation
 

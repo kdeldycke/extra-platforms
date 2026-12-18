@@ -206,7 +206,7 @@ def test_module_root_declarations():
                         continue
                     members.add(target.id)
             elif isinstance(node, ast.AnnAssign):
-                members.add(node.target.id)  # type: ignore[union-attr]
+                members.add(node.target.id)  # ty: ignore[missing-union-attribute]
             elif isinstance(node, (ast.FunctionDef, ast.ClassDef)):
                 members.add(node.name)
         return {m for m in members if not m.startswith("_")}
@@ -502,7 +502,7 @@ def test_invalidate_caches():
     }
     assert registry.keys() <= cached.keys()
     assert all(
-        func.cache_info().currsize  # type: ignore[attr-defined]
+        func.cache_info().currsize  # ty: ignore[missing-attribute]
         for func in registry.values()
     )
 

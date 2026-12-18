@@ -23,7 +23,7 @@ with the [Tool Help library](https://learn.microsoft.com/en-us/windows/win32/too
 This module is imported lazily, and only on Windows: this keeps the `ctypes`
 import out of the cold-load path, and keeps every Win32-only symbol behind a
 ``sys.platform == "win32"`` guard so the module stays importable as a no-op on
-other platforms and type-checks under a single mypy run.
+other platforms and type-checks under a single ty run.
 ```
 
 ```{seealso}

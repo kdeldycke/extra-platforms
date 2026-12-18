@@ -14,8 +14,6 @@ name: 🆙 Changelog & versions
       - uv.lock
       - "**/*.py"
       - "docs/**"
-      - AGENTS.md
-      - readme.md
   workflow_run:
     workflows:
       - "🚀 Build & release"

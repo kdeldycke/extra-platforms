@@ -30,7 +30,7 @@ from pathlib import Path
 
 import pytest
 
-import extra_platforms
+import extra_platforms.pytest
 from extra_platforms import (
     ALL_GROUPS,
     ALL_TRAITS,
@@ -155,7 +155,7 @@ def find_links_with_text(html: str, link_text: str) -> list[str]:
     The function handles nested tags, like
     <a href="..."><code><span>text</span></code></a>.
     """
-    results = []
+    results: list[str] = []
     # Pattern to match <a ...href="..."...>...</a> including nested tags.
     pattern = r'<a\s[^>]*href="([^"]*)"[^>]*>(.*?)</a>'
     for match in re.finditer(pattern, html, re.DOTALL):
@@ -456,7 +456,7 @@ def _reference_matrix_rows() -> list[tuple[str, str, str]]:
     page = Path(__file__).parent.parent / "docs" / "sphinx.md"
     section = page.read_text(encoding="UTF-8").split("## Reference matrix", 1)[1]
     section = section.split("\n## ", 1)[0]
-    rows = []
+    rows: list[tuple[str, str, str]] = []
     for myst in re.findall(r"^\|\s*`` (\{\w+\}`[^`]+`) ``\s*\|", section, re.MULTILINE):
         role_match = re.fullmatch(r"\{(\w+)\}`~?([^`]+)`", myst)
         assert role_match, f"Unparsable Reference matrix example: {myst}"
@@ -488,7 +488,7 @@ def _extract_reference_table_rows(html: str, myst: str) -> tuple[str, str, str]:
     table_html = html[table_start : table_end + len("</table>")]
 
     for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, re.DOTALL):
-        tds = re.findall(r"<td[^>]*>(.*?)</td>", row, re.DOTALL)
+        tds: list[str] = re.findall(r"<td[^>]*>(.*?)</td>", row, re.DOTALL)
         if len(tds) < 3:
             continue
         first = re.sub(r"<[^>]+>", "", tds[0]).strip()

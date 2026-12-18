@@ -408,7 +408,7 @@ def _rosetta_translated() -> bool:
         None,
         ctypes.c_size_t(0),
     )
-    return status == 0 and value.value == 1
+    return bool(status == 0 and value.value == 1)
 
 
 @cache
@@ -2158,7 +2158,7 @@ for _group in ALL_GROUPS:
     _detection_registry[_func_id] = globals()[_func_id]
 del _group, _func_id
 
-# Declare the generated group detection functions, so that mypy and other static
+# Declare the generated group detection functions, so that ty and other static
 # type checkers can see them.
 if TYPE_CHECKING:
 

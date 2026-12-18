@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-import extra_platforms
+import extra_platforms.pytest
 from extra_platforms import (
     ALL_GROUPS,
     ALL_TRAITS,
