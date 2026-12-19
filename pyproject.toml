@@ -544,8 +544,6 @@ xfail_strict = true
 # https://coverage.readthedocs.io/en/latest/config.html
 [tool.coverage]
 run.source = [ "extra_platforms" ]
-# Imported only under `TYPE_CHECKING`, so it never runs.
-run.omit = [ "*/extra_platforms/_types.py" ]
 run.branch = true
 # The tests workflow measures with `coverage run --module pytest`, not
 # pytest-cov: the `[project.entry-points.pytest11]` plugin imports the whole
