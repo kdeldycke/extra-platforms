@@ -497,7 +497,7 @@ test = [
     { name = "pytest-github-actions-annotate-failures", specifier = ">=0.4.2" },
     { name = "pytest-randomly", specifier = ">=3.8" },
     { name = "pytest-xdist", extras = ["psutil"], specifier = ">=3.0.2" },
-    { name = "requests", specifier = ">=2.34" },
+    { name = "requests", specifier = ">=2.19" },
 ]
 
 [[package]]

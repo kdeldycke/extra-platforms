@@ -306,9 +306,10 @@ test = [
   # pytest-xdist 2.5 imports `py.log`, which the `py` shim of pytest 9 lacks, and
   # stops at startup: 3.0.2 is the oldest release without that import.
   "pytest-xdist[psutil]>=3.0.2",
-  # requests 2.34 is the first version to ship inline type hints (PEP 561): mypy
-  # reads them to check the test that calls it, with no types-requests stub.
-  "requests>=2.34",
+  # requests 2.19 is the oldest release that test_pyproject_classifiers can import
+  # on Python 3.11: older ones cap urllib3 below 1.23, whose
+  # `from collections import Mapping` fails since Python 3.10.
+  "requests>=2.19",
 ]
 docs = [
   # click-extra 10.4 registers the viewcode, todolist and og:title build hooks:
