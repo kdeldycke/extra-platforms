@@ -16,43 +16,7 @@ It provides:
 
 ## Commands
 
-### Testing
-
-```shell-session
-# Run all tests.
-$ uv run --group test pytest
-
-# Run all tests with coverage, the way the tests workflow does.
-$ uv run --group test coverage run --module pytest --numprocesses=logical --dist=loadgroup
-$ uv run --group test coverage combine
-$ uv run --group test coverage report --show-missing
-
-# Run a single test file.
-$ uv run --group test pytest tests/test_platform_data.py
-
-# Run a specific test.
-$ uv run --group test pytest tests/test_platform_data.py::test_function_name
-
-# Run tests in parallel.
-$ uv run --group test pytest -n auto
-```
-
-### Type checking
-
-```shell-session
-$ uv sync --frozen --all-extras --all-groups
-$ uvx --exclude-newer '1 week' repomatic run ty
-```
-
-Pass no file list. The tool runner resolves ty's targets from the repository's Python file inventory, which covers `extra_platforms`, `tests` and `docs`. The Lint workflow also runs `repomatic run ty` with no file list, so naming a single package here would type-check less than CI does. ty reads the types of each dependency from the project virtualenv, so sync every group first, as the Lint workflow does: a missing group turns its imports into `import-not-found` errors. CI pins `repomatic` to the release that its `uses:` refs name.
-
-### Documentation
-
-Build Sphinx documentation locally, on Python 3.12 or newer (the floor the `docs` group sets):
-
-```shell-session
-$ uv run --frozen --group docs -- sphinx-build -b html --fail-on-warning ./docs ./docs/_build
-```
+The *Development commands* section of `docs/contributing.md` lists the commands that run the tests, check the types and build the documentation.
 
 ## Architecture
 

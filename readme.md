@@ -573,6 +573,18 @@ mindmap
 
 <!-- mirror-src-end -->
 
+## Documentation
+
+See the [full documentation](https://kdeldycke.github.io/extra-platforms/) for:
+
+- [Installation](https://kdeldycke.github.io/extra-platforms/install.html)
+- [Detection functions](https://kdeldycke.github.io/extra-platforms/detection.html)
+- [CLI](https://kdeldycke.github.io/extra-platforms/cli.html)
+- [Pytest decorators](https://kdeldycke.github.io/extra-platforms/pytest.html)
+- [Sphinx cross-references](https://kdeldycke.github.io/extra-platforms/sphinx.html)
+- [API reference](https://kdeldycke.github.io/extra-platforms/extra_platforms.html)
+- [Contribution guide](https://kdeldycke.github.io/extra-platforms/contributing.html), with the commands to run the tests and build the docs
+
 ## Used in
 
 Check these projects to get real-life examples of `extra-platforms` usage:
