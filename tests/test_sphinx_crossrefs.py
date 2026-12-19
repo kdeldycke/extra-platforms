@@ -89,8 +89,8 @@ pytestmark = [
         reason="needs the docs dependency group to build the docs",
     ),
     # Keep the tests of this module on one xdist worker, which then reads a single
-    # build. With pytest 9.2.0 and pytest-xdist 3.8.0 the grouping has no effect
-    # (pytest-dev/pytest-xdist#1407), so built_docs also serializes the build.
+    # build. Only --dist=loadgroup reads the group, and under pytest 9.2 only from
+    # pytest-xdist 3.9.0 on, so built_docs also serializes the build.
     pytest.mark.xdist_group("sphinx"),
 ]
 
