@@ -96,7 +96,7 @@ $ uv tool install extra-platforms
 ````{tab-item} pip
 You can install the latest stable release and its dependencies with a simple `pip` call:
 
-```shell-session
+```{code-block} shell-session
 $ python -m pip install extra-platforms
 ```
 
@@ -112,11 +112,7 @@ $ pipx install extra-platforms
 ````
 
 ````{tab-item} Arch Linux
-A [`python-extra-platforms` package](https://aur.archlinux.org/packages/python-extra-platforms) is available on AUR and can be installed with any AUR helper:
-
-```{code-block} shell-session
-$ yay -S python-extra-platforms
-```
+A [`python-extra-platforms` package](https://aur.archlinux.org/packages/python-extra-platforms) is available on AUR, and installs with the AUR helper of your choice, like `paru`:
 
 ```{code-block} shell-session
 $ paru -S python-extra-platforms
@@ -152,13 +148,6 @@ The [`sysutils/py-extra-platforms` package](https://pkgsrc.se/sysutils/py-extra-
 
 ```{code-block} shell-session
 $ pkgin install py313-extra-platforms
-```
-
-Or build it from source:
-
-```{code-block} shell-session
-$ cd /usr/pkgsrc/sysutils/py-extra-platforms
-$ make install clean
 ```
 ````
 `````

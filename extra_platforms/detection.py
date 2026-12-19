@@ -51,9 +51,9 @@ implemented in {mod}`~extra_platforms.platform_info`.
 
 For all other traits, we either rely on:
 
-- [`sys.platform`](https://docs.python.org/3/library/sys.html#sys.platform)
-- [`platform.platform`](https://docs.python.org/3/library/platform.html#platform.platform)
-- [`platform.release`](https://docs.python.org/3/library/platform.html#platform.release)
+- {data}`sys.platform`
+- {func}`platform.platform`
+- {func}`platform.release`
 - environment variables
 
 ```{seealso}
@@ -369,8 +369,7 @@ def _interpreter_machine() -> str:
       tags the wheels of such an interpreter the same way.
 
     An interpreter is 32-bit when {data}`sys.maxsize` fits in 32 bits, the test
-    that [Python's documentation](https://docs.python.org/3/library/platform.html#platform.architecture)
-    recommends.
+    that the documentation of {func}`platform.architecture` recommends.
     """
     if sys.platform == "win32":
         # Deferred import: only Windows needs sysconfig.
@@ -2689,7 +2688,7 @@ def current_traits() -> frozenset[Trait]:
 def invalidate_caches() -> None:
     """Invalidate every cached detection result.
 
-    Inspired by [`platform.invalidate_caches()`](https://docs.python.org/3.14/library/platform.html#platform.invalidate_caches),
+    Inspired by {func}`platform.invalidate_caches`,
     which is also called here on Python 3.14 and newer.
     """
     if sys.version_info >= (3, 14):

@@ -74,8 +74,8 @@ def importable(module: str) -> bool:
         return False
 
 
-# The docs workflow builds on ubuntu-slim with Python >= 3.12 (the docs dependency
-# group minimum). Only run sphinx tests under the same conditions.
+# The docs workflow builds on Linux with Python >= 3.12 (the docs dependency group
+# minimum). Only run sphinx tests under the same conditions.
 pytestmark = [
     unless_linux,
     pytest.mark.skipif(

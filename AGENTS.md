@@ -51,7 +51,7 @@ Pass no file list. The tool runner resolves ty's targets from the repository's P
 Build Sphinx documentation locally, on Python 3.12 or newer (the floor the `docs` group sets):
 
 ```shell-session
-$ uv run --group docs sphinx-build -b html ./docs ./docs/_build
+$ uv run --frozen --group docs -- sphinx-build -b html --fail-on-warning ./docs ./docs/_build
 ```
 
 ## Architecture

@@ -409,7 +409,7 @@ version is `None`. A major version is listed either way, never both.
 
 ```{seealso}
 - https://en.wikipedia.org/wiki/Template:MacOS_versions
-- https://docs.python.org/3/library/platform.html#platform.mac_ver
+- {func}`platform.mac_ver`
 ```
 
 ```{note}

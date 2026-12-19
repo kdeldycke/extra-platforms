@@ -1,3 +1,17 @@
+# Copyright Kevin Deldycke <kevin@deldycke.com> and contributors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 from __future__ import annotations
 
 import tomllib
@@ -57,10 +71,9 @@ extensions = [
     "sphinxext.opengraph",
     # MyST and live rendering.
     "myst_parser",
-    # Converts MyST-flavored docstrings to reST for autodoc. Must be listed
-    # before sphinx_autodoc_typehints so the MyST→reST pass runs first; otherwise
-    # the inline-code converter doubles the backticks inside domain-qualified roles
-    # (like :py:obj:`None`) that sphinx_autodoc_typehints injects.
+    # myst_docstrings hooks autodoc-process-docstring at priority 400, before the
+    # default 500 of sphinx_autodoc_typehints, so it converts each docstring
+    # first. It refuses to load after sphinx_autodoc_typehints.
     "click_extra.sphinx.myst_docstrings",
     "sphinx_autodoc_typehints",
     "click_extra.sphinx",
@@ -70,16 +83,15 @@ extensions = [
 # https://myst-parser.readthedocs.io/en/latest/syntax/optional.html
 # Enable an extension only once the docs use its syntax.
 myst_enable_extensions = [
-    # Render GitHub-style alerts (> [!NOTE], > [!WARNING], …) as admonitions.
-    # readme.md, changelog.md and install.md use them, and are pulled into the
-    # docs via {include}; without this they degrade to plain blockquotes.
+    # Render GitHub-style alerts (> [!NOTE], > [!WARNING]) as admonitions.
+    # install.md uses them, and so do readme.md and changelog.md, which the docs
+    # pull in through {include}. Without this they degrade to plain blockquotes.
     "alert",
     "replacements",
     "smartquotes",
 ]
-# XXX Allow ```mermaid``` directive to be used without curly braces
-# (```{mermaid}```), see:
-# https://github.com/mgaitan/sphinxcontrib-mermaid/issues/99#issuecomment-2339587001
+# Allow ```mermaid``` without curly braces (```{mermaid}```).
+# See: https://github.com/mgaitan/sphinxcontrib-mermaid/issues/99#issuecomment-2339587001
 myst_fence_as_directive = ["mermaid"]
 
 # Register every heading as a resolvable cross-reference target so in-page
@@ -101,6 +113,8 @@ click_extra_fail_on_warnings = ["click_extra.todo_unrendered", "myst.xref_missin
 # positional `#idN`, which every new release moves down by one.
 click_extra_release_anchors = True
 
+# click_extra.sphinx keeps the wheel scrolling the page over the `autoclasstree`
+# diagrams that this zoom would capture. See click_extra/sphinx/mermaid.py.
 mermaid_d3_zoom = True
 
 # Enable the `{python:render}` and `{python:run}` execution directives. They
@@ -126,7 +140,7 @@ suppress_warnings = [
 linkcheck_ignore = [
     # claude.ai/code requires authentication.
     r"https://claude\.ai/code",
-    # This site returns 403/418 to bots but is valid.
+    # slackware.com returns 403/418 to bots but is valid.
     r"https://www\.slackware\.com",
     # Intermittently unreachable from CI.
     r"https://([^/]+\.)?gnu\.org",
@@ -153,7 +167,6 @@ nitpick_ignore = [
 autoclass_content = "both"
 # Keep the same ordering as in original source code.
 autodoc_member_order = "bysource"
-always_use_bars_union = True
 
 autodoc_default_options = {
     "members": True,
@@ -254,9 +267,6 @@ html_show_sourcelink = False
 # plain ones as bare text, so no output line carries `.go`.
 copybutton_prompt_text = r"\$ |>>> |\.\.\. "
 copybutton_prompt_is_regexp = True
-# Also copy the line after a trailing backslash, which continues the command. When
-# the docs indent that line with no prompt, the pattern above alone drops it.
-copybutton_line_continuation_character = "\\"
 
 # Footer content.
 html_last_updated_fmt = "%Y-%m-%d"

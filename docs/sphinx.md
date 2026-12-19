@@ -63,8 +63,8 @@ Which renders as:
 
 The tilde (`~`) prefix displays only the symbol name without the full module path:
 
-- `` {func}`~extra_platforms.is_linux `` renders as {func}`~extra_platforms.is_linux`
-- `` {func}`extra_platforms.is_linux `` renders as {func}`extra_platforms.is_linux`
+- `` {func}`~extra_platforms.is_linux` `` renders as {func}`~extra_platforms.is_linux`
+- `` {func}`extra_platforms.is_linux` `` renders as {func}`extra_platforms.is_linux`
 
 ### Setting a default module
 
@@ -190,8 +190,8 @@ This section demonstrates all syntax variations for referencing different object
 | `` {data}`~pytest.skip_unknown_agent` ``          | `` :data:`~pytest.skip_unknown_agent` ``          | {data}`~pytest.skip_unknown_agent`          | Unknown agent skip decorator                               |
 | `` {data}`~pytest.unless_unknown_agent` ``        | `` :data:`~pytest.unless_unknown_agent` ``        | {data}`~pytest.unless_unknown_agent`        | Unknown agent unless decorator                             |
 | `` {data}`~UNIX_WITHOUT_MACOS` ``                 | `` :data:`~UNIX_WITHOUT_MACOS` ``                 | {data}`~UNIX_WITHOUT_MACOS`                 | Group with `_without_` (translated to `_not_` in function) |
-| `` {func}`~is_unix_not_macos` ``                  | `` :func:`~is_unix_not_macos` ``                  | {func}`~is_unix_not_macos`                  | Group function with `_without_` → `_not_` translation      |
-|                                                   |                                                   |                                             | **Detection Methods**                                      |
+| `` {func}`~is_unix_not_macos` ``                  | `` :func:`~is_unix_not_macos` ``                  | {func}`~is_unix_not_macos`                  | Group function with `_without_` translated to `_not_`      |
+|                                                   |                                                   |                                             | **Detection methods**                                      |
 | `` {func}`~current_platform` ``                   | `` :func:`~current_platform` ``                   | {func}`~current_platform`                   | Current platform detection function                        |
 | `` {func}`~current_architecture` ``               | `` :func:`~current_architecture` ``               | {func}`~current_architecture`               | Current architecture detection function                    |
 | `` {func}`~current_shell` ``                      | `` :func:`~current_shell` ``                      | {func}`~current_shell`                      | Current shell detection function                           |
