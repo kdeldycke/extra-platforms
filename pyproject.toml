@@ -325,7 +325,8 @@ docs = [
   # Autodoc imports extra_platforms.pytest to document its decorators, which needs
   # the pytest of the pytest extra.
   "pytest>=7.3.2",
-  # We hard code links with a format that Sphinx only supports from 9.1 onwards.
+  # sphinx-autodoc-typehints 3.14, the floor of its entry below, requires Sphinx
+  # 9.1: the docs group does not resolve with an older Sphinx.
   "sphinx>=9.1",
   # sphinx-autodoc-typehints 3.14 resolves the `Mark` forward reference of the
   # generated pytest decorators: 3.13 logs a forward_reference warning for each.
