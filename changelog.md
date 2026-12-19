@@ -5,7 +5,10 @@
 > [!WARNING]
 > This version is **not released yet** and is under active development.
 
-## [`15.1.0` (2026-12-18)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.1...v15.1.0)
+## [`15.1.0` (2026-12-19)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.1...v15.1.0)
+
+> [!NOTE]
+> `15.1.0` is available on [🐍 PyPI](https://pypi.org/project/extra-platforms/15.1.0/) and [🐙 GitHub](https://github.com/kdeldycke/extra-platforms/releases/tag/v15.1.0).
 
 - Add Gravity Linux platform detection: `GRAVITY` / `is_gravity()` (via `ID=gravity` in `os-release`).
 - Add Arch Linux ARM platform detection: `ARCHARM` / `is_archarm()` (via `ID=archarm` in `os-release`).
