@@ -28,11 +28,11 @@ You can get all currently detected traits via the {func}`~current_traits` functi
 ```pycon
 >>> from extra_platforms import current_traits
 >>> current_traits()
-{
+frozenset({
    Architecture(id='aarch64', name='ARM64 (AArch64)'),
    Platform(id='macos', name='macOS'),
    CI(id='github_ci', name='GitHub Actions runner'),
-}
+})
 ```
 
 This function returns the set of all [predefined traits](#all-traits) that match the current system. It may include multiple traits of the same type when several are independently detectable (for instance, both `BASH` and `POWERSHELL` on GitHub Ubuntu runners where `PSModulePath` leaks from Azure infrastructure).

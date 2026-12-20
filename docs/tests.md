@@ -54,6 +54,15 @@
    :undoc-members:
 ```
 
+### tests.test_docs_examples module
+
+```{eval-rst}
+.. automodule:: tests.test_docs_examples
+   :members:
+   :show-inheritance:
+   :undoc-members:
+```
+
 ### tests.test_group module
 
 ```{eval-rst}
