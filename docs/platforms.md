@@ -75,6 +75,7 @@ print(generate_trait_table(ALL_PLATFORMS))
 |  Δ   | {data}`~ALTLINUX`      | ALT Linux                      | {func}`~is_altlinux`      |
 |  ⤻   | {data}`~AMZN`          | Amazon Linux                   | {func}`~is_amzn`          |
 |  🤖  | {data}`~ANDROID`       | Android                        | {func}`~is_android`       |
+|     | {data}`~AOSC`          | AOSC OS                        | {func}`~is_aosc`          |
 |  🎗️  | {data}`~ARCH`          | Arch Linux                     | {func}`~is_arch`          |
 |  🦾  | {data}`~ARCHARM`       | Arch Linux ARM                 | {func}`~is_archarm`       |
 |  ⟁   | {data}`~ARTIX`         | Artix Linux                    | {func}`~is_artix`         |
@@ -212,7 +213,7 @@ config: {"sankey": {"showValues": false, "width": 800, "height": 800}}
 ---
 sankey-beta
 
-ALL_PLATFORMS,LINUX,55
+ALL_PLATFORMS,LINUX,56
 ALL_PLATFORMS,BSD,7
 ALL_PLATFORMS,SYSTEM_V,3
 ALL_PLATFORMS,UNIX_LAYERS,2
@@ -224,6 +225,7 @@ LINUX,ALPINE,1
 LINUX,ALTLINUX,1
 LINUX,AMZN,1
 LINUX,ANDROID,1
+LINUX,AOSC,1
 LINUX,ARCH,1
 LINUX,ARCHARM,1
 LINUX,ARTIX,1
@@ -332,6 +334,7 @@ mindmap
             (Δ ALTLINUX)
             (⤻ AMZN)
             (🤖 ANDROID)
+            ( AOSC)
             (🎗️ ARCH)
             (🦾 ARCHARM)
             (⟁ ARTIX)

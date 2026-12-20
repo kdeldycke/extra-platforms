@@ -43,6 +43,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_any_terminal`         |  💻  | {data}`~ALL_TERMINALS`        |
 | {func}`~is_any_trait`            |  ⁕   | {data}`~ALL_TRAITS`           |
 | {func}`~is_any_windows`          |  🪟  | {data}`~ALL_WINDOWS`          |
+| {func}`~is_aosc`                 |     | {data}`~AOSC`                 |
 | {func}`~is_apple_terminal`       |  🍏  | {data}`~APPLE_TERMINAL`       |
 | {func}`~is_arch`                 |  🎗️  | {data}`~ARCH`                 |
 | {func}`~is_arch_32_bit`          |  ³²  | {data}`~ARCH_32_BIT`          |

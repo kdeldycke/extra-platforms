@@ -120,6 +120,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_altlinux`             | {deco}`~pytest.unless_altlinux`             |  Δ   | {data}`~ALTLINUX`             |
 | {deco}`~pytest.skip_amzn`                 | {deco}`~pytest.unless_amzn`                 |  ⤻   | {data}`~AMZN`                 |
 | {deco}`~pytest.skip_android`              | {deco}`~pytest.unless_android`              |  🤖  | {data}`~ANDROID`              |
+| {deco}`~pytest.skip_aosc`                 | {deco}`~pytest.unless_aosc`                 |     | {data}`~AOSC`                 |
 | {deco}`~pytest.skip_apple_terminal`       | {deco}`~pytest.unless_apple_terminal`       |  🍏  | {data}`~APPLE_TERMINAL`       |
 | {deco}`~pytest.skip_arch`                 | {deco}`~pytest.unless_arch`                 |  🎗️  | {data}`~ARCH`                 |
 | {deco}`~pytest.skip_arch_32_bit`          | {deco}`~pytest.unless_arch_32_bit`          |  ³²  | {data}`~ARCH_32_BIT`          |

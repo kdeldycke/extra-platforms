@@ -68,6 +68,22 @@ AMZN = Platform("amzn", "Amazon Linux", "⤻", "https://aws.amazon.com/amazon-li
 
 ANDROID = Platform("android", "Android", "🤖", "https://android.com")
 
+AOSC = Platform("aosc", "AOSC OS", "", "https://aosc.io")
+"""
+```{note}
+AOSC OS has no representative Unicode emoji, and the 🐱 that Starship gives it is
+already taken by {data}`~extra_platforms.KITTY`. So like
+{data}`~extra_platforms.ALMALINUX` it uses a [NerdFont](https://www.nerdfonts.com)
+icon instead:
+[`` (`nf-linux-aosc`,
+`f301`)](https://www.nerdfonts.com/cheat-sheet?glyphSearch=nf-linux-aosc).
+
+The side-effect of using a NerdFont character is it will only display correctly
+when using a supported font. Otherwise, it will appear as an unknown or invisible
+character depending on the fonts.
+```
+"""
+
 ARCH = Platform("arch", "Arch Linux", "🎗️", "https://archlinux.org")
 
 ARCHARM = Platform("archarm", "Arch Linux ARM", "🦾", "https://archlinuxarm.org")

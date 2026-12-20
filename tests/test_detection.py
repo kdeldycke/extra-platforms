@@ -35,6 +35,7 @@ from extra_platforms import (
     ALL_PLATFORMS,
     ALL_SHELLS,
     ALL_TRAITS,
+    AOSC,
     ARCH_64_BIT,
     ARCHARM,
     ARMV7L,
@@ -230,6 +231,18 @@ def test_arch_linux_arm_keeps_its_own_platform(monkeypatch, fresh_caches):
     mock_platform_host(monkeypatch, sys_platform="linux", os_release="archarm")
 
     assert current_platform() is ARCHARM
+
+
+def test_aosc_keeps_its_own_platform(monkeypatch, fresh_caches):
+    """AOSC OS resolves to its own platform, not to generic Linux.
+
+    AOSC OS installs packages with dpkg and APT, but derives from no other
+    distribution: its [`os-release` file](https://github.com/AOSC-Dev/aosc-os-abbs/blob/de9131573801db5723e1f4937123ea34e83d14c8/core-misc/aosc-aaa/autobuild/build#L81-L92)
+    sets ``ID=aosc`` and no ``ID_LIKE``.
+    """
+    mock_platform_host(monkeypatch, sys_platform="linux", os_release="aosc")
+
+    assert current_platform() is AOSC
 
 
 @pytest.mark.parametrize(

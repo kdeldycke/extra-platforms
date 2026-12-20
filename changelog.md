@@ -5,6 +5,8 @@
 > [!WARNING]
 > This version is **not released yet** and is under active development.
 
+- Add AOSC OS platform detection: `AOSC` / `is_aosc()` (via `ID=aosc` in `os-release`).
+
 ## [`15.1.0` (2026-12-19)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.1...v15.1.0)
 
 > [!NOTE]

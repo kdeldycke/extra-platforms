@@ -150,6 +150,7 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  Δ   | {data}`~ALTLINUX`             | ALT Linux                      | {func}`~is_altlinux`             | Platform     |
 |  ⤻   | {data}`~AMZN`                 | Amazon Linux                   | {func}`~is_amzn`                 | Platform     |
 |  🤖  | {data}`~ANDROID`              | Android                        | {func}`~is_android`              | Platform     |
+|     | {data}`~AOSC`                 | AOSC OS                        | {func}`~is_aosc`                 | Platform     |
 |  🍏  | {data}`~APPLE_TERMINAL`       | Apple Terminal                 | {func}`~is_apple_terminal`       | Terminal     |
 |  🎗️  | {data}`~ARCH`                 | Arch Linux                     | {func}`~is_arch`                 | Platform     |
 |  🦾  | {data}`~ARCHARM`              | Arch Linux ARM                 | {func}`~is_archarm`              | Platform     |

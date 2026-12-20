@@ -200,6 +200,7 @@ if TYPE_CHECKING:
     skip_altlinux: MarkDecorator
     skip_amzn: MarkDecorator
     skip_android: MarkDecorator
+    skip_aosc: MarkDecorator
     skip_apple_terminal: MarkDecorator
     skip_arch: MarkDecorator
     skip_arch_32_bit: MarkDecorator
@@ -396,6 +397,7 @@ if TYPE_CHECKING:
     unless_any_terminal: MarkDecorator
     unless_any_trait: MarkDecorator
     unless_any_windows: MarkDecorator
+    unless_aosc: MarkDecorator
     unless_apple_terminal: MarkDecorator
     unless_arch: MarkDecorator
     unless_arch_32_bit: MarkDecorator

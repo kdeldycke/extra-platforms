@@ -661,6 +661,12 @@ def is_android() -> bool:
 
 
 @cache
+def is_aosc() -> bool:
+    """Return {data}`True` if current platform is {data}`~extra_platforms.AOSC`."""
+    return os_release_id() == "aosc"
+
+
+@cache
 def is_arch() -> bool:
     """Return {data}`True` if current platform is {data}`~extra_platforms.ARCH`."""
     return os_release_id() == "arch"
