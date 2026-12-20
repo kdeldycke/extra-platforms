@@ -146,6 +146,7 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  ➿  | {data}`~AIX`                  | IBM AIX                        | {func}`~is_aix`                  | Platform     |
 |  🔳  | {data}`~ALACRITTY`            | Alacritty                      | {func}`~is_alacritty`            | Terminal     |
 |     | {data}`~ALMALINUX`            | AlmaLinux                      | {func}`~is_almalinux`            | Platform     |
+|  🔔  | {data}`~ALPAQUITA`            | Alpaquita Linux                | {func}`~is_alpaquita`            | Platform     |
 |  🏔️  | {data}`~ALPINE`               | Alpine Linux                   | {func}`~is_alpine`               | Platform     |
 |  Δ   | {data}`~ALTLINUX`             | ALT Linux                      | {func}`~is_altlinux`             | Platform     |
 |  ⤻   | {data}`~AMZN`                 | Amazon Linux                   | {func}`~is_amzn`                 | Platform     |
@@ -162,8 +163,11 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  ⟁   | {data}`~ARTIX`                | Artix Linux                    | {func}`~is_artix`                | Platform     |
 |  🪶  | {data}`~ASH`                  | Almquist Shell                 | {func}`~is_ash`                  | Shell        |
 |  ═   | {data}`~AZURE_PIPELINES`      | Azure Pipelines                | {func}`~is_azure_pipelines`      | CI           |
+|  ⚓  | {data}`~AZURELINUX`           | Azure Linux                    | {func}`~is_azurelinux`           | Platform     |
 |  ⟲   | {data}`~BAMBOO`               | Bamboo                         | {func}`~is_bamboo`               | CI           |
 |  ＃  | {data}`~BASH`                 | Bash                           | {func}`~is_bash`                 | Shell        |
+|  🕹️  | {data}`~BAZZITE`              | Bazzite                        | {func}`~is_bazzite`              | Platform     |
+|  🦖  | {data}`~BLUEFIN`              | Bluefin                        | {func}`~is_bluefin`              | Platform     |
 |  🪁  | {data}`~BUILDKITE`            | Buildkite                      | {func}`~is_buildkite`            | CI           |
 |  ⛑️  | {data}`~BUILDROOT`            | Buildroot                      | {func}`~is_buildroot`            | Platform     |
 |  ⌬   | {data}`~CACHYOS`              | CachyOS                        | {func}`~is_cachyos`              | Platform     |
@@ -188,12 +192,15 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  💨  | {data}`~DASH`                 | Dash                           | {func}`~is_dash`                 | Shell        |
 |  🌀  | {data}`~DEBIAN`               | Debian                         | {func}`~is_debian`               | Platform     |
 |  🪰  | {data}`~DRAGONFLY_BSD`        | DragonFly BSD                  | {func}`~is_dragonfly_bsd`        | Platform     |
+|     | {data}`~ELEMENTARY`           | elementary OS                  | {func}`~is_elementary`           | Platform     |
+|  🔗  | {data}`~EMSCRIPTEN`           | Emscripten                     | {func}`~is_emscripten`           | Platform     |
 |  🚀  | {data}`~ENDEAVOUROS`          | EndeavourOS                    | {func}`~is_endeavouros`          | Platform     |
 |  🐽  | {data}`~EXHERBO`              | Exherbo Linux                  | {func}`~is_exherbo`              | Platform     |
 |  🎩  | {data}`~FEDORA`               | Fedora                         | {func}`~is_fedora`               | Platform     |
 |  🐟  | {data}`~FISH`                 | Fish                           | {func}`~is_fish`                 | Shell        |
 |  🦶  | {data}`~FOOT`                 | foot                           | {func}`~is_foot`                 | Terminal     |
 |  😈  | {data}`~FREEBSD`              | FreeBSD                        | {func}`~is_freebsd`              | Platform     |
+|  🦅  | {data}`~GARUDA`               | Garuda Linux                   | {func}`~is_garuda`               | Platform     |
 |  ♊  | {data}`~GEMINI_CLI`           | Gemini CLI                     | {func}`~is_gemini_cli`           | Agent        |
 |  🥚  | {data}`~GENERIC_LINUX`        | Generic Linux                  | {func}`~is_generic_linux`        | Platform     |
 |  🗜️  | {data}`~GENTOO`               | Gentoo Linux                   | {func}`~is_gentoo`               | Platform     |
@@ -205,6 +212,7 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  🪐  | {data}`~GRAVITY`              | Gravity Linux                  | {func}`~is_gravity`              | Platform     |
 |  🐃  | {data}`~GUIX`                 | Guix System                    | {func}`~is_guix`                 | Platform     |
 |  🍂  | {data}`~HAIKU`                | Haiku                          | {func}`~is_haiku`                | Platform     |
+|  🛡️  | {data}`~HARDENEDBSD`          | HardenedBSD                    | {func}`~is_hardenedbsd`          | Platform     |
 |  🥫  | {data}`~HERMETIC_BUILD`       | Hermetic Build                 | {func}`~is_hermetic_build`       | CI           |
 |  ⥁   | {data}`~HEROKU_CI`            | Heroku CI                      | {func}`~is_heroku_ci`            | CI           |
 |  🦬  | {data}`~HURD`                 | GNU/Hurd                       | {func}`~is_hurd`                 | Platform     |
@@ -214,8 +222,11 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  𝗶   | {data}`~I686`                 | Intel Pentium Pro (i686)       | {func}`~is_i686`                 | Architecture |
 |  🤹  | {data}`~IBM_POWERKVM`         | IBM PowerKVM                   | {func}`~is_ibm_powerkvm`         | Platform     |
 |  🔥  | {data}`~ILLUMOS`              | illumos                        | {func}`~is_illumos`              | Platform     |
+|  ⏲️  | {data}`~INSTANTOS`            | instantOS                      | {func}`~is_instantos`            | Platform     |
+|  📲  | {data}`~IOS`                  | iOS                            | {func}`~is_ios`                  | Platform     |
 |  ⬛  | {data}`~ITERM2`               | iTerm2                         | {func}`~is_iterm2`               | Terminal     |
 |  🔱  | {data}`~KALI`                 | Kali Linux                     | {func}`~is_kali`                 | Platform     |
+|  💡  | {data}`~KDE_NEON`             | KDE neon                       | {func}`~is_kde_neon`             | Platform     |
 |  🐱  | {data}`~KITTY`                | Kitty                          | {func}`~is_kitty`                | Terminal     |
 |  💎  | {data}`~KONSOLE`              | Konsole                        | {func}`~is_konsole`              | Terminal     |
 |  𝐊   | {data}`~KSH`                  | Korn shell                     | {func}`~is_ksh`                  | Shell        |
@@ -238,6 +249,8 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  🃏  | {data}`~NUTYX`                | NuTyX                          | {func}`~is_nutyx`                | Platform     |
 |  ⧈   | {data}`~OMARCHY`              | Omarchy                        | {func}`~is_omarchy`              | Platform     |
 |  🐡  | {data}`~OPENBSD`              | OpenBSD                        | {func}`~is_openbsd`              | Platform     |
+|  ☁️  | {data}`~OPENCLOUDOS`          | OpenCloudOS                    | {func}`~is_opencloudos`          | Platform     |
+|  🦉  | {data}`~OPENEULER`            | openEuler                      | {func}`~is_openeuler`            | Platform     |
 |  🦎  | {data}`~OPENSUSE`             | openSUSE                       | {func}`~is_opensuse`             | Platform     |
 |  📶  | {data}`~OPENWRT`              | OpenWrt                        | {func}`~is_openwrt`              | Platform     |
 |  🦴  | {data}`~ORACLE`               | Oracle Linux                   | {func}`~is_oracle`               | Platform     |
@@ -246,11 +259,13 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  π   | {data}`~PI`                   | Pi                             | {func}`~is_pi`                   | Agent        |
 |  🍓  | {data}`~PIDORA`               | Pidora                         | {func}`~is_pidora`               | Platform     |
 |  🐹  | {data}`~PIKAOS`               | PikaOS                         | {func}`~is_pikaos`               | Platform     |
+|  🍭  | {data}`~POP_OS`               | Pop!\_OS                       | {func}`~is_pop_os`               | Platform     |
 |  🔷  | {data}`~POWERSHELL`           | PowerShell                     | {func}`~is_powershell`           | Shell        |
 |  ⚡  | {data}`~PPC`                  | PowerPC (32-bit)               | {func}`~is_ppc`                  | Architecture |
 |  ⚡  | {data}`~PPC64`                | PowerPC 64-bit (big-endian)    | {func}`~is_ppc64`                | Architecture |
 |  ⚡  | {data}`~PPC64LE`              | PowerPC 64-bit (little-endian) | {func}`~is_ppc64le`              | Architecture |
 |  🍓  | {data}`~RASPBIAN`             | Raspbian                       | {func}`~is_raspbian`             | Platform     |
+|  🧪  | {data}`~REDOX`                | Redox OS                       | {func}`~is_redox`                | Platform     |
 |  🎩  | {data}`~RHEL`                 | RedHat Enterprise Linux        | {func}`~is_rhel`                 | Platform     |
 |  🏞️  | {data}`~RIO`                  | Rio                            | {func}`~is_rio`                  | Terminal     |
 |  Ⅴ   | {data}`~RISCV32`              | RISC-V (32-bit)                | {func}`~is_riscv32`              | Architecture |
@@ -283,6 +298,7 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  ❓  | {data}`~UNKNOWN_PLATFORM`     | Unknown platform               | {func}`~is_unknown_platform`     | Platform     |
 |  ❓  | {data}`~UNKNOWN_SHELL`        | Unknown shell                  | {func}`~is_unknown_shell`        | Shell        |
 |  ❓  | {data}`~UNKNOWN_TERMINAL`     | Unknown terminal               | {func}`~is_unknown_terminal`     | Terminal     |
+|  🐲  | {data}`~UOS`                  | UnionTech OS                   | {func}`~is_uos`                  | Platform     |
 |  ∅   | {data}`~VOID`                 | Void Linux                     | {func}`~is_void`                 | Platform     |
 |  🔵  | {data}`~VSCODE_TERMINAL`      | VS Code Terminal               | {func}`~is_vscode_terminal`      | Terminal     |
 |  🌐  | {data}`~WASM32`               | WebAssembly (32-bit)           | {func}`~is_wasm32`               | Architecture |
@@ -298,6 +314,7 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  🐍  | {data}`~XONSH`                | Xonsh                          | {func}`~is_xonsh`                | Shell        |
 |  𝐗   | {data}`~XTERM`                | xterm                          | {func}`~is_xterm`                | Terminal     |
 |  🪵  | {data}`~ZELLIJ`               | Zellij                         | {func}`~is_zellij`               | Terminal     |
+|     | {data}`~ZORIN`                | Zorin OS                       | {func}`~is_zorin`                | Platform     |
 |  ℤ   | {data}`~ZSH`                  | Zsh                            | {func}`~is_zsh`                  | Shell        |
 
 <!-- mirror-end -->

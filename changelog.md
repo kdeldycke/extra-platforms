@@ -6,6 +6,9 @@
 > This version is **not released yet** and is under active development.
 
 - Add AOSC OS platform detection: `AOSC` / `is_aosc()` (via `ID=aosc` in `os-release`).
+- Add Linux distribution platforms `ALPAQUITA`, `AZURELINUX`, `BAZZITE`, `BLUEFIN`, `ELEMENTARY`, `GARUDA`, `INSTANTOS`, `KDE_NEON`, `OPENCLOUDOS`, `OPENEULER`, `POP_OS`, `UOS` and `ZORIN`, each detected by its `os-release` ID.
+- Add the `HARDENEDBSD` platform, detected by its `os-release` ID: `is_freebsd()` no longer matches a HardenedBSD host.
+- Add the `EMSCRIPTEN`, `IOS` and `REDOX` platforms, detected by `sys.platform`.
 
 ## [`15.1.0` (2026-12-19)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.1...v15.1.0)
 

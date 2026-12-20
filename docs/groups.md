@@ -36,11 +36,13 @@ Groups are iterable and sized:
 ```pycon
 >>> from extra_platforms import BSD
 >>> len(BSD)
-7
+9
 >>> for platform in BSD:
 ...     print(platform.id)
 dragonfly_bsd
 freebsd
+hardenedbsd
+ios
 macos
 midnightbsd
 netbsd
@@ -118,13 +120,27 @@ The {func}`~reduce` function finds the minimal set of groups and traits that cov
 ...     reduce,
 ...     DRAGONFLY_BSD,
 ...     FREEBSD,
+...     HARDENEDBSD,
+...     IOS,
 ...     MACOS,
 ...     MIDNIGHTBSD,
 ...     NETBSD,
 ...     OPENBSD,
 ...     SUNOS,
 ... )
->>> reduce([DRAGONFLY_BSD, FREEBSD, MACOS, MIDNIGHTBSD, NETBSD, OPENBSD, SUNOS])
+>>> reduce(
+...     [
+...         DRAGONFLY_BSD,
+...         FREEBSD,
+...         HARDENEDBSD,
+...         IOS,
+...         MACOS,
+...         MIDNIGHTBSD,
+...         NETBSD,
+...         OPENBSD,
+...         SUNOS,
+...     ]
+... )
 frozenset({Group(id='bsd', name='All BSD')})
 ```
 

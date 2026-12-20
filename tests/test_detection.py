@@ -35,20 +35,38 @@ from extra_platforms import (
     ALL_PLATFORMS,
     ALL_SHELLS,
     ALL_TRAITS,
+    ALPAQUITA,
     AOSC,
     ARCH_64_BIT,
     ARCHARM,
     ARMV7L,
     ARMV8L,
+    AZURELINUX,
     BASH,
+    BAZZITE,
+    BLUEFIN,
+    ELEMENTARY,
+    EMSCRIPTEN,
     FISH,
+    FREEBSD,
+    GARUDA,
     GRAVITY,
+    HARDENEDBSD,
     I686,
     ILLUMOS,
+    INSTANTOS,
+    IOS,
+    KDE_NEON,
+    OPENCLOUDOS,
+    OPENEULER,
+    POP_OS,
     POWERSHELL,
+    REDOX,
     SH,
     UNKNOWN_ARCHITECTURE,
+    UOS,
     X86_64,
+    ZORIN,
     ZSH,
     Group,
     Shell,
@@ -243,6 +261,88 @@ def test_aosc_keeps_its_own_platform(monkeypatch, fresh_caches):
     mock_platform_host(monkeypatch, sys_platform="linux", os_release="aosc")
 
     assert current_platform() is AOSC
+
+
+@pytest.mark.parametrize(
+    ("distro_id", "platform"),
+    (
+        # https://github.com/stanislav-tkach/os_info/blob/485b848106d81acc0c98dfcf7fafb77ad2dc6745/os_info/src/linux/tests/Alpaquita/etc/os-release#L2
+        ("alpaquita", ALPAQUITA),
+        # https://github.com/microsoft/azurelinux/blob/59465a636d32957f1b52e01800308bc48c563e30/SPECS/azurelinux-release/azurelinux-release.spec#L55
+        ("azurelinux", AZURELINUX),
+        # CBL-Mariner, the name of Azure Linux before its 3.0 release:
+        # https://github.com/microsoft/azurelinux/blob/a313d25a7693f86a6322ef0790a25740b1366940/SPECS/mariner-release/mariner-release.spec#L36
+        ("mariner", AZURELINUX),
+        # https://github.com/ublue-os/bazzite/blob/504b9fe93af4f4001297078ac80ed3e3f99c9290/build_files/image-info.sh#L49
+        ("bazzite", BAZZITE),
+        # https://github.com/ublue-os/bluefin/blob/86422ce565487d6d19bfe51dc26fa0825de08d59/build_files/base/00-image-info.sh#L47
+        ("bluefin", BLUEFIN),
+        # https://github.com/which-distro/os-release/blob/10dfd5bc0a22e0d4da9e3a8242a2794458cf268d/elementary/7#L7
+        ("elementary", ELEMENTARY),
+        # https://github.com/garuda-linux/pkgbuilds/blob/6ea3456d65b3efaedaff069b2fec62abf8915ed6/garuda-hooks/garuda-hooks-runner#L12
+        ("garuda", GARUDA),
+        # https://github.com/instantOS/instantCLI/blob/89a1c46ff53c981801b466a4b828a841d902a116/src/arch/arch_linux_variant.rs#L359
+        ("instantos", INSTANTOS),
+        # https://github.com/which-distro/os-release/blob/10dfd5bc0a22e0d4da9e3a8242a2794458cf268d/neon/22.04#L6
+        ("neon", KDE_NEON),
+        # https://github.com/stanislav-tkach/os_info/blob/485b848106d81acc0c98dfcf7fafb77ad2dc6745/os_info/src/linux/tests/OpenCloudOS/etc/os-release#L3
+        ("opencloudos", OPENCLOUDOS),
+        # https://github.com/which-distro/os-release/blob/10dfd5bc0a22e0d4da9e3a8242a2794458cf268d/openEuler/24.03#L3
+        ("openeuler", OPENEULER),
+        # https://github.com/pop-os/default-settings/blob/50057964f06bda2c961bc9960af6b5c2340a810e/src/release.sh#L13
+        ("pop", POP_OS),
+        # https://github.com/stanislav-tkach/os_info/blob/485b848106d81acc0c98dfcf7fafb77ad2dc6745/os_info/src/linux/tests/Uos/etc/os-release#L5
+        ("uos", UOS),
+        # https://github.com/which-distro/os-release/blob/10dfd5bc0a22e0d4da9e3a8242a2794458cf268d/zorin/17#L6
+        ("zorin", ZORIN),
+    ),
+)
+def test_os_release_id_identifies_distribution(
+    monkeypatch, distro_id, platform, fresh_caches
+):
+    """Each distribution resolves to its own platform from its `os-release` ID.
+
+    The comment above each case links the source that sets the ID.
+    """
+    mock_platform_host(monkeypatch, sys_platform="linux", os_release=distro_id)
+
+    assert current_platform() is platform
+
+
+@pytest.mark.parametrize(
+    ("distro_id", "platform"),
+    (("freebsd", FREEBSD), ("hardenedbsd", HARDENEDBSD)),
+)
+def test_hardenedbsd_is_not_freebsd(monkeypatch, distro_id, platform, fresh_caches):
+    """HardenedBSD shares FreeBSD's `sys.platform`, and its `os-release` ID differs.
+
+    It keeps
+    [`FreeBSD` as its system type](https://github.com/HardenedBSD/hardenedBSD/blob/274214796ac66326fad3c660195792765013d4af/sys/conf/newvers.sh#L52)
+    and writes
+    [`ID=hardenedbsd`](https://github.com/HardenedBSD/hardenedBSD/blob/274214796ac66326fad3c660195792765013d4af/libexec/rc/rc.d/os-release#L38).
+    """
+    mock_platform_host(monkeypatch, sys_platform="freebsd", os_release=distro_id)
+
+    assert current_platform() is platform
+
+
+@pytest.mark.parametrize(
+    ("sys_platform", "platform"),
+    (
+        ("emscripten", EMSCRIPTEN),
+        ("ios", IOS),
+        # An unlisted Unix gets its lowercased `uname -s` and major release:
+        # https://docs.python.org/3/library/sys.html#sys.platform
+        ("redox0", REDOX),
+    ),
+)
+def test_sys_platform_identifies_platform(
+    monkeypatch, sys_platform, platform, fresh_caches
+):
+    """These platforms are told apart by {data}`sys.platform` alone."""
+    mock_platform_host(monkeypatch, sys_platform=sys_platform)
+
+    assert current_platform() is platform
 
 
 @pytest.mark.parametrize(

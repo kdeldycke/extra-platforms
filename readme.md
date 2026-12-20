@@ -145,6 +145,7 @@ List all platforms of a family:
 >>> LINUX.members
 mappingproxy({
     'almalinux': Platform(id='almalinux', name='AlmaLinux'),
+    'alpaquita': Platform(id='alpaquita', name='Alpaquita Linux'),
     'alpine': Platform(id='alpine', name='Alpine Linux'),
     'altlinux': Platform(id='altlinux', name='ALT Linux'),
     'amzn': Platform(id='amzn', name='Amazon Linux'),
@@ -153,6 +154,9 @@ mappingproxy({
     'arch': Platform(id='arch', name='Arch Linux'),
     'archarm': Platform(id='archarm', name='Arch Linux ARM'),
     'artix': Platform(id='artix', name='Artix Linux'),
+    'azurelinux': Platform(id='azurelinux', name='Azure Linux'),
+    'bazzite': Platform(id='bazzite', name='Bazzite'),
+    'bluefin': Platform(id='bluefin', name='Bluefin'),
     'buildroot': Platform(id='buildroot', name='Buildroot'),
     'cachyos': Platform(id='cachyos', name='CachyOS'),
     'centos': Platform(id='centos', name='CentOS'),
@@ -161,15 +165,19 @@ mappingproxy({
     'cloudlinux': Platform(id='cloudlinux', name='CloudLinux OS'),
     'crux': Platform(id='crux', name='CRUX'),
     'debian': Platform(id='debian', name='Debian'),
+    'elementary': Platform(id='elementary', name='elementary OS'),
     'endeavouros': Platform(id='endeavouros', name='EndeavourOS'),
     'exherbo': Platform(id='exherbo', name='Exherbo Linux'),
     'fedora': Platform(id='fedora', name='Fedora'),
+    'garuda': Platform(id='garuda', name='Garuda Linux'),
     'generic_linux': Platform(id='generic_linux', name='Generic Linux'),
     'gentoo': Platform(id='gentoo', name='Gentoo Linux'),
     'gravity': Platform(id='gravity', name='Gravity Linux'),
     'guix': Platform(id='guix', name='Guix System'),
     'ibm_powerkvm': Platform(id='ibm_powerkvm', name='IBM PowerKVM'),
+    'instantos': Platform(id='instantos', name='instantOS'),
     'kali': Platform(id='kali', name='Kali Linux'),
+    'kde_neon': Platform(id='kde_neon', name='KDE neon'),
     'kvmibm': Platform(id='kvmibm', name='KVM for IBM z Systems'),
     'linuxmint': Platform(id='linuxmint', name='Linux Mint'),
     'mageia': Platform(id='mageia', name='Mageia'),
@@ -179,12 +187,15 @@ mappingproxy({
     'nobara': Platform(id='nobara', name='Nobara'),
     'nutyx': Platform(id='nutyx', name='NuTyX'),
     'omarchy': Platform(id='omarchy', name='Omarchy'),
+    'opencloudos': Platform(id='opencloudos', name='OpenCloudOS'),
+    'openeuler': Platform(id='openeuler', name='openEuler'),
     'opensuse': Platform(id='opensuse', name='openSUSE'),
     'openwrt': Platform(id='openwrt', name='OpenWrt'),
     'oracle': Platform(id='oracle', name='Oracle Linux'),
     'parallels': Platform(id='parallels', name='Parallels'),
     'pidora': Platform(id='pidora', name='Pidora'),
     'pikaos': Platform(id='pikaos', name='PikaOS'),
+    'pop_os': Platform(id='pop_os', name='Pop!_OS'),
     'raspbian': Platform(id='raspbian', name='Raspbian'),
     'rhel': Platform(id='rhel', name='RedHat Enterprise Linux'),
     'rocky': Platform(id='rocky', name='Rocky Linux'),
@@ -197,14 +208,17 @@ mappingproxy({
     'tuxedo': Platform(id='tuxedo', name='Tuxedo OS'),
     'ubuntu': Platform(id='ubuntu', name='Ubuntu'),
     'ultramarine': Platform(id='ultramarine', name='Ultramarine'),
+    'uos': Platform(id='uos', name='UnionTech OS'),
     'void': Platform(id='void', name='Void Linux'),
     'webos': Platform(id='webos', name='webOS'),
     'xenserver': Platform(id='xenserver', name='XenServer'),
+    'zorin': Platform(id='zorin', name='Zorin OS'),
 })
 >>> LINUX.member_ids
-frozenset({'rocky', 'kvmibm', 'pidora', 'pikaos', 'sourcemage', 'sles', 'tuxedo', 'rhel', 'opensuse', 'android', 'aosc', 'ultramarine', 'fedora', 'ubuntu', 'nixos', 'generic_linux', 'oracle', 'buildroot', 'gentoo', 'gravity', 'void', 'webos', 'chromeos', 'almalinux', 'alpine', 'slackware', 'arch', 'archarm', 'artix', 'centos', 'amzn', 'xenserver', 'nobara', 'cachyos', 'cloudlinux', 'crux', 'nutyx', 'omarchy', 'ibm_powerkvm', 'kali', 'exherbo', 'mandriva', 'openwrt', 'raspbian', 'debian', 'endeavouros', 'altlinux', 'guix', 'slitaz', 'linuxmint', 'mageia', 'scientific', 'manjaro', 'parallels', 'clearlinux', 'solus'})
+frozenset({'rocky', 'kvmibm', 'pidora', 'pikaos', 'sourcemage', 'sles', 'tuxedo', 'rhel', 'opensuse', 'android', 'aosc', 'ultramarine', 'fedora', 'ubuntu', 'nixos', 'generic_linux', 'oracle', 'buildroot', 'gentoo', 'gravity', 'void', 'webos', 'chromeos', 'almalinux', 'alpine', 'slackware', 'arch', 'archarm', 'artix', 'centos', 'amzn', 'xenserver', 'nobara', 'cachyos', 'cloudlinux', 'crux', 'nutyx', 'omarchy', 'ibm_powerkvm', 'kali', 'exherbo', 'mandriva', 'openwrt', 'raspbian', 'debian', 'endeavouros', 'altlinux', 'guix', 'slitaz', 'linuxmint', 'mageia', 'scientific', 'manjaro', 'parallels', 'clearlinux', 'solus', 'alpaquita', 'azurelinux', 'bazzite', 'bluefin', 'elementary', 'garuda', 'instantos', 'kde_neon', 'opencloudos', 'openeuler', 'pop_os', 'uos', 'zorin'})
 >>> print("\n".join([p.name for p in LINUX]))
 AlmaLinux
+Alpaquita Linux
 Alpine Linux
 ALT Linux
 Amazon Linux
@@ -213,6 +227,9 @@ AOSC OS
 Arch Linux
 Arch Linux ARM
 Artix Linux
+Azure Linux
+Bazzite
+Bluefin
 Buildroot
 CachyOS
 CentOS
@@ -221,15 +238,19 @@ Clear Linux OS
 CloudLinux OS
 CRUX
 Debian
+elementary OS
 EndeavourOS
 Exherbo Linux
 Fedora
+Garuda Linux
 Generic Linux
 Gentoo Linux
 Gravity Linux
 Guix System
 IBM PowerKVM
+instantOS
 Kali Linux
+KDE neon
 KVM for IBM z Systems
 Linux Mint
 Mageia
@@ -239,12 +260,15 @@ NixOS
 Nobara
 NuTyX
 Omarchy
+OpenCloudOS
+openEuler
 openSUSE
 OpenWrt
 Oracle Linux
 Parallels
 Pidora
 PikaOS
+Pop!_OS
 Raspbian
 RedHat Enterprise Linux
 Rocky Linux
@@ -257,9 +281,11 @@ Source Mage GNU/Linux
 Tuxedo OS
 Ubuntu
 Ultramarine
+UnionTech OS
 Void Linux
 webOS
 XenServer
+Zorin OS
 ```
 
 Reduce a disparate collection of groups and platforms into a minimal descriptive set, by grouping all platforms into families:
@@ -356,13 +382,16 @@ mindmap
             (🔥 ILLUMOS)
             (🌞 SOLARIS)
         )🅟 OTHER_POSIX(
+            (🔗 EMSCRIPTEN)
             (🍂 HAIKU)
             (🦬 HURD)
+            (🧪 REDOX)
         )≚ LINUX_LAYERS(
             (⊞ WSL1)
             (⊞ WSL2)
         )🐧 LINUX(
             ( ALMALINUX)
+            (🔔 ALPAQUITA)
             (🏔️ ALPINE)
             (Δ ALTLINUX)
             (⤻ AMZN)
@@ -371,6 +400,9 @@ mindmap
             (🎗️ ARCH)
             (🦾 ARCHARM)
             (⟁ ARTIX)
+            (⚓ AZURELINUX)
+            (🕹️ BAZZITE)
+            (🦖 BLUEFIN)
             (⛑️ BUILDROOT)
             (⌬ CACHYOS)
             (💠 CENTOS)
@@ -379,15 +411,19 @@ mindmap
             (꩜ CLOUDLINUX)
             (✜ CRUX)
             (🌀 DEBIAN)
+            ( ELEMENTARY)
             (🚀 ENDEAVOUROS)
             (🐽 EXHERBO)
             (🎩 FEDORA)
+            (🦅 GARUDA)
             (🥚 GENERIC_LINUX)
             (🗜️ GENTOO)
             (🪐 GRAVITY)
             (🐃 GUIX)
             (🤹 IBM_POWERKVM)
+            (⏲️ INSTANTOS)
             (🔱 KALI)
+            (💡 KDE_NEON)
             (🤹 KVMIBM)
             (🌿 LINUXMINT)
             (⍥ MAGEIA)
@@ -397,12 +433,15 @@ mindmap
             ( NOBARA)
             (🃏 NUTYX)
             (⧈ OMARCHY)
+            (☁️ OPENCLOUDOS)
+            (🦉 OPENEULER)
             (🦎 OPENSUSE)
             (📶 OPENWRT)
             (🦴 ORACLE)
             (∥ PARALLELS)
             (🍓 PIDORA)
             (🐹 PIKAOS)
+            (🍭 POP_OS)
             (🍓 RASPBIAN)
             (🎩 RHEL)
             (⛰️ ROCKY)
@@ -415,12 +454,16 @@ mindmap
             (🤵 TUXEDO)
             (🎯 UBUNTU)
             (🌊 ULTRAMARINE)
+            (🐲 UOS)
             (∅ VOID)
             (🌴 WEBOS)
             (Ⓧ XENSERVER)
+            ( ZORIN)
         )Ⓑ BSD(
             (🪰 DRAGONFLY_BSD)
             (😈 FREEBSD)
+            (🛡️ HARDENEDBSD)
+            (📲 IOS)
             (🍎 MACOS)
             (🌘 MIDNIGHTBSD)
             (🚩 NETBSD)

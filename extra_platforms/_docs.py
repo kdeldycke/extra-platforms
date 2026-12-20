@@ -31,6 +31,7 @@ imported while building or refreshing the documentation.
 
 from __future__ import annotations
 
+import re
 from operator import attrgetter
 from textwrap import dedent, indent
 
@@ -54,6 +55,15 @@ _GROUP_API_FUNCTIONS = (
 """Trait and group operation functions documented in their own groups.md section.
 
 Excluded from automodule directives so groups.md stays their canonical location.
+"""
+
+_DELIMITING_UNDERSCORE = re.compile(r"(?<![^\W_])_|_(?![^\W_])")
+"""An underscore with no letter or digit on one of its sides.
+
+`mdformat` escapes an underscore beside a punctuation mark or a space, as it
+can open or close emphasis. A mirror region must hold the Markdown that
+`mdformat` writes, or the generator and the formatter rewrite each other:
+`Pop!_OS` becomes `Pop!\\_OS`.
 """
 
 
@@ -92,7 +102,7 @@ def generate_trait_table(
         row = [
             trait.icon,
             f"{{data}}`~{trait.symbol_id}`",
-            trait.name,
+            _DELIMITING_UNDERSCORE.sub(r"\\_", trait.name),
             f"{{func}}`~{trait.detection_func_id}`",
         ]
         if include_type:

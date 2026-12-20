@@ -71,6 +71,7 @@ print(generate_trait_table(ALL_PLATFORMS))
 | :--: | :--------------------- | :----------------------------- | :------------------------ |
 |  ➿  | {data}`~AIX`           | IBM AIX                        | {func}`~is_aix`           |
 |     | {data}`~ALMALINUX`     | AlmaLinux                      | {func}`~is_almalinux`     |
+|  🔔  | {data}`~ALPAQUITA`     | Alpaquita Linux                | {func}`~is_alpaquita`     |
 |  🏔️  | {data}`~ALPINE`        | Alpine Linux                   | {func}`~is_alpine`        |
 |  Δ   | {data}`~ALTLINUX`      | ALT Linux                      | {func}`~is_altlinux`      |
 |  ⤻   | {data}`~AMZN`          | Amazon Linux                   | {func}`~is_amzn`          |
@@ -79,6 +80,9 @@ print(generate_trait_table(ALL_PLATFORMS))
 |  🎗️  | {data}`~ARCH`          | Arch Linux                     | {func}`~is_arch`          |
 |  🦾  | {data}`~ARCHARM`       | Arch Linux ARM                 | {func}`~is_archarm`       |
 |  ⟁   | {data}`~ARTIX`         | Artix Linux                    | {func}`~is_artix`         |
+|  ⚓  | {data}`~AZURELINUX`    | Azure Linux                    | {func}`~is_azurelinux`    |
+|  🕹️  | {data}`~BAZZITE`       | Bazzite                        | {func}`~is_bazzite`       |
+|  🦖  | {data}`~BLUEFIN`       | Bluefin                        | {func}`~is_bluefin`       |
 |  ⛑️  | {data}`~BUILDROOT`     | Buildroot                      | {func}`~is_buildroot`     |
 |  ⌬   | {data}`~CACHYOS`       | CachyOS                        | {func}`~is_cachyos`       |
 |  💠  | {data}`~CENTOS`        | CentOS                         | {func}`~is_centos`        |
@@ -89,19 +93,26 @@ print(generate_trait_table(ALL_PLATFORMS))
 |  Ͼ   | {data}`~CYGWIN`        | Cygwin                         | {func}`~is_cygwin`        |
 |  🌀  | {data}`~DEBIAN`        | Debian                         | {func}`~is_debian`        |
 |  🪰  | {data}`~DRAGONFLY_BSD` | DragonFly BSD                  | {func}`~is_dragonfly_bsd` |
+|     | {data}`~ELEMENTARY`    | elementary OS                  | {func}`~is_elementary`    |
+|  🔗  | {data}`~EMSCRIPTEN`    | Emscripten                     | {func}`~is_emscripten`    |
 |  🚀  | {data}`~ENDEAVOUROS`   | EndeavourOS                    | {func}`~is_endeavouros`   |
 |  🐽  | {data}`~EXHERBO`       | Exherbo Linux                  | {func}`~is_exherbo`       |
 |  🎩  | {data}`~FEDORA`        | Fedora                         | {func}`~is_fedora`        |
 |  😈  | {data}`~FREEBSD`       | FreeBSD                        | {func}`~is_freebsd`       |
+|  🦅  | {data}`~GARUDA`        | Garuda Linux                   | {func}`~is_garuda`        |
 |  🥚  | {data}`~GENERIC_LINUX` | Generic Linux                  | {func}`~is_generic_linux` |
 |  🗜️  | {data}`~GENTOO`        | Gentoo Linux                   | {func}`~is_gentoo`        |
 |  🪐  | {data}`~GRAVITY`       | Gravity Linux                  | {func}`~is_gravity`       |
 |  🐃  | {data}`~GUIX`          | Guix System                    | {func}`~is_guix`          |
 |  🍂  | {data}`~HAIKU`         | Haiku                          | {func}`~is_haiku`         |
+|  🛡️  | {data}`~HARDENEDBSD`   | HardenedBSD                    | {func}`~is_hardenedbsd`   |
 |  🦬  | {data}`~HURD`          | GNU/Hurd                       | {func}`~is_hurd`          |
 |  🤹  | {data}`~IBM_POWERKVM`  | IBM PowerKVM                   | {func}`~is_ibm_powerkvm`  |
 |  🔥  | {data}`~ILLUMOS`       | illumos                        | {func}`~is_illumos`       |
+|  ⏲️  | {data}`~INSTANTOS`     | instantOS                      | {func}`~is_instantos`     |
+|  📲  | {data}`~IOS`           | iOS                            | {func}`~is_ios`           |
 |  🔱  | {data}`~KALI`          | Kali Linux                     | {func}`~is_kali`          |
+|  💡  | {data}`~KDE_NEON`      | KDE neon                       | {func}`~is_kde_neon`      |
 |  🤹  | {data}`~KVMIBM`        | KVM for IBM z Systems          | {func}`~is_kvmibm`        |
 |  🌿  | {data}`~LINUXMINT`     | Linux Mint                     | {func}`~is_linuxmint`     |
 |  🍎  | {data}`~MACOS`         | macOS                          | {func}`~is_macos`         |
@@ -115,6 +126,8 @@ print(generate_trait_table(ALL_PLATFORMS))
 |  🃏  | {data}`~NUTYX`         | NuTyX                          | {func}`~is_nutyx`         |
 |  ⧈   | {data}`~OMARCHY`       | Omarchy                        | {func}`~is_omarchy`       |
 |  🐡  | {data}`~OPENBSD`       | OpenBSD                        | {func}`~is_openbsd`       |
+|  ☁️  | {data}`~OPENCLOUDOS`   | OpenCloudOS                    | {func}`~is_opencloudos`   |
+|  🦉  | {data}`~OPENEULER`     | openEuler                      | {func}`~is_openeuler`     |
 |  🦎  | {data}`~OPENSUSE`      | openSUSE                       | {func}`~is_opensuse`      |
 |  📶  | {data}`~OPENWRT`       | OpenWrt                        | {func}`~is_openwrt`       |
 |  🦴  | {data}`~ORACLE`        | Oracle Linux                   | {func}`~is_oracle`        |
@@ -122,7 +135,9 @@ print(generate_trait_table(ALL_PLATFORMS))
 |  ∥   | {data}`~PARALLELS`     | Parallels                      | {func}`~is_parallels`     |
 |  🍓  | {data}`~PIDORA`        | Pidora                         | {func}`~is_pidora`        |
 |  🐹  | {data}`~PIKAOS`        | PikaOS                         | {func}`~is_pikaos`        |
+|  🍭  | {data}`~POP_OS`        | Pop!\_OS                       | {func}`~is_pop_os`        |
 |  🍓  | {data}`~RASPBIAN`      | Raspbian                       | {func}`~is_raspbian`      |
+|  🧪  | {data}`~REDOX`         | Redox OS                       | {func}`~is_redox`         |
 |  🎩  | {data}`~RHEL`          | RedHat Enterprise Linux        | {func}`~is_rhel`          |
 |  ⛰️  | {data}`~ROCKY`         | Rocky Linux                    | {func}`~is_rocky`         |
 |  ⚛️  | {data}`~SCIENTIFIC`    | Scientific Linux               | {func}`~is_scientific`    |
@@ -136,12 +151,14 @@ print(generate_trait_table(ALL_PLATFORMS))
 |  🤵  | {data}`~TUXEDO`        | Tuxedo OS                      | {func}`~is_tuxedo`        |
 |  🎯  | {data}`~UBUNTU`        | Ubuntu                         | {func}`~is_ubuntu`        |
 |  🌊  | {data}`~ULTRAMARINE`   | Ultramarine                    | {func}`~is_ultramarine`   |
+|  🐲  | {data}`~UOS`           | UnionTech OS                   | {func}`~is_uos`           |
 |  ∅   | {data}`~VOID`          | Void Linux                     | {func}`~is_void`          |
 |  🌴  | {data}`~WEBOS`         | webOS                          | {func}`~is_webos`         |
 |  🪟  | {data}`~WINDOWS`       | Windows                        | {func}`~is_windows`       |
 |  ⊞   | {data}`~WSL1`          | Windows Subsystem for Linux v1 | {func}`~is_wsl1`          |
 |  ⊞   | {data}`~WSL2`          | Windows Subsystem for Linux v2 | {func}`~is_wsl2`          |
 |  Ⓧ   | {data}`~XENSERVER`     | XenServer                      | {func}`~is_xenserver`     |
+|     | {data}`~ZORIN`         | Zorin OS                       | {func}`~is_zorin`         |
 
 ```{hint}
 The {data}`~UNKNOWN_PLATFORM` trait represents an unrecognized
@@ -213,14 +230,15 @@ config: {"sankey": {"showValues": false, "width": 800, "height": 800}}
 ---
 sankey-beta
 
-ALL_PLATFORMS,LINUX,56
-ALL_PLATFORMS,BSD,7
+ALL_PLATFORMS,LINUX,69
+ALL_PLATFORMS,BSD,9
+ALL_PLATFORMS,OTHER_POSIX,4
 ALL_PLATFORMS,SYSTEM_V,3
 ALL_PLATFORMS,UNIX_LAYERS,2
-ALL_PLATFORMS,OTHER_POSIX,2
 ALL_PLATFORMS,LINUX_LAYERS,2
 ALL_PLATFORMS,ALL_WINDOWS,1
 LINUX,ALMALINUX,1
+LINUX,ALPAQUITA,1
 LINUX,ALPINE,1
 LINUX,ALTLINUX,1
 LINUX,AMZN,1
@@ -229,6 +247,9 @@ LINUX,AOSC,1
 LINUX,ARCH,1
 LINUX,ARCHARM,1
 LINUX,ARTIX,1
+LINUX,AZURELINUX,1
+LINUX,BAZZITE,1
+LINUX,BLUEFIN,1
 LINUX,BUILDROOT,1
 LINUX,CACHYOS,1
 LINUX,CENTOS,1
@@ -237,15 +258,19 @@ LINUX,CLEARLINUX,1
 LINUX,CLOUDLINUX,1
 LINUX,CRUX,1
 LINUX,DEBIAN,1
+LINUX,ELEMENTARY,1
 LINUX,ENDEAVOUROS,1
 LINUX,EXHERBO,1
 LINUX,FEDORA,1
+LINUX,GARUDA,1
 LINUX,GENERIC_LINUX,1
 LINUX,GENTOO,1
 LINUX,GRAVITY,1
 LINUX,GUIX,1
 LINUX,IBM_POWERKVM,1
+LINUX,INSTANTOS,1
 LINUX,KALI,1
+LINUX,KDE_NEON,1
 LINUX,KVMIBM,1
 LINUX,LINUXMINT,1
 LINUX,MAGEIA,1
@@ -255,12 +280,15 @@ LINUX,NIXOS,1
 LINUX,NOBARA,1
 LINUX,NUTYX,1
 LINUX,OMARCHY,1
+LINUX,OPENCLOUDOS,1
+LINUX,OPENEULER,1
 LINUX,OPENSUSE,1
 LINUX,OPENWRT,1
 LINUX,ORACLE,1
 LINUX,PARALLELS,1
 LINUX,PIDORA,1
 LINUX,PIKAOS,1
+LINUX,POP_OS,1
 LINUX,RASPBIAN,1
 LINUX,RHEL,1
 LINUX,ROCKY,1
@@ -273,23 +301,29 @@ LINUX,SOURCEMAGE,1
 LINUX,TUXEDO,1
 LINUX,UBUNTU,1
 LINUX,ULTRAMARINE,1
+LINUX,UOS,1
 LINUX,VOID,1
 LINUX,WEBOS,1
 LINUX,XENSERVER,1
+LINUX,ZORIN,1
 BSD,DRAGONFLY_BSD,1
 BSD,FREEBSD,1
+BSD,HARDENEDBSD,1
+BSD,IOS,1
 BSD,MACOS,1
 BSD,MIDNIGHTBSD,1
 BSD,NETBSD,1
 BSD,OPENBSD,1
 BSD,SUNOS,1
+OTHER_POSIX,EMSCRIPTEN,1
+OTHER_POSIX,HAIKU,1
+OTHER_POSIX,HURD,1
+OTHER_POSIX,REDOX,1
 SYSTEM_V,AIX,1
 SYSTEM_V,ILLUMOS,1
 SYSTEM_V,SOLARIS,1
 UNIX_LAYERS,CYGWIN,1
 UNIX_LAYERS,OS400,1
-OTHER_POSIX,HAIKU,1
-OTHER_POSIX,HURD,1
 LINUX_LAYERS,WSL1,1
 LINUX_LAYERS,WSL2,1
 ALL_WINDOWS,WINDOWS,1
@@ -323,13 +357,16 @@ mindmap
             (🔥 ILLUMOS)
             (🌞 SOLARIS)
         )🅟 OTHER_POSIX(
+            (🔗 EMSCRIPTEN)
             (🍂 HAIKU)
             (🦬 HURD)
+            (🧪 REDOX)
         )≚ LINUX_LAYERS(
             (⊞ WSL1)
             (⊞ WSL2)
         )🐧 LINUX(
             ( ALMALINUX)
+            (🔔 ALPAQUITA)
             (🏔️ ALPINE)
             (Δ ALTLINUX)
             (⤻ AMZN)
@@ -338,6 +375,9 @@ mindmap
             (🎗️ ARCH)
             (🦾 ARCHARM)
             (⟁ ARTIX)
+            (⚓ AZURELINUX)
+            (🕹️ BAZZITE)
+            (🦖 BLUEFIN)
             (⛑️ BUILDROOT)
             (⌬ CACHYOS)
             (💠 CENTOS)
@@ -346,15 +386,19 @@ mindmap
             (꩜ CLOUDLINUX)
             (✜ CRUX)
             (🌀 DEBIAN)
+            ( ELEMENTARY)
             (🚀 ENDEAVOUROS)
             (🐽 EXHERBO)
             (🎩 FEDORA)
+            (🦅 GARUDA)
             (🥚 GENERIC_LINUX)
             (🗜️ GENTOO)
             (🪐 GRAVITY)
             (🐃 GUIX)
             (🤹 IBM_POWERKVM)
+            (⏲️ INSTANTOS)
             (🔱 KALI)
+            (💡 KDE_NEON)
             (🤹 KVMIBM)
             (🌿 LINUXMINT)
             (⍥ MAGEIA)
@@ -364,12 +408,15 @@ mindmap
             ( NOBARA)
             (🃏 NUTYX)
             (⧈ OMARCHY)
+            (☁️ OPENCLOUDOS)
+            (🦉 OPENEULER)
             (🦎 OPENSUSE)
             (📶 OPENWRT)
             (🦴 ORACLE)
             (∥ PARALLELS)
             (🍓 PIDORA)
             (🐹 PIKAOS)
+            (🍭 POP_OS)
             (🍓 RASPBIAN)
             (🎩 RHEL)
             (⛰️ ROCKY)
@@ -382,12 +429,16 @@ mindmap
             (🤵 TUXEDO)
             (🎯 UBUNTU)
             (🌊 ULTRAMARINE)
+            (🐲 UOS)
             (∅ VOID)
             (🌴 WEBOS)
             (Ⓧ XENSERVER)
+            ( ZORIN)
         )Ⓑ BSD(
             (🪰 DRAGONFLY_BSD)
             (😈 FREEBSD)
+            (🛡️ HARDENEDBSD)
+            (📲 IOS)
             (🍎 MACOS)
             (🌘 MIDNIGHTBSD)
             (🚩 NETBSD)

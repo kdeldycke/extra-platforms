@@ -542,6 +542,10 @@ _GROUP_IDS = frozenset(group.id for group in ALL_GROUPS)
 
 _SYMBOL_REF = re.compile(r"\{data\}`~([A-Z0-9_]+)`")
 
+# A backslash before an ASCII punctuation mark, which Markdown renders as the
+# mark alone: the `Pop!\_OS` cell renders as `Pop!_OS`.
+_MARKDOWN_ESCAPE = re.compile(r"\\([!-/:-@\[-`{-~])")
+
 # Hand-written roster tables of the documentation. Each page maps to the first
 # characters of the line opening its table, and to the population its rows cover.
 _ROSTERS = {
@@ -609,6 +613,7 @@ def test_doc_roster_repeats_icon_and_name(page):
 
     for row_id, cells in _roster_rows(page):
         icon, _symbol, name = cells[:3]
+        name = _MARKDOWN_ESCAPE.sub(r"\1", name)
         owner = by_id[row_id]
         assert icon == owner.icon, (
             f"docs/{page} shows icon {icon!r} for {owner.id!r}, which declares "

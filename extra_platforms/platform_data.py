@@ -60,6 +60,10 @@ character depending on the fonts.
 ```
 """
 
+ALPAQUITA = Platform(
+    "alpaquita", "Alpaquita Linux", "🔔", "https://bell-sw.com/alpaquita-linux/"
+)
+
 ALPINE = Platform("alpine", "Alpine Linux", "🏔️", "https://alpinelinux.org")
 
 ALTLINUX = Platform("altlinux", "ALT Linux", "Δ", "https://altlinux.org")
@@ -96,6 +100,35 @@ platform takes a mechanical arm, for ARM.
 
 ARTIX = Platform("artix", "Artix Linux", "⟁", "https://artixlinux.org")
 
+AZURELINUX = Platform(
+    "azurelinux", "Azure Linux", "⚓", "https://github.com/microsoft/azurelinux"
+)
+"""
+```{note}
+The 🌊 that Starship gives this distribution is already taken by
+{data}`~extra_platforms.ULTRAMARINE`, so this platform takes an anchor, for
+Mariner, its name until its 3.0 release.
+```
+"""
+
+BAZZITE = Platform("bazzite", "Bazzite", "🕹️", "https://bazzite.gg")
+"""
+```{note}
+The 🎮 that Starship gives Bazzite is already taken by
+{data}`~extra_platforms.GPU_TERMINALS`, so this platform takes a joystick,
+for its focus on gaming.
+```
+"""
+
+BLUEFIN = Platform("bluefin", "Bluefin", "🦖", "https://projectbluefin.io")
+"""
+```{note}
+The 🐟 that Starship gives Bluefin is already taken by
+{data}`~extra_platforms.FISH`, so this platform takes a dinosaur, after the
+*Deinonychus* mascot of the project.
+```
+"""
+
 BUILDROOT = Platform("buildroot", "Buildroot", "⛑️", "https://buildroot.org")
 
 CACHYOS = Platform("cachyos", "CachyOS", "⌬", "https://cachyos.org")
@@ -120,6 +153,24 @@ DRAGONFLY_BSD = Platform(
     "dragonfly_bsd", "DragonFly BSD", "🪰", "https://www.dragonflybsd.org"
 )
 
+ELEMENTARY = Platform("elementary", "elementary OS", "", "https://elementary.io")
+"""
+```{note}
+elementary OS has no representative Unicode emoji, and the 🍏 that
+Starship gives it is already taken by {data}`~extra_platforms.APPLE_TERMINAL`. So like
+{data}`~extra_platforms.ALMALINUX` it uses a [NerdFont](https://www.nerdfonts.com)
+icon instead:
+[`` (`nf-linux-elementary`,
+`f309`)](https://www.nerdfonts.com/cheat-sheet?glyphSearch=nf-linux-elementary).
+
+The side-effect of using a NerdFont character is it will only display correctly
+when using a supported font. Otherwise, it will appear as an unknown or invisible
+character depending on the fonts.
+```
+"""
+
+EMSCRIPTEN = Platform("emscripten", "Emscripten", "🔗", "https://emscripten.org")
+
 ENDEAVOUROS = Platform("endeavouros", "EndeavourOS", "🚀", "https://endeavouros.com")
 
 EXHERBO = Platform("exherbo", "Exherbo Linux", "🐽", "https://exherbolinux.org")
@@ -127,6 +178,8 @@ EXHERBO = Platform("exherbo", "Exherbo Linux", "🐽", "https://exherbolinux.org
 FEDORA = Platform("fedora", "Fedora", "🎩", "https://fedoraproject.org")
 
 FREEBSD = Platform("freebsd", "FreeBSD", "😈", "https://freebsd.org")
+
+GARUDA = Platform("garuda", "Garuda Linux", "🦅", "https://garudalinux.org")
 
 GENERIC_LINUX = Platform("generic_linux", "Generic Linux", "🥚", "https://kernel.org")
 
@@ -144,6 +197,8 @@ GUIX = Platform("guix", "Guix System", "🐃", "https://guix.gnu.org")
 
 HAIKU = Platform("haiku", "Haiku", "🍂", "https://www.haiku-os.org")
 
+HARDENEDBSD = Platform("hardenedbsd", "HardenedBSD", "🛡️", "https://hardenedbsd.org")
+
 HURD = Platform("hurd", "GNU/Hurd", "🦬", "https://www.gnu.org/software/hurd/")
 
 IBM_POWERKVM = Platform(
@@ -155,7 +210,27 @@ IBM_POWERKVM = Platform(
 
 ILLUMOS = Platform("illumos", "illumos", "🔥", "https://illumos.org")
 
+INSTANTOS = Platform("instantos", "instantOS", "⏲️", "https://instantos.io")
+
+IOS = Platform("ios", "iOS", "📲", "https://www.apple.com/os/ios/")
+"""
+```{note}
+The 📱 that Starship gives iOS is already taken by the ARM
+architectures, like {data}`~extra_platforms.AARCH64`, so this platform takes
+a phone with an arrow.
+```
+"""
+
 KALI = Platform("kali", "Kali Linux", "🔱", "https://kali.org")
+
+KDE_NEON = Platform("kde_neon", "KDE neon", "💡", "https://neon.kde.org")
+"""
+```{note}
+The ⚛️ that Starship gives KDE neon is already taken by
+{data}`~extra_platforms.SCIENTIFIC`, so this platform takes a light bulb, for
+neon.
+```
+"""
 
 KVMIBM = Platform(
     "kvmibm", "KVM for IBM z Systems", "🤹", "https://ibm.com/products/kvm/"
@@ -207,6 +282,10 @@ OMARCHY = Platform("omarchy", "Omarchy", "⧈", "https://omarchy.org")
 
 OPENBSD = Platform("openbsd", "OpenBSD", "🐡", "https://openbsd.org")
 
+OPENCLOUDOS = Platform("opencloudos", "OpenCloudOS", "☁️", "https://opencloudos.org")
+
+OPENEULER = Platform("openeuler", "openEuler", "🦉", "https://www.openeuler.org/en/")
+
 OPENSUSE = Platform("opensuse", "openSUSE", "🦎", "https://opensuse.org")
 
 OPENWRT = Platform("openwrt", "OpenWrt", "📶", "https://openwrt.org")
@@ -226,7 +305,11 @@ PIDORA = Platform(
 
 PIKAOS = Platform("pikaos", "PikaOS", "🐹", "https://pika-os.com")
 
+POP_OS = Platform("pop_os", "Pop!_OS", "🍭", "https://system76.com/pop/")
+
 RASPBIAN = Platform("raspbian", "Raspbian", "🍓", "https://raspberrypi.com/software/")
+
+REDOX = Platform("redox", "Redox OS", "🧪", "https://www.redox-os.org")
 
 RHEL = Platform("rhel", "RedHat Enterprise Linux", "🎩", "https://redhat.com/rhel/")
 
@@ -283,6 +366,8 @@ UNKNOWN_PLATFORM = Platform(
     "https://en.wikipedia.org/wiki/Computer_platform",
 )
 
+UOS = Platform("uos", "UnionTech OS", "🐲", "https://www.uniontech.com")
+
 VOID = Platform("void", "Void Linux", "∅", "https://voidlinux.org/")
 
 WEBOS = Platform("webos", "webOS", "🌴", "https://webostv.developer.lge.com")
@@ -304,3 +389,19 @@ WSL2 = Platform(
 )
 
 XENSERVER = Platform("xenserver", "XenServer", "Ⓧ", "https://xenproject.org")
+
+ZORIN = Platform("zorin", "Zorin OS", "", "https://zorin.com/os/")
+"""
+```{note}
+Zorin OS has no representative Unicode emoji, and the 🔹 that
+Starship gives it is a geometric shape, which this library keeps for groups. So like
+{data}`~extra_platforms.ALMALINUX` it uses a [NerdFont](https://www.nerdfonts.com)
+icon instead:
+[`` (`nf-linux-zorin`,
+`f32f`)](https://www.nerdfonts.com/cheat-sheet?glyphSearch=nf-linux-zorin).
+
+The side-effect of using a NerdFont character is it will only display correctly
+when using a supported font. Otherwise, it will appear as an unknown or invisible
+character depending on the fonts.
+```
+"""

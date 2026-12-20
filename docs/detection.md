@@ -28,6 +28,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_aix`                  |  ➿  | {data}`~AIX`                  |
 | {func}`~is_alacritty`            |  🔳  | {data}`~ALACRITTY`            |
 | {func}`~is_almalinux`            |     | {data}`~ALMALINUX`            |
+| {func}`~is_alpaquita`            |  🔔  | {data}`~ALPAQUITA`            |
 | {func}`~is_alpine`               |  🏔️  | {data}`~ALPINE`               |
 | {func}`~is_altlinux`             |  Δ   | {data}`~ALTLINUX`             |
 | {func}`~is_amzn`                 |  ⤻   | {data}`~AMZN`                 |
@@ -57,9 +58,12 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_artix`                |  ⟁   | {data}`~ARTIX`                |
 | {func}`~is_ash`                  |  🪶  | {data}`~ASH`                  |
 | {func}`~is_azure_pipelines`      |  ═   | {data}`~AZURE_PIPELINES`      |
+| {func}`~is_azurelinux`           |  ⚓  | {data}`~AZURELINUX`           |
 | {func}`~is_bamboo`               |  ⟲   | {data}`~BAMBOO`               |
 | {func}`~is_bash`                 |  ＃  | {data}`~BASH`                 |
+| {func}`~is_bazzite`              |  🕹️  | {data}`~BAZZITE`              |
 | {func}`~is_big_endian`           |  ⬆️  | {data}`~BIG_ENDIAN`           |
+| {func}`~is_bluefin`              |  🦖  | {data}`~BLUEFIN`              |
 | {func}`~is_bourne_shells`        |  💲  | {data}`~BOURNE_SHELLS`        |
 | {func}`~is_bsd`                  |  Ⓑ   | {data}`~BSD`                  |
 | {func}`~is_bsd_not_macos`        |  🅱️  | {data}`~BSD_WITHOUT_MACOS`    |
@@ -88,12 +92,15 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_dash`                 |  💨  | {data}`~DASH`                 |
 | {func}`~is_debian`               |  🌀  | {data}`~DEBIAN`               |
 | {func}`~is_dragonfly_bsd`        |  🪰  | {data}`~DRAGONFLY_BSD`        |
+| {func}`~is_elementary`           |     | {data}`~ELEMENTARY`           |
+| {func}`~is_emscripten`           |  🔗  | {data}`~EMSCRIPTEN`           |
 | {func}`~is_endeavouros`          |  🚀  | {data}`~ENDEAVOUROS`          |
 | {func}`~is_exherbo`              |  🐽  | {data}`~EXHERBO`              |
 | {func}`~is_fedora`               |  🎩  | {data}`~FEDORA`               |
 | {func}`~is_fish`                 |  🐟  | {data}`~FISH`                 |
 | {func}`~is_foot`                 |  🦶  | {data}`~FOOT`                 |
 | {func}`~is_freebsd`              |  😈  | {data}`~FREEBSD`              |
+| {func}`~is_garuda`               |  🦅  | {data}`~GARUDA`               |
 | {func}`~is_gemini_cli`           |  ♊  | {data}`~GEMINI_CLI`           |
 | {func}`~is_generic_linux`        |  🥚  | {data}`~GENERIC_LINUX`        |
 | {func}`~is_gentoo`               |  🗜️  | {data}`~GENTOO`               |
@@ -106,6 +113,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_gravity`              |  🪐  | {data}`~GRAVITY`              |
 | {func}`~is_guix`                 |  🐃  | {data}`~GUIX`                 |
 | {func}`~is_haiku`                |  🍂  | {data}`~HAIKU`                |
+| {func}`~is_hardenedbsd`          |  🛡️  | {data}`~HARDENEDBSD`          |
 | {func}`~is_hermetic_build`       |  🥫  | {data}`~HERMETIC_BUILD`       |
 | {func}`~is_heroku_ci`            |  ⥁   | {data}`~HEROKU_CI`            |
 | {func}`~is_hurd`                 |  🦬  | {data}`~HURD`                 |
@@ -116,8 +124,11 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_ibm_mainframe`        |  🏢  | {data}`~IBM_MAINFRAME`        |
 | {func}`~is_ibm_powerkvm`         |  🤹  | {data}`~IBM_POWERKVM`         |
 | {func}`~is_illumos`              |  🔥  | {data}`~ILLUMOS`              |
+| {func}`~is_instantos`            |  ⏲️  | {data}`~INSTANTOS`            |
+| {func}`~is_ios`                  |  📲  | {data}`~IOS`                  |
 | {func}`~is_iterm2`               |  ⬛  | {data}`~ITERM2`               |
 | {func}`~is_kali`                 |  🔱  | {data}`~KALI`                 |
+| {func}`~is_kde_neon`             |  💡  | {data}`~KDE_NEON`             |
 | {func}`~is_kitty`                |  🐱  | {data}`~KITTY`                |
 | {func}`~is_konsole`              |  💎  | {data}`~KONSOLE`              |
 | {func}`~is_ksh`                  |  𝐊   | {data}`~KSH`                  |
@@ -147,6 +158,8 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_nutyx`                |  🃏  | {data}`~NUTYX`                |
 | {func}`~is_omarchy`              |  ⧈   | {data}`~OMARCHY`              |
 | {func}`~is_openbsd`              |  🐡  | {data}`~OPENBSD`              |
+| {func}`~is_opencloudos`          |  ☁️  | {data}`~OPENCLOUDOS`          |
+| {func}`~is_openeuler`            |  🦉  | {data}`~OPENEULER`            |
 | {func}`~is_opensuse`             |  🦎  | {data}`~OPENSUSE`             |
 | {func}`~is_openwrt`              |  📶  | {data}`~OPENWRT`              |
 | {func}`~is_oracle`               |  🦴  | {data}`~ORACLE`               |
@@ -157,12 +170,14 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_pi`                   |  π   | {data}`~PI`                   |
 | {func}`~is_pidora`               |  🍓  | {data}`~PIDORA`               |
 | {func}`~is_pikaos`               |  🐹  | {data}`~PIKAOS`               |
+| {func}`~is_pop_os`               |  🍭  | {data}`~POP_OS`               |
 | {func}`~is_powerpc`              |  ⚡  | {data}`~POWERPC`              |
 | {func}`~is_powershell`           |  🔷  | {data}`~POWERSHELL`           |
 | {func}`~is_ppc`                  |  ⚡  | {data}`~PPC`                  |
 | {func}`~is_ppc64`                |  ⚡  | {data}`~PPC64`                |
 | {func}`~is_ppc64le`              |  ⚡  | {data}`~PPC64LE`              |
 | {func}`~is_raspbian`             |  🍓  | {data}`~RASPBIAN`             |
+| {func}`~is_redox`                |  🧪  | {data}`~REDOX`                |
 | {func}`~is_rhel`                 |  🎩  | {data}`~RHEL`                 |
 | {func}`~is_rio`                  |  🏞️  | {data}`~RIO`                  |
 | {func}`~is_riscv`                |  Ⅴ   | {data}`~RISCV`                |
@@ -201,6 +216,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_unknown_platform`     |  ❓  | {data}`~UNKNOWN_PLATFORM`     |
 | {func}`~is_unknown_shell`        |  ❓  | {data}`~UNKNOWN_SHELL`        |
 | {func}`~is_unknown_terminal`     |  ❓  | {data}`~UNKNOWN_TERMINAL`     |
+| {func}`~is_uos`                  |  🐲  | {data}`~UOS`                  |
 | {func}`~is_void`                 |  ∅   | {data}`~VOID`                 |
 | {func}`~is_vscode_terminal`      |  🔵  | {data}`~VSCODE_TERMINAL`      |
 | {func}`~is_wasm32`               |  🌐  | {data}`~WASM32`               |
@@ -220,6 +236,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_xonsh`                |  🐍  | {data}`~XONSH`                |
 | {func}`~is_xterm`                |  𝐗   | {data}`~XTERM`                |
 | {func}`~is_zellij`               |  🪵  | {data}`~ZELLIJ`               |
+| {func}`~is_zorin`                |     | {data}`~ZORIN`                |
 | {func}`~is_zsh`                  |  ℤ   | {data}`~ZSH`                  |
 
 <!-- mirror-end -->

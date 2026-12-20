@@ -116,6 +116,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_all_traits`           | {deco}`~pytest.unless_any_trait`            |  ⁕   | {data}`~ALL_TRAITS`           |
 | {deco}`~pytest.skip_all_windows`          | {deco}`~pytest.unless_any_windows`          |  🪟  | {data}`~ALL_WINDOWS`          |
 | {deco}`~pytest.skip_almalinux`            | {deco}`~pytest.unless_almalinux`            |     | {data}`~ALMALINUX`            |
+| {deco}`~pytest.skip_alpaquita`            | {deco}`~pytest.unless_alpaquita`            |  🔔  | {data}`~ALPAQUITA`            |
 | {deco}`~pytest.skip_alpine`               | {deco}`~pytest.unless_alpine`               |  🏔️  | {data}`~ALPINE`               |
 | {deco}`~pytest.skip_altlinux`             | {deco}`~pytest.unless_altlinux`             |  Δ   | {data}`~ALTLINUX`             |
 | {deco}`~pytest.skip_amzn`                 | {deco}`~pytest.unless_amzn`                 |  ⤻   | {data}`~AMZN`                 |
@@ -134,9 +135,12 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_artix`                | {deco}`~pytest.unless_artix`                |  ⟁   | {data}`~ARTIX`                |
 | {deco}`~pytest.skip_ash`                  | {deco}`~pytest.unless_ash`                  |  🪶  | {data}`~ASH`                  |
 | {deco}`~pytest.skip_azure_pipelines`      | {deco}`~pytest.unless_azure_pipelines`      |  ═   | {data}`~AZURE_PIPELINES`      |
+| {deco}`~pytest.skip_azurelinux`           | {deco}`~pytest.unless_azurelinux`           |  ⚓  | {data}`~AZURELINUX`           |
 | {deco}`~pytest.skip_bamboo`               | {deco}`~pytest.unless_bamboo`               |  ⟲   | {data}`~BAMBOO`               |
 | {deco}`~pytest.skip_bash`                 | {deco}`~pytest.unless_bash`                 |  ＃  | {data}`~BASH`                 |
+| {deco}`~pytest.skip_bazzite`              | {deco}`~pytest.unless_bazzite`              |  🕹️  | {data}`~BAZZITE`              |
 | {deco}`~pytest.skip_big_endian`           | {deco}`~pytest.unless_big_endian`           |  ⬆️  | {data}`~BIG_ENDIAN`           |
+| {deco}`~pytest.skip_bluefin`              | {deco}`~pytest.unless_bluefin`              |  🦖  | {data}`~BLUEFIN`              |
 | {deco}`~pytest.skip_bourne_shells`        | {deco}`~pytest.unless_bourne_shells`        |  💲  | {data}`~BOURNE_SHELLS`        |
 | {deco}`~pytest.skip_bsd`                  | {deco}`~pytest.unless_bsd`                  |  Ⓑ   | {data}`~BSD`                  |
 | {deco}`~pytest.skip_bsd_not_macos`        | {deco}`~pytest.unless_bsd_not_macos`        |  🅱️  | {data}`~BSD_WITHOUT_MACOS`    |
@@ -165,12 +169,15 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_dash`                 | {deco}`~pytest.unless_dash`                 |  💨  | {data}`~DASH`                 |
 | {deco}`~pytest.skip_debian`               | {deco}`~pytest.unless_debian`               |  🌀  | {data}`~DEBIAN`               |
 | {deco}`~pytest.skip_dragonfly_bsd`        | {deco}`~pytest.unless_dragonfly_bsd`        |  🪰  | {data}`~DRAGONFLY_BSD`        |
+| {deco}`~pytest.skip_elementary`           | {deco}`~pytest.unless_elementary`           |     | {data}`~ELEMENTARY`           |
+| {deco}`~pytest.skip_emscripten`           | {deco}`~pytest.unless_emscripten`           |  🔗  | {data}`~EMSCRIPTEN`           |
 | {deco}`~pytest.skip_endeavouros`          | {deco}`~pytest.unless_endeavouros`          |  🚀  | {data}`~ENDEAVOUROS`          |
 | {deco}`~pytest.skip_exherbo`              | {deco}`~pytest.unless_exherbo`              |  🐽  | {data}`~EXHERBO`              |
 | {deco}`~pytest.skip_fedora`               | {deco}`~pytest.unless_fedora`               |  🎩  | {data}`~FEDORA`               |
 | {deco}`~pytest.skip_fish`                 | {deco}`~pytest.unless_fish`                 |  🐟  | {data}`~FISH`                 |
 | {deco}`~pytest.skip_foot`                 | {deco}`~pytest.unless_foot`                 |  🦶  | {data}`~FOOT`                 |
 | {deco}`~pytest.skip_freebsd`              | {deco}`~pytest.unless_freebsd`              |  😈  | {data}`~FREEBSD`              |
+| {deco}`~pytest.skip_garuda`               | {deco}`~pytest.unless_garuda`               |  🦅  | {data}`~GARUDA`               |
 | {deco}`~pytest.skip_gemini_cli`           | {deco}`~pytest.unless_gemini_cli`           |  ♊  | {data}`~GEMINI_CLI`           |
 | {deco}`~pytest.skip_generic_linux`        | {deco}`~pytest.unless_generic_linux`        |  🥚  | {data}`~GENERIC_LINUX`        |
 | {deco}`~pytest.skip_gentoo`               | {deco}`~pytest.unless_gentoo`               |  🗜️  | {data}`~GENTOO`               |
@@ -183,6 +190,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_gravity`              | {deco}`~pytest.unless_gravity`              |  🪐  | {data}`~GRAVITY`              |
 | {deco}`~pytest.skip_guix`                 | {deco}`~pytest.unless_guix`                 |  🐃  | {data}`~GUIX`                 |
 | {deco}`~pytest.skip_haiku`                | {deco}`~pytest.unless_haiku`                |  🍂  | {data}`~HAIKU`                |
+| {deco}`~pytest.skip_hardenedbsd`          | {deco}`~pytest.unless_hardenedbsd`          |  🛡️  | {data}`~HARDENEDBSD`          |
 | {deco}`~pytest.skip_hermetic_build`       | {deco}`~pytest.unless_hermetic_build`       |  🥫  | {data}`~HERMETIC_BUILD`       |
 | {deco}`~pytest.skip_heroku_ci`            | {deco}`~pytest.unless_heroku_ci`            |  ⥁   | {data}`~HEROKU_CI`            |
 | {deco}`~pytest.skip_hurd`                 | {deco}`~pytest.unless_hurd`                 |  🦬  | {data}`~HURD`                 |
@@ -193,8 +201,11 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_ibm_mainframe`        | {deco}`~pytest.unless_ibm_mainframe`        |  🏢  | {data}`~IBM_MAINFRAME`        |
 | {deco}`~pytest.skip_ibm_powerkvm`         | {deco}`~pytest.unless_ibm_powerkvm`         |  🤹  | {data}`~IBM_POWERKVM`         |
 | {deco}`~pytest.skip_illumos`              | {deco}`~pytest.unless_illumos`              |  🔥  | {data}`~ILLUMOS`              |
+| {deco}`~pytest.skip_instantos`            | {deco}`~pytest.unless_instantos`            |  ⏲️  | {data}`~INSTANTOS`            |
+| {deco}`~pytest.skip_ios`                  | {deco}`~pytest.unless_ios`                  |  📲  | {data}`~IOS`                  |
 | {deco}`~pytest.skip_iterm2`               | {deco}`~pytest.unless_iterm2`               |  ⬛  | {data}`~ITERM2`               |
 | {deco}`~pytest.skip_kali`                 | {deco}`~pytest.unless_kali`                 |  🔱  | {data}`~KALI`                 |
+| {deco}`~pytest.skip_kde_neon`             | {deco}`~pytest.unless_kde_neon`             |  💡  | {data}`~KDE_NEON`             |
 | {deco}`~pytest.skip_kitty`                | {deco}`~pytest.unless_kitty`                |  🐱  | {data}`~KITTY`                |
 | {deco}`~pytest.skip_konsole`              | {deco}`~pytest.unless_konsole`              |  💎  | {data}`~KONSOLE`              |
 | {deco}`~pytest.skip_ksh`                  | {deco}`~pytest.unless_ksh`                  |  𝐊   | {data}`~KSH`                  |
@@ -224,6 +235,8 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_nutyx`                | {deco}`~pytest.unless_nutyx`                |  🃏  | {data}`~NUTYX`                |
 | {deco}`~pytest.skip_omarchy`              | {deco}`~pytest.unless_omarchy`              |  ⧈   | {data}`~OMARCHY`              |
 | {deco}`~pytest.skip_openbsd`              | {deco}`~pytest.unless_openbsd`              |  🐡  | {data}`~OPENBSD`              |
+| {deco}`~pytest.skip_opencloudos`          | {deco}`~pytest.unless_opencloudos`          |  ☁️  | {data}`~OPENCLOUDOS`          |
+| {deco}`~pytest.skip_openeuler`            | {deco}`~pytest.unless_openeuler`            |  🦉  | {data}`~OPENEULER`            |
 | {deco}`~pytest.skip_opensuse`             | {deco}`~pytest.unless_opensuse`             |  🦎  | {data}`~OPENSUSE`             |
 | {deco}`~pytest.skip_openwrt`              | {deco}`~pytest.unless_openwrt`              |  📶  | {data}`~OPENWRT`              |
 | {deco}`~pytest.skip_oracle`               | {deco}`~pytest.unless_oracle`               |  🦴  | {data}`~ORACLE`               |
@@ -234,12 +247,14 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_pi`                   | {deco}`~pytest.unless_pi`                   |  π   | {data}`~PI`                   |
 | {deco}`~pytest.skip_pidora`               | {deco}`~pytest.unless_pidora`               |  🍓  | {data}`~PIDORA`               |
 | {deco}`~pytest.skip_pikaos`               | {deco}`~pytest.unless_pikaos`               |  🐹  | {data}`~PIKAOS`               |
+| {deco}`~pytest.skip_pop_os`               | {deco}`~pytest.unless_pop_os`               |  🍭  | {data}`~POP_OS`               |
 | {deco}`~pytest.skip_powerpc`              | {deco}`~pytest.unless_powerpc`              |  ⚡  | {data}`~POWERPC`              |
 | {deco}`~pytest.skip_powershell`           | {deco}`~pytest.unless_powershell`           |  🔷  | {data}`~POWERSHELL`           |
 | {deco}`~pytest.skip_ppc`                  | {deco}`~pytest.unless_ppc`                  |  ⚡  | {data}`~PPC`                  |
 | {deco}`~pytest.skip_ppc64`                | {deco}`~pytest.unless_ppc64`                |  ⚡  | {data}`~PPC64`                |
 | {deco}`~pytest.skip_ppc64le`              | {deco}`~pytest.unless_ppc64le`              |  ⚡  | {data}`~PPC64LE`              |
 | {deco}`~pytest.skip_raspbian`             | {deco}`~pytest.unless_raspbian`             |  🍓  | {data}`~RASPBIAN`             |
+| {deco}`~pytest.skip_redox`                | {deco}`~pytest.unless_redox`                |  🧪  | {data}`~REDOX`                |
 | {deco}`~pytest.skip_rhel`                 | {deco}`~pytest.unless_rhel`                 |  🎩  | {data}`~RHEL`                 |
 | {deco}`~pytest.skip_rio`                  | {deco}`~pytest.unless_rio`                  |  🏞️  | {data}`~RIO`                  |
 | {deco}`~pytest.skip_riscv`                | {deco}`~pytest.unless_riscv`                |  Ⅴ   | {data}`~RISCV`                |
@@ -278,6 +293,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_unknown_platform`     | {deco}`~pytest.unless_unknown_platform`     |  ❓  | {data}`~UNKNOWN_PLATFORM`     |
 | {deco}`~pytest.skip_unknown_shell`        | {deco}`~pytest.unless_unknown_shell`        |  ❓  | {data}`~UNKNOWN_SHELL`        |
 | {deco}`~pytest.skip_unknown_terminal`     | {deco}`~pytest.unless_unknown_terminal`     |  ❓  | {data}`~UNKNOWN_TERMINAL`     |
+| {deco}`~pytest.skip_uos`                  | {deco}`~pytest.unless_uos`                  |  🐲  | {data}`~UOS`                  |
 | {deco}`~pytest.skip_void`                 | {deco}`~pytest.unless_void`                 |  ∅   | {data}`~VOID`                 |
 | {deco}`~pytest.skip_vscode_terminal`      | {deco}`~pytest.unless_vscode_terminal`      |  🔵  | {data}`~VSCODE_TERMINAL`      |
 | {deco}`~pytest.skip_wasm32`               | {deco}`~pytest.unless_wasm32`               |  🌐  | {data}`~WASM32`               |
@@ -297,6 +313,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_xonsh`                | {deco}`~pytest.unless_xonsh`                |  🐍  | {data}`~XONSH`                |
 | {deco}`~pytest.skip_xterm`                | {deco}`~pytest.unless_xterm`                |  𝐗   | {data}`~XTERM`                |
 | {deco}`~pytest.skip_zellij`               | {deco}`~pytest.unless_zellij`               |  🪵  | {data}`~ZELLIJ`               |
+| {deco}`~pytest.skip_zorin`                | {deco}`~pytest.unless_zorin`                |     | {data}`~ZORIN`                |
 | {deco}`~pytest.skip_zsh`                  | {deco}`~pytest.unless_zsh`                  |  ℤ   | {data}`~ZSH`                  |
 
 <!-- mirror-end -->
