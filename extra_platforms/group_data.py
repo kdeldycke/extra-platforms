@@ -558,6 +558,12 @@ UNIX_WITHOUT_MACOS = Group(
 """All Unix platforms, without macOS.
 
 This is useful to avoid macOS-specific workarounds on Unix platforms.
+
+```{note}
+Only {data}`~extra_platforms.MACOS` is removed, as the name says.
+{data}`~extra_platforms.IOS` stays in this group, though it shares the Darwin
+base of macOS.
+```
 """
 
 
@@ -600,6 +606,12 @@ BSD_WITHOUT_MACOS = Group(
 """All BSD platforms, without macOS.
 
 This is useful to avoid macOS-specific workarounds on BSD platforms.
+
+```{note}
+Only {data}`~extra_platforms.MACOS` is removed, as the name says.
+{data}`~extra_platforms.IOS` stays in this group, though it shares the Darwin
+base of macOS.
+```
 """
 
 
