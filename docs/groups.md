@@ -128,19 +128,17 @@ The {func}`~reduce` function finds the minimal set of groups and traits that cov
 ...     OPENBSD,
 ...     SUNOS,
 ... )
->>> reduce(
-...     [
-...         DRAGONFLY_BSD,
-...         FREEBSD,
-...         HARDENEDBSD,
-...         IOS,
-...         MACOS,
-...         MIDNIGHTBSD,
-...         NETBSD,
-...         OPENBSD,
-...         SUNOS,
-...     ]
-... )
+>>> reduce([
+...     DRAGONFLY_BSD,
+...     FREEBSD,
+...     HARDENEDBSD,
+...     IOS,
+...     MACOS,
+...     MIDNIGHTBSD,
+...     NETBSD,
+...     OPENBSD,
+...     SUNOS,
+... ])
 frozenset({Group(id='bsd', name='All BSD')})
 ```
 
