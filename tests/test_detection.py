@@ -344,7 +344,8 @@ def test_zenwalk_is_not_slackware(monkeypatch, marker, platform, fresh_caches):
     monkeypatch.setattr(
         detection_module.Path,
         "is_file",
-        lambda self: marker and str(self) == "/etc/zenwalk-version",
+        # A Windows path renders its separators as backslashes.
+        lambda self: marker and self.as_posix() == "/etc/zenwalk-version",
     )
 
     assert current_platform() is platform
