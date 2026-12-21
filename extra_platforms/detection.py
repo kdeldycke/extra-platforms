@@ -1219,6 +1219,12 @@ def is_os400() -> bool:
 
 
 @cache
+def is_paldo() -> bool:
+    """Return {data}`True` if current platform is {data}`~extra_platforms.PALDO`."""
+    return os_release_id() == "paldo"
+
+
+@cache
 def is_parallels() -> bool:
     """Return {data}`True` if current platform is {data}`~extra_platforms.PARALLELS`."""
     return os_release_id() == "parallels"
@@ -1288,8 +1294,14 @@ def is_scientific() -> bool:
 
 @cache
 def is_slackware() -> bool:
-    """Return {data}`True` if current platform is {data}`~extra_platforms.SLACKWARE`."""
-    return os_release_id() == "slackware"
+    """Return {data}`True` if current platform is {data}`~extra_platforms.SLACKWARE`.
+
+    ```{hint}
+    Zenwalk keeps the `os-release` file of Slackware, so this excludes it: see
+    {func}`is_zenwalk`.
+    ```
+    """
+    return os_release_id() == "slackware" and not is_zenwalk()
 
 
 @cache
@@ -1480,6 +1492,20 @@ def is_wsl2() -> bool:
 def is_xenserver() -> bool:
     """Return {data}`True` if current platform is {data}`~extra_platforms.XENSERVER`."""
     return os_release_id() == "xenserver"
+
+
+@cache
+def is_zenwalk() -> bool:
+    """Return {data}`True` if current platform is {data}`~extra_platforms.ZENWALK`.
+
+    ```{note}
+    Zenwalk ships the `os-release` file of Slackware, with `ID=slackware`, so its
+    own marker is `/etc/zenwalk-version`. The postinstall script of its
+    `zenwalk-tweaks` package writes that file, and its `netpkg` package manager
+    reads it.
+    ```
+    """
+    return Path("/etc/zenwalk-version").is_file()
 
 
 @cache

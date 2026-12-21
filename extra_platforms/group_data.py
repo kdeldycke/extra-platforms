@@ -138,6 +138,7 @@ from .platform_data import (
     OPENWRT,
     ORACLE,
     OS400,
+    PALDO,
     PARALLELS,
     PIDORA,
     PIKAOS,
@@ -165,6 +166,7 @@ from .platform_data import (
     WSL1,
     WSL2,
     XENSERVER,
+    ZENWALK,
     ZORIN,
 )
 from .shell_data import (
@@ -494,6 +496,7 @@ ALL_PLATFORMS = Group(
         OPENWRT,
         ORACLE,
         OS400,
+        PALDO,
         PARALLELS,
         PIDORA,
         PIKAOS,
@@ -520,6 +523,7 @@ ALL_PLATFORMS = Group(
         WSL1,
         WSL2,
         XENSERVER,
+        ZENWALK,
         ZORIN,
     ),
 )
@@ -668,6 +672,7 @@ LINUX = Group(
         OPENSUSE,
         OPENWRT,
         ORACLE,
+        PALDO,
         PARALLELS,
         PIDORA,
         PIKAOS,
@@ -688,6 +693,7 @@ LINUX = Group(
         VOID,
         WEBOS,
         XENSERVER,
+        ZENWALK,
         ZORIN,
     ),
 )

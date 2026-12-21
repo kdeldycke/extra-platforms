@@ -137,6 +137,7 @@ keywords = [
   "Oracle Linux",
   "OS detection",
   "OS info",
+  "paldo",
   "Parallels",
   "Pi",
   "Pidora",
@@ -197,6 +198,7 @@ keywords = [
   "Xonsh",
   "xterm",
   "Zellij",
+  "Zenwalk",
   "Zorin OS",
   "Zsh",
 ]

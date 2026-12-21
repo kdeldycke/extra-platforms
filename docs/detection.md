@@ -166,6 +166,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_os400`                |  🟦  | {data}`~OS400`                |
 | {func}`~is_other_posix`          |  🅟   | {data}`~OTHER_POSIX`          |
 | {func}`~is_other_shells`         |  ◇   | {data}`~OTHER_SHELLS`         |
+| {func}`~is_paldo`                |  📦  | {data}`~PALDO`                |
 | {func}`~is_parallels`            |  ∥   | {data}`~PARALLELS`            |
 | {func}`~is_pi`                   |  π   | {data}`~PI`                   |
 | {func}`~is_pidora`               |  🍓  | {data}`~PIDORA`               |
@@ -236,6 +237,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_xonsh`                |  🐍  | {data}`~XONSH`                |
 | {func}`~is_xterm`                |  𝐗   | {data}`~XTERM`                |
 | {func}`~is_zellij`               |  🪵  | {data}`~ZELLIJ`               |
+| {func}`~is_zenwalk`              |  🐬  | {data}`~ZENWALK`              |
 | {func}`~is_zorin`                |     | {data}`~ZORIN`                |
 | {func}`~is_zsh`                  |  ℤ   | {data}`~ZSH`                  |
 

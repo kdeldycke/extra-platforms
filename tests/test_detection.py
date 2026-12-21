@@ -59,13 +59,16 @@ from extra_platforms import (
     KDE_NEON,
     OPENCLOUDOS,
     OPENEULER,
+    PALDO,
     POP_OS,
     POWERSHELL,
     REDOX,
     SH,
+    SLACKWARE,
     UNKNOWN_ARCHITECTURE,
     UOS,
     X86_64,
+    ZENWALK,
     ZORIN,
     ZSH,
     Group,
@@ -289,6 +292,9 @@ def test_aosc_keeps_its_own_platform(monkeypatch, fresh_caches):
         ("opencloudos", OPENCLOUDOS),
         # https://github.com/which-distro/os-release/blob/10dfd5bc0a22e0d4da9e3a8242a2794458cf268d/openEuler/24.03#L3
         ("openeuler", OPENEULER),
+        # paldo publishes no source repository: `ID=paldo` is read off the
+        # `/usr/lib/os-release` file of its stable live image of 2026-09-29.
+        ("paldo", PALDO),
         # https://github.com/pop-os/default-settings/blob/50057964f06bda2c961bc9960af6b5c2340a810e/src/release.sh#L13
         ("pop", POP_OS),
         # https://github.com/stanislav-tkach/os_info/blob/485b848106d81acc0c98dfcf7fafb77ad2dc6745/os_info/src/linux/tests/Uos/etc/os-release#L5
@@ -322,6 +328,24 @@ def test_hardenedbsd_is_not_freebsd(monkeypatch, distro_id, platform, fresh_cach
     [`ID=hardenedbsd`](https://github.com/HardenedBSD/hardenedBSD/blob/274214796ac66326fad3c660195792765013d4af/libexec/rc/rc.d/os-release#L38).
     """
     mock_platform_host(monkeypatch, sys_platform="freebsd", os_release=distro_id)
+
+    assert current_platform() is platform
+
+
+@pytest.mark.parametrize(("marker", "platform"), ((False, SLACKWARE), (True, ZENWALK)))
+def test_zenwalk_is_not_slackware(monkeypatch, marker, platform, fresh_caches):
+    """Zenwalk keeps Slackware's `os-release` file, and adds a version file of its own.
+
+    Both report ``ID=slackware``. Only Zenwalk carries `/etc/zenwalk-version`,
+    which the postinstall script of its `zenwalk-tweaks` package writes. Values
+    captured on Zenwalk 16.0 current, installed from its ISO of 2026-09-06.
+    """
+    mock_platform_host(monkeypatch, sys_platform="linux", os_release="slackware")
+    monkeypatch.setattr(
+        detection_module.Path,
+        "is_file",
+        lambda self: marker and str(self) == "/etc/zenwalk-version",
+    )
 
     assert current_platform() is platform
 

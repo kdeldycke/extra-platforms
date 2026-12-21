@@ -294,6 +294,13 @@ ORACLE = Platform("oracle", "Oracle Linux", "🦴", "https://oracle.com/linux/")
 
 OS400 = Platform("os400", "IBM i", "🟦", "https://en.wikipedia.org/wiki/IBM_i")
 
+PALDO = Platform("paldo", "paldo", "📦", "https://www.paldo.org")
+"""
+```{note}
+The paldo logo shows Tux in front of a stack of cardboard boxes, hence the 📦.
+```
+"""
+
 PARALLELS = Platform("parallels", "Parallels", "∥", "https://parallels.com")
 
 PIDORA = Platform(
@@ -389,6 +396,13 @@ WSL2 = Platform(
 )
 
 XENSERVER = Platform("xenserver", "XenServer", "Ⓧ", "https://xenproject.org")
+
+ZENWALK = Platform("zenwalk", "Zenwalk", "🐬", "https://www.zenwalk.org")
+"""
+```{note}
+The Zenwalk logo is a dolphin, which its `Zen` icon theme ships as `zenwalk.svg`.
+```
+"""
 
 ZORIN = Platform("zorin", "Zorin OS", "", "https://zorin.com/os/")
 """

@@ -243,6 +243,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_os400`                | {deco}`~pytest.unless_os400`                |  🟦  | {data}`~OS400`                |
 | {deco}`~pytest.skip_other_posix`          | {deco}`~pytest.unless_other_posix`          |  🅟   | {data}`~OTHER_POSIX`          |
 | {deco}`~pytest.skip_other_shells`         | {deco}`~pytest.unless_other_shells`         |  ◇   | {data}`~OTHER_SHELLS`         |
+| {deco}`~pytest.skip_paldo`                | {deco}`~pytest.unless_paldo`                |  📦  | {data}`~PALDO`                |
 | {deco}`~pytest.skip_parallels`            | {deco}`~pytest.unless_parallels`            |  ∥   | {data}`~PARALLELS`            |
 | {deco}`~pytest.skip_pi`                   | {deco}`~pytest.unless_pi`                   |  π   | {data}`~PI`                   |
 | {deco}`~pytest.skip_pidora`               | {deco}`~pytest.unless_pidora`               |  🍓  | {data}`~PIDORA`               |
@@ -313,6 +314,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_xonsh`                | {deco}`~pytest.unless_xonsh`                |  🐍  | {data}`~XONSH`                |
 | {deco}`~pytest.skip_xterm`                | {deco}`~pytest.unless_xterm`                |  𝐗   | {data}`~XTERM`                |
 | {deco}`~pytest.skip_zellij`               | {deco}`~pytest.unless_zellij`               |  🪵  | {data}`~ZELLIJ`               |
+| {deco}`~pytest.skip_zenwalk`              | {deco}`~pytest.unless_zenwalk`              |  🐬  | {data}`~ZENWALK`              |
 | {deco}`~pytest.skip_zorin`                | {deco}`~pytest.unless_zorin`                |     | {data}`~ZORIN`                |
 | {deco}`~pytest.skip_zsh`                  | {deco}`~pytest.unless_zsh`                  |  ℤ   | {data}`~ZSH`                  |
 

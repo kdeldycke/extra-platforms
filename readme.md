@@ -192,6 +192,7 @@ mappingproxy({
     'opensuse': Platform(id='opensuse', name='openSUSE'),
     'openwrt': Platform(id='openwrt', name='OpenWrt'),
     'oracle': Platform(id='oracle', name='Oracle Linux'),
+    'paldo': Platform(id='paldo', name='paldo'),
     'parallels': Platform(id='parallels', name='Parallels'),
     'pidora': Platform(id='pidora', name='Pidora'),
     'pikaos': Platform(id='pikaos', name='PikaOS'),
@@ -212,10 +213,11 @@ mappingproxy({
     'void': Platform(id='void', name='Void Linux'),
     'webos': Platform(id='webos', name='webOS'),
     'xenserver': Platform(id='xenserver', name='XenServer'),
+    'zenwalk': Platform(id='zenwalk', name='Zenwalk'),
     'zorin': Platform(id='zorin', name='Zorin OS'),
 })
 >>> LINUX.member_ids
-frozenset({'rocky', 'kvmibm', 'pidora', 'pikaos', 'sourcemage', 'sles', 'tuxedo', 'rhel', 'opensuse', 'android', 'aosc', 'ultramarine', 'fedora', 'ubuntu', 'nixos', 'generic_linux', 'oracle', 'buildroot', 'gentoo', 'gravity', 'void', 'webos', 'chromeos', 'almalinux', 'alpine', 'slackware', 'arch', 'archarm', 'artix', 'centos', 'amzn', 'xenserver', 'nobara', 'cachyos', 'cloudlinux', 'crux', 'nutyx', 'omarchy', 'ibm_powerkvm', 'kali', 'exherbo', 'mandriva', 'openwrt', 'raspbian', 'debian', 'endeavouros', 'altlinux', 'guix', 'slitaz', 'linuxmint', 'mageia', 'scientific', 'manjaro', 'parallels', 'clearlinux', 'solus', 'alpaquita', 'azurelinux', 'bazzite', 'bluefin', 'elementary', 'garuda', 'instantos', 'kde_neon', 'opencloudos', 'openeuler', 'pop_os', 'uos', 'zorin'})
+frozenset({'rocky', 'kvmibm', 'pidora', 'pikaos', 'sourcemage', 'sles', 'tuxedo', 'rhel', 'opensuse', 'android', 'aosc', 'ultramarine', 'fedora', 'ubuntu', 'nixos', 'generic_linux', 'oracle', 'buildroot', 'gentoo', 'gravity', 'void', 'webos', 'chromeos', 'almalinux', 'alpine', 'slackware', 'arch', 'archarm', 'artix', 'centos', 'amzn', 'xenserver', 'nobara', 'cachyos', 'cloudlinux', 'crux', 'nutyx', 'omarchy', 'ibm_powerkvm', 'kali', 'exherbo', 'mandriva', 'openwrt', 'raspbian', 'debian', 'endeavouros', 'altlinux', 'guix', 'slitaz', 'linuxmint', 'mageia', 'scientific', 'manjaro', 'parallels', 'clearlinux', 'solus', 'alpaquita', 'azurelinux', 'bazzite', 'bluefin', 'elementary', 'garuda', 'instantos', 'kde_neon', 'opencloudos', 'openeuler', 'pop_os', 'uos', 'zorin', 'paldo', 'zenwalk'})
 >>> print("\n".join([p.name for p in LINUX]))
 AlmaLinux
 Alpaquita Linux
@@ -265,6 +267,7 @@ openEuler
 openSUSE
 OpenWrt
 Oracle Linux
+paldo
 Parallels
 Pidora
 PikaOS
@@ -285,6 +288,7 @@ UnionTech OS
 Void Linux
 webOS
 XenServer
+Zenwalk
 Zorin OS
 ```
 
@@ -438,6 +442,7 @@ mindmap
             (🦎 OPENSUSE)
             (📶 OPENWRT)
             (🦴 ORACLE)
+            (📦 PALDO)
             (∥ PARALLELS)
             (🍓 PIDORA)
             (🐹 PIKAOS)
@@ -458,6 +463,7 @@ mindmap
             (∅ VOID)
             (🌴 WEBOS)
             (Ⓧ XENSERVER)
+            (🐬 ZENWALK)
             ( ZORIN)
         )Ⓑ BSD(
             (🪰 DRAGONFLY_BSD)

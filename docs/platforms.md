@@ -132,6 +132,7 @@ print(generate_trait_table(ALL_PLATFORMS))
 |  📶  | {data}`~OPENWRT`       | OpenWrt                        | {func}`~is_openwrt`       |
 |  🦴  | {data}`~ORACLE`        | Oracle Linux                   | {func}`~is_oracle`        |
 |  🟦  | {data}`~OS400`         | IBM i                          | {func}`~is_os400`         |
+|  📦  | {data}`~PALDO`         | paldo                          | {func}`~is_paldo`         |
 |  ∥   | {data}`~PARALLELS`     | Parallels                      | {func}`~is_parallels`     |
 |  🍓  | {data}`~PIDORA`        | Pidora                         | {func}`~is_pidora`        |
 |  🐹  | {data}`~PIKAOS`        | PikaOS                         | {func}`~is_pikaos`        |
@@ -158,6 +159,7 @@ print(generate_trait_table(ALL_PLATFORMS))
 |  ⊞   | {data}`~WSL1`          | Windows Subsystem for Linux v1 | {func}`~is_wsl1`          |
 |  ⊞   | {data}`~WSL2`          | Windows Subsystem for Linux v2 | {func}`~is_wsl2`          |
 |  Ⓧ   | {data}`~XENSERVER`     | XenServer                      | {func}`~is_xenserver`     |
+|  🐬  | {data}`~ZENWALK`       | Zenwalk                        | {func}`~is_zenwalk`       |
 |     | {data}`~ZORIN`         | Zorin OS                       | {func}`~is_zorin`         |
 
 ```{hint}
@@ -230,7 +232,7 @@ config: {"sankey": {"showValues": false, "width": 800, "height": 800}}
 ---
 sankey-beta
 
-ALL_PLATFORMS,LINUX,69
+ALL_PLATFORMS,LINUX,71
 ALL_PLATFORMS,BSD,9
 ALL_PLATFORMS,OTHER_POSIX,4
 ALL_PLATFORMS,SYSTEM_V,3
@@ -285,6 +287,7 @@ LINUX,OPENEULER,1
 LINUX,OPENSUSE,1
 LINUX,OPENWRT,1
 LINUX,ORACLE,1
+LINUX,PALDO,1
 LINUX,PARALLELS,1
 LINUX,PIDORA,1
 LINUX,PIKAOS,1
@@ -305,6 +308,7 @@ LINUX,UOS,1
 LINUX,VOID,1
 LINUX,WEBOS,1
 LINUX,XENSERVER,1
+LINUX,ZENWALK,1
 LINUX,ZORIN,1
 BSD,DRAGONFLY_BSD,1
 BSD,FREEBSD,1
@@ -413,6 +417,7 @@ mindmap
             (🦎 OPENSUSE)
             (📶 OPENWRT)
             (🦴 ORACLE)
+            (📦 PALDO)
             (∥ PARALLELS)
             (🍓 PIDORA)
             (🐹 PIKAOS)
@@ -433,6 +438,7 @@ mindmap
             (∅ VOID)
             (🌴 WEBOS)
             (Ⓧ XENSERVER)
+            (🐬 ZENWALK)
             ( ZORIN)
         )Ⓑ BSD(
             (🪰 DRAGONFLY_BSD)

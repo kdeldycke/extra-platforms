@@ -255,6 +255,7 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  📶  | {data}`~OPENWRT`              | OpenWrt                        | {func}`~is_openwrt`              | Platform     |
 |  🦴  | {data}`~ORACLE`               | Oracle Linux                   | {func}`~is_oracle`               | Platform     |
 |  🟦  | {data}`~OS400`                | IBM i                          | {func}`~is_os400`                | Platform     |
+|  📦  | {data}`~PALDO`                | paldo                          | {func}`~is_paldo`                | Platform     |
 |  ∥   | {data}`~PARALLELS`            | Parallels                      | {func}`~is_parallels`            | Platform     |
 |  π   | {data}`~PI`                   | Pi                             | {func}`~is_pi`                   | Agent        |
 |  🍓  | {data}`~PIDORA`               | Pidora                         | {func}`~is_pidora`               | Platform     |
@@ -314,6 +315,7 @@ print(generate_trait_table(ALL_TRAITS, include_type=True, include_hint=False))
 |  🐍  | {data}`~XONSH`                | Xonsh                          | {func}`~is_xonsh`                | Shell        |
 |  𝐗   | {data}`~XTERM`                | xterm                          | {func}`~is_xterm`                | Terminal     |
 |  🪵  | {data}`~ZELLIJ`               | Zellij                         | {func}`~is_zellij`               | Terminal     |
+|  🐬  | {data}`~ZENWALK`              | Zenwalk                        | {func}`~is_zenwalk`              | Platform     |
 |     | {data}`~ZORIN`                | Zorin OS                       | {func}`~is_zorin`                | Platform     |
 |  ℤ   | {data}`~ZSH`                  | Zsh                            | {func}`~is_zsh`                  | Shell        |
 

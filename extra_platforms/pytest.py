@@ -323,6 +323,7 @@ if TYPE_CHECKING:
     skip_os400: MarkDecorator
     skip_other_posix: MarkDecorator
     skip_other_shells: MarkDecorator
+    skip_paldo: MarkDecorator
     skip_parallels: MarkDecorator
     skip_pi: MarkDecorator
     skip_pidora: MarkDecorator
@@ -393,6 +394,7 @@ if TYPE_CHECKING:
     skip_xonsh: MarkDecorator
     skip_xterm: MarkDecorator
     skip_zellij: MarkDecorator
+    skip_zenwalk: MarkDecorator
     skip_zorin: MarkDecorator
     skip_zsh: MarkDecorator
     unless_aarch64: MarkDecorator
@@ -537,6 +539,7 @@ if TYPE_CHECKING:
     unless_os400: MarkDecorator
     unless_other_posix: MarkDecorator
     unless_other_shells: MarkDecorator
+    unless_paldo: MarkDecorator
     unless_parallels: MarkDecorator
     unless_pi: MarkDecorator
     unless_pidora: MarkDecorator
@@ -607,5 +610,6 @@ if TYPE_CHECKING:
     unless_xonsh: MarkDecorator
     unless_xterm: MarkDecorator
     unless_zellij: MarkDecorator
+    unless_zenwalk: MarkDecorator
     unless_zorin: MarkDecorator
     unless_zsh: MarkDecorator
