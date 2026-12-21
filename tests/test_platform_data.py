@@ -46,12 +46,14 @@ from extra_platforms import (
     WSL1,
     WSL2,
     current_platform,
-    detection as detection_module,
     invalidate_caches,
     is_any_platform,
     is_any_trait,
     is_linux,
     is_unknown_platform,
+)
+from extra_platforms import (
+    detection as detection_module,
 )
 from extra_platforms.pytest import skip_hermetic_build
 

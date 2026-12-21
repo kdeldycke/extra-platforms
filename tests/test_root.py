@@ -52,10 +52,6 @@ from extra_platforms import (
     WSL2,
     Shell,
     _process_tree,
-    _types as types_module,
-    agent_data as agent_data_module,
-    architecture_data as architecture_data_module,
-    ci_data as ci_data_module,
     current_agent,
     current_architecture,
     current_ci,
@@ -63,19 +59,45 @@ from extra_platforms import (
     current_shell,
     current_terminal,
     current_traits,
-    detection as detection_module,
-    group as group_module,
-    group_data as group_data_module,
     invalidate_caches,
     is_any_agent,
     is_any_ci,
     is_any_terminal,
     is_github_ci,
     is_unknown_shell,
-    platform_data as platform_data_module,
-    shell_data as shell_data_module,
     shell_from_path,
+)
+from extra_platforms import (
+    _types as types_module,
+)
+from extra_platforms import (
+    agent_data as agent_data_module,
+)
+from extra_platforms import (
+    architecture_data as architecture_data_module,
+)
+from extra_platforms import (
+    ci_data as ci_data_module,
+)
+from extra_platforms import (
+    detection as detection_module,
+)
+from extra_platforms import (
+    group as group_module,
+)
+from extra_platforms import (
+    group_data as group_data_module,
+)
+from extra_platforms import (
+    platform_data as platform_data_module,
+)
+from extra_platforms import (
+    shell_data as shell_data_module,
+)
+from extra_platforms import (
     terminal_data as terminal_data_module,
+)
+from extra_platforms import (
     trait as trait_module,
 )
 from extra_platforms._deprecated import DEPRECATED_ALIASES, REMOVAL_VERSION

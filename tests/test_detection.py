@@ -79,7 +79,6 @@ from extra_platforms import (
     current_platform,
     current_shell,
     current_shell_path,
-    detection as detection_module,
     invalidate_caches,
     is_aarch64,
     is_arm,
@@ -98,6 +97,9 @@ from extra_platforms import (
     is_x86_64,
     machine_architecture,
     shell_from_path,
+)
+from extra_platforms import (
+    detection as detection_module,
 )
 from extra_platforms.pytest import skip_windows, unless_macos
 
