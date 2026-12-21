@@ -66,6 +66,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_bluefin`              |  🦖  | {data}`~BLUEFIN`              |
 | {func}`~is_bourne_shells`        |  💲  | {data}`~BOURNE_SHELLS`        |
 | {func}`~is_bsd`                  |  Ⓑ   | {data}`~BSD`                  |
+| {func}`~is_bsd_not_darwin`       |  🅑   | {data}`~BSD_WITHOUT_DARWIN`   |
 | {func}`~is_bsd_not_macos`        |  🅱️  | {data}`~BSD_WITHOUT_MACOS`    |
 | {func}`~is_buildkite`            |  🪁  | {data}`~BUILDKITE`            |
 | {func}`~is_buildroot`            |  ⛑️  | {data}`~BUILDROOT`            |
@@ -89,6 +90,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_csh`                  |  𝐂   | {data}`~CSH`                  |
 | {func}`~is_cursor`               |  ➤   | {data}`~CURSOR`               |
 | {func}`~is_cygwin`               |  Ͼ   | {data}`~CYGWIN`               |
+| {func}`~is_darwin`               |  Ⓓ   | {data}`~DARWIN`               |
 | {func}`~is_dash`                 |  💨  | {data}`~DASH`                 |
 | {func}`~is_debian`               |  🌀  | {data}`~DEBIAN`               |
 | {func}`~is_dragonfly_bsd`        |  🪰  | {data}`~DRAGONFLY_BSD`        |
@@ -209,6 +211,7 @@ print(generate_all_detection_function_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {func}`~is_ultramarine`          |  🌊  | {data}`~ULTRAMARINE`          |
 | {func}`~is_unix`                 |  ⨷   | {data}`~UNIX`                 |
 | {func}`~is_unix_layers`          |  ≛   | {data}`~UNIX_LAYERS`          |
+| {func}`~is_unix_not_darwin`      |  ⊠   | {data}`~UNIX_WITHOUT_DARWIN`  |
 | {func}`~is_unix_not_macos`       |  ⨂   | {data}`~UNIX_WITHOUT_MACOS`   |
 | {func}`~is_unknown`              |  ❓  | {data}`~UNKNOWN`              |
 | {func}`~is_unknown_agent`        |  ❓  | {data}`~UNKNOWN_AGENT`        |

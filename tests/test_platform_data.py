@@ -27,16 +27,20 @@ from extra_platforms import (
     ALL_PLATFORMS,
     ALL_WINDOWS,
     BSD,
+    BSD_WITHOUT_DARWIN,
     BSD_WITHOUT_MACOS,
     CHROMEOS,
+    DARWIN,
     GENERIC_LINUX,
     LINUX,
     LINUX_LAYERS,
     LINUX_LIKE,
+    MACOS,
     OTHER_POSIX,
     SYSTEM_V,
     UNIX,
     UNIX_LAYERS,
+    UNIX_WITHOUT_DARWIN,
     UNIX_WITHOUT_MACOS,
     UNKNOWN_PLATFORM,
     WSL1,
@@ -147,8 +151,8 @@ def test_platform_logical_grouping():
 
     Family partitions and canonical flags are enforced generically in
     ``test_trait_data.py`` and ``test_group_data.py``. The relationships below
-    involve the non-canonical ``UNIX``, ``LINUX_LIKE`` and ``*_WITHOUT_MACOS``
-    groups, so they are only checked here.
+    involve the non-canonical ``UNIX``, ``LINUX_LIKE``, ``DARWIN`` and
+    ``*_WITHOUT_*`` groups, so they are only checked here.
     """
     # All platforms are divided into Windows and Unix at the highest level.
     assert ALL_PLATFORMS.fullyintersects(ALL_WINDOWS | UNIX)
@@ -182,6 +186,19 @@ def test_platform_logical_grouping():
     assert BSD_WITHOUT_MACOS.issubset(BSD)
     assert UNIX.issuperset(BSD_WITHOUT_MACOS)
     assert BSD.issuperset(BSD_WITHOUT_MACOS)
+
+    # DARWIN is part of BSD, and each *_WITHOUT_DARWIN group is its family
+    # without it.
+    assert DARWIN.issubset(BSD)
+    assert DARWIN.isdisjoint(BSD_WITHOUT_DARWIN)
+    assert DARWIN.isdisjoint(UNIX_WITHOUT_DARWIN)
+    assert BSD.fullyintersects(BSD_WITHOUT_DARWIN | DARWIN)
+    assert UNIX.fullyintersects(UNIX_WITHOUT_DARWIN | DARWIN)
+
+    # A *_WITHOUT_DARWIN group also removes the Darwin platforms that are not
+    # macOS, which the matching *_WITHOUT_MACOS group keeps.
+    assert BSD_WITHOUT_MACOS.fullyintersects(BSD_WITHOUT_DARWIN | (DARWIN - MACOS))
+    assert UNIX_WITHOUT_MACOS.fullyintersects(UNIX_WITHOUT_DARWIN | (DARWIN - MACOS))
 
 
 def _in_private_use_area(char: str) -> bool:

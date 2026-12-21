@@ -719,6 +719,7 @@ def test_all_crossreferences_point_to_correct_pages(
     # Python docs, so they have no anchor on a local extra_platforms page to check.
     stdlib_symbols = {
         "os.environ",
+        "os.uname",
     }
     if (
         symbol in python_builtins

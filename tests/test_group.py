@@ -29,7 +29,9 @@ from extra_platforms import (
     ALL_TRAITS,
     ALL_WINDOWS,
     BSD,
+    BSD_WITHOUT_DARWIN,
     BSD_WITHOUT_MACOS,
+    DARWIN,
     DEBIAN,
     DRAGONFLY_BSD,
     FREEBSD,
@@ -659,6 +661,9 @@ def test_groups_from_ids(group_id):
         ([UNIX, ALL_WINDOWS, ALL_CI], {ALL_PLATFORMS, ALL_CI}),
         ([BSD_WITHOUT_MACOS, UNIX], {UNIX}),
         ([BSD_WITHOUT_MACOS, MACOS], {BSD}),
+        ([IOS, MACOS], {DARWIN}),
+        ([BSD_WITHOUT_DARWIN, IOS], {BSD_WITHOUT_MACOS}),
+        ([BSD_WITHOUT_DARWIN, DARWIN], {BSD}),
         ([LINUX, BSD, UNIX], {UNIX}),
         (
             # Every individual platform, plus the ALL_CI group and every

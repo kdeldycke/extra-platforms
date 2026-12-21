@@ -223,6 +223,7 @@ if TYPE_CHECKING:
     skip_bluefin: MarkDecorator
     skip_bourne_shells: MarkDecorator
     skip_bsd: MarkDecorator
+    skip_bsd_not_darwin: MarkDecorator
     skip_bsd_not_macos: MarkDecorator
     skip_buildkite: MarkDecorator
     skip_buildroot: MarkDecorator
@@ -246,6 +247,7 @@ if TYPE_CHECKING:
     skip_csh: MarkDecorator
     skip_cursor: MarkDecorator
     skip_cygwin: MarkDecorator
+    skip_darwin: MarkDecorator
     skip_dash: MarkDecorator
     skip_debian: MarkDecorator
     skip_dragonfly_bsd: MarkDecorator
@@ -366,6 +368,7 @@ if TYPE_CHECKING:
     skip_ultramarine: MarkDecorator
     skip_unix: MarkDecorator
     skip_unix_layers: MarkDecorator
+    skip_unix_not_darwin: MarkDecorator
     skip_unix_not_macos: MarkDecorator
     skip_unknown: MarkDecorator
     skip_unknown_agent: MarkDecorator
@@ -439,6 +442,7 @@ if TYPE_CHECKING:
     unless_bluefin: MarkDecorator
     unless_bourne_shells: MarkDecorator
     unless_bsd: MarkDecorator
+    unless_bsd_not_darwin: MarkDecorator
     unless_bsd_not_macos: MarkDecorator
     unless_buildkite: MarkDecorator
     unless_buildroot: MarkDecorator
@@ -462,6 +466,7 @@ if TYPE_CHECKING:
     unless_csh: MarkDecorator
     unless_cursor: MarkDecorator
     unless_cygwin: MarkDecorator
+    unless_darwin: MarkDecorator
     unless_dash: MarkDecorator
     unless_debian: MarkDecorator
     unless_dragonfly_bsd: MarkDecorator
@@ -582,6 +587,7 @@ if TYPE_CHECKING:
     unless_ultramarine: MarkDecorator
     unless_unix: MarkDecorator
     unless_unix_layers: MarkDecorator
+    unless_unix_not_darwin: MarkDecorator
     unless_unix_not_macos: MarkDecorator
     unless_unknown: MarkDecorator
     unless_unknown_agent: MarkDecorator

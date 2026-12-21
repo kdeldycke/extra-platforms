@@ -11,6 +11,7 @@
 - Add the `EMSCRIPTEN`, `IOS` and `REDOX` platforms, detected by `sys.platform`.
 - Add the `PALDO` platform, detected by its `os-release` ID.
 - Add the `ZENWALK` platform, detected by its `/etc/zenwalk-version` file: `is_slackware()` no longer matches a Zenwalk host.
+- Add the `DARWIN` group of `IOS` and `MACOS`, and the `BSD_WITHOUT_DARWIN` and `UNIX_WITHOUT_DARWIN` groups that exclude it.
 
 ## [`15.1.0` (2026-12-19)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.1...v15.1.0)
 

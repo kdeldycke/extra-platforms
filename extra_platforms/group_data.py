@@ -566,7 +566,7 @@ This is useful to avoid macOS-specific workarounds on Unix platforms.
 ```{note}
 Only {data}`~extra_platforms.MACOS` is removed, as the name says.
 {data}`~extra_platforms.IOS` stays in this group, though it shares the Darwin
-base of macOS.
+base of macOS. To remove both, use {data}`~extra_platforms.UNIX_WITHOUT_DARWIN`.
 ```
 """
 
@@ -614,8 +614,52 @@ This is useful to avoid macOS-specific workarounds on BSD platforms.
 ```{note}
 Only {data}`~extra_platforms.MACOS` is removed, as the name says.
 {data}`~extra_platforms.IOS` stays in this group, though it shares the Darwin
-base of macOS.
+base of macOS. To remove both, use {data}`~extra_platforms.BSD_WITHOUT_DARWIN`.
 ```
+"""
+
+
+DARWIN = Group(
+    "darwin",
+    "All Darwin",
+    "Ⓓ",
+    (IOS, MACOS),
+)
+"""All platforms built on Darwin, the BSD-based core of Apple's operating systems.
+
+```{note}
+{func}`~extra_platforms.is_darwin` does not test `sys.platform == "darwin"`.
+CPython reports `darwin` as {data}`sys.platform` on macOS only, and `ios` on iOS
+and iPadOS. Both report a `Darwin` kernel in {func}`os.uname`.
+```
+"""
+
+
+BSD_WITHOUT_DARWIN = Group(
+    "bsd_without_darwin",
+    "All BSD excluding Darwin",
+    "🅑",
+    BSD - DARWIN,
+)
+"""All BSD platforms, without the Darwin platforms of Apple.
+
+This is useful to avoid the workarounds that all Apple platforms need on BSD
+platforms. Unlike {data}`~extra_platforms.BSD_WITHOUT_MACOS`, this group also
+removes {data}`~extra_platforms.IOS`.
+"""
+
+
+UNIX_WITHOUT_DARWIN = Group(
+    "unix_without_darwin",
+    "All Unix excluding Darwin",
+    "⊠",
+    UNIX - DARWIN,
+)
+"""All Unix platforms, without the Darwin platforms of Apple.
+
+This is useful to avoid the workarounds that all Apple platforms need on Unix
+platforms. Unlike {data}`~extra_platforms.UNIX_WITHOUT_MACOS`, this group also
+removes {data}`~extra_platforms.IOS`.
 """
 
 
@@ -1080,6 +1124,9 @@ ALL_PLATFORM_GROUPS: frozenset[Group] = frozenset(
         UNIX_WITHOUT_MACOS,
         BSD,
         BSD_WITHOUT_MACOS,
+        DARWIN,
+        BSD_WITHOUT_DARWIN,
+        UNIX_WITHOUT_DARWIN,
         LINUX,
         LINUX_LAYERS,
         LINUX_LIKE,
@@ -1201,6 +1248,9 @@ NON_CANONICAL_GROUPS: frozenset[Group] = frozenset(
         UNIX,
         UNIX_WITHOUT_MACOS,
         BSD_WITHOUT_MACOS,
+        DARWIN,
+        BSD_WITHOUT_DARWIN,
+        UNIX_WITHOUT_DARWIN,
         LINUX_LIKE,
         # Shell groups.
         ALL_SHELLS,

@@ -143,6 +143,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_bluefin`              | {deco}`~pytest.unless_bluefin`              |  🦖  | {data}`~BLUEFIN`              |
 | {deco}`~pytest.skip_bourne_shells`        | {deco}`~pytest.unless_bourne_shells`        |  💲  | {data}`~BOURNE_SHELLS`        |
 | {deco}`~pytest.skip_bsd`                  | {deco}`~pytest.unless_bsd`                  |  Ⓑ   | {data}`~BSD`                  |
+| {deco}`~pytest.skip_bsd_not_darwin`       | {deco}`~pytest.unless_bsd_not_darwin`       |  🅑   | {data}`~BSD_WITHOUT_DARWIN`   |
 | {deco}`~pytest.skip_bsd_not_macos`        | {deco}`~pytest.unless_bsd_not_macos`        |  🅱️  | {data}`~BSD_WITHOUT_MACOS`    |
 | {deco}`~pytest.skip_buildkite`            | {deco}`~pytest.unless_buildkite`            |  🪁  | {data}`~BUILDKITE`            |
 | {deco}`~pytest.skip_buildroot`            | {deco}`~pytest.unless_buildroot`            |  ⛑️  | {data}`~BUILDROOT`            |
@@ -166,6 +167,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_csh`                  | {deco}`~pytest.unless_csh`                  |  𝐂   | {data}`~CSH`                  |
 | {deco}`~pytest.skip_cursor`               | {deco}`~pytest.unless_cursor`               |  ➤   | {data}`~CURSOR`               |
 | {deco}`~pytest.skip_cygwin`               | {deco}`~pytest.unless_cygwin`               |  Ͼ   | {data}`~CYGWIN`               |
+| {deco}`~pytest.skip_darwin`               | {deco}`~pytest.unless_darwin`               |  Ⓓ   | {data}`~DARWIN`               |
 | {deco}`~pytest.skip_dash`                 | {deco}`~pytest.unless_dash`                 |  💨  | {data}`~DASH`                 |
 | {deco}`~pytest.skip_debian`               | {deco}`~pytest.unless_debian`               |  🌀  | {data}`~DEBIAN`               |
 | {deco}`~pytest.skip_dragonfly_bsd`        | {deco}`~pytest.unless_dragonfly_bsd`        |  🪰  | {data}`~DRAGONFLY_BSD`        |
@@ -286,6 +288,7 @@ print(generate_decorators_table(chain(ALL_TRAITS, ALL_GROUPS)))
 | {deco}`~pytest.skip_ultramarine`          | {deco}`~pytest.unless_ultramarine`          |  🌊  | {data}`~ULTRAMARINE`          |
 | {deco}`~pytest.skip_unix`                 | {deco}`~pytest.unless_unix`                 |  ⨷   | {data}`~UNIX`                 |
 | {deco}`~pytest.skip_unix_layers`          | {deco}`~pytest.unless_unix_layers`          |  ≛   | {data}`~UNIX_LAYERS`          |
+| {deco}`~pytest.skip_unix_not_darwin`      | {deco}`~pytest.unless_unix_not_darwin`      |  ⊠   | {data}`~UNIX_WITHOUT_DARWIN`  |
 | {deco}`~pytest.skip_unix_not_macos`       | {deco}`~pytest.unless_unix_not_macos`       |  ⨂   | {data}`~UNIX_WITHOUT_MACOS`   |
 | {deco}`~pytest.skip_unknown`              | {deco}`~pytest.unless_unknown`              |  ❓  | {data}`~UNKNOWN`              |
 | {deco}`~pytest.skip_unknown_agent`        | {deco}`~pytest.unless_unknown_agent`        |  ❓  | {data}`~UNKNOWN_AGENT`        |
