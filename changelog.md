@@ -7,6 +7,9 @@
 
 ## [`15.2.0` (2026-12-23)](https://github.com/kdeldycke/extra-platforms/compare/v15.1.0...v15.2.0)
 
+> [!NOTE]
+> `15.2.0` is available on [🐍 PyPI](https://pypi.org/project/extra-platforms/15.2.0/) and [🐙 GitHub](https://github.com/kdeldycke/extra-platforms/releases/tag/v15.2.0).
+
 - Add Linux distribution platforms `ALPAQUITA`, `AOSC`, `AZURELINUX`, `BAZZITE`, `BLUEFIN`, `ELEMENTARY`, `GARUDA`, `INSTANTOS`, `KDE_NEON`, `OPENCLOUDOS`, `OPENEULER`, `PALDO`, `POP_OS`, `UOS` and `ZORIN`, each detected by its `os-release` ID.
 - Add the `HARDENEDBSD` platform, detected by its `os-release` ID: `is_freebsd()` no longer matches a HardenedBSD host.
 - Add the `EMSCRIPTEN`, `IOS` and `REDOX` platforms, detected by `sys.platform`.
