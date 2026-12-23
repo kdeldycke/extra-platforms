@@ -46,7 +46,10 @@ os.environ["COLUMNS"] = "80"
 
 from extra_platforms.__main__ import build_parser
 
-print(build_parser().format_help())
+help_text = build_parser().format_help()
+# The paragraph after this block describes --json.
+assert "--json" in help_text
+print(help_text)
 ```
 
 `--json` is the option worth highlighting: it swaps the default human-readable report for a single JSON object, handy for scripting and piping into tools like `jq` (see [JSON output](#json-output) below).
