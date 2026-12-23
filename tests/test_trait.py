@@ -26,12 +26,21 @@ import pytest
 
 import extra_platforms
 from extra_platforms import (
+    ALL_AGENT_GROUPS,
+    ALL_AGENTS,
+    ALL_ARCHITECTURE_GROUPS,
+    ALL_ARCHITECTURES,
+    ALL_CI,
+    ALL_CI_GROUPS,
     ALL_GROUP_IDS,
     ALL_GROUPS,
     ALL_IDS,
     ALL_PLATFORM_GROUPS,
     ALL_PLATFORMS,
+    ALL_SHELL_GROUPS,
     ALL_SHELLS,
+    ALL_TERMINAL_GROUPS,
+    ALL_TERMINALS,
     ALL_TRAIT_IDS,
     ALL_TRAITS,
     CANONICAL_GROUPS,
@@ -674,20 +683,24 @@ def _linux_names() -> frozenset[str]:
     return frozenset(block.strip("\n").split("\n"))
 
 
-def _all_platforms_mermaid() -> str:
-    """Return the mermaid block of the readme holding the platform mindmap.
+_MINDMAP_ROOT = re.compile(r"^ +\(\(\S+ ([A-Z0-9_]+)\)\)$", re.MULTILINE)
+"""A mindmap root node, like `((💻 ALL_TERMINALS))`, capturing the group symbol."""
+
+
+def _readme_mermaid(root_id: str) -> str:
+    """Return the mermaid block of the readme whose mindmap root is `root_id`.
 
     The readme carries one mindmap per trait category, so the root node is what
-    tells the platform one apart.
+    tells them apart.
     """
     text = _README.read_text(encoding="UTF-8")
     blocks: list[str] = re.findall(
         r"^```mermaid\n.*?^```$", text, re.MULTILINE | re.DOTALL
     )
     for block in blocks:
-        if re.search(r"^ +\(\(\S+ ALL_PLATFORMS\)\)$", block, re.MULTILINE):
+        if root_id in _MINDMAP_ROOT.findall(block):
             return block
-    pytest.fail("readme.md no longer holds the ALL_PLATFORMS mindmap")
+    pytest.fail(f"readme.md no longer holds the {root_id} mindmap")
 
 
 def _all_platforms_mindmap() -> frozenset[str]:
@@ -697,7 +710,11 @@ def _all_platforms_mindmap() -> frozenset[str]:
     latter are collected.
     """
     return frozenset(
-        re.findall(r"^ +\(\S+ ([A-Z0-9_]+)\)$", _all_platforms_mermaid(), re.MULTILINE)
+        re.findall(
+            r"^ +\(\S+ ([A-Z0-9_]+)\)$",
+            _readme_mermaid(ALL_PLATFORMS.symbol_id),
+            re.MULTILINE,
+        )
     )
 
 
@@ -733,8 +750,33 @@ def test_readme_roster_covers_its_population(region):
     )
 
 
-def test_readme_mindmap_matches_its_generator():
-    """The platform mindmap of the readme still matches what produces it.
+_README_MINDMAPS = (
+    (ALL_ARCHITECTURES, ALL_ARCHITECTURE_GROUPS),
+    (ALL_PLATFORMS, ALL_PLATFORM_GROUPS),
+    (ALL_SHELLS, ALL_SHELL_GROUPS),
+    (ALL_TERMINALS, ALL_TERMINAL_GROUPS),
+    (ALL_CI, ALL_CI_GROUPS),
+    (ALL_AGENTS, ALL_AGENT_GROUPS),
+)
+"""The root group of each mindmap the readme draws, with the groups of its category."""
+
+
+def test_readme_mindmaps_are_all_checked():
+    """The readme draws one mindmap per entry of `_README_MINDMAPS`, and no other.
+
+    A mindmap missing from that table escapes the freshness check below.
+    """
+    roots = _MINDMAP_ROOT.findall(_README.read_text(encoding="UTF-8"))
+
+    assert sorted(roots) == sorted(group.symbol_id for group, _ in _README_MINDMAPS)
+
+
+@pytest.mark.parametrize(
+    ("root", "groups"),
+    [pytest.param(*pair, id=pair[0].symbol_id) for pair in _README_MINDMAPS],
+)
+def test_readme_mindmap_matches_its_generator(root, groups):
+    """Each mindmap of the readme still matches what produces it.
 
     The readme pastes the output of `generate_traits_mindmap()` under a
     `mirror-src` comment holding the call that produced it. Comparing the block
@@ -747,7 +789,5 @@ def test_readme_mindmap_matches_its_generator():
     pytest.importorskip("click_extra")
     from extra_platforms._docs import generate_traits_mindmap
 
-    expected = generate_traits_mindmap(
-        list(CANONICAL_GROUPS & ALL_PLATFORM_GROUPS) + [ALL_PLATFORMS]
-    )
-    assert _all_platforms_mermaid() == expected
+    expected = generate_traits_mindmap(list(CANONICAL_GROUPS & groups) + [root])
+    assert _readme_mermaid(root.symbol_id) == expected
