@@ -16,13 +16,15 @@ A new platform touches the same files each time. Commit [`dd5f8c5`](https://gith
 - `pyproject.toml`: a keyword.
 - `changelog.md`: one entry.
 
+A platform of the `BSD` group also touches the lists of the members of `BSD`: the `pycon` examples of `docs/groups.md`, and the expected sets of `tests/test_group.py`.
+
 The tables and diagrams of `docs/` and the mindmaps of the readme are generated blocks: never edit them by hand. Regenerate them with:
 
 ```shell-session
 $ uv run --frozen --group docs -- click-extra refresh-directives docs/ readme.md
 ```
 
-The `update-docs` job of the autofix workflow runs the same refresh in CI. The test suite fails when a readme example or mindmap misses the new platform.
+The `update-docs` job of the autofix workflow runs the same refresh in CI. The test suite fails when a `pycon` example or a readme mindmap misses the new platform.
 
 ## Development commands
 

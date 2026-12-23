@@ -30,9 +30,7 @@ from extra_platforms import (
     WINDOWS,
     invalidate_caches,
 )
-from extra_platforms import (
-    detection as detection_module,
-)
+from extra_platforms import detection as detection_module
 from extra_platforms.platform_info import (
     MACOS_CODENAMES,
     _hostnamectl_os_release,

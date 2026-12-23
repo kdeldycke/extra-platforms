@@ -5,13 +5,11 @@
 > [!WARNING]
 > This version is **not released yet** and is under active development.
 
-- Add AOSC OS platform detection: `AOSC` / `is_aosc()` (via `ID=aosc` in `os-release`).
-- Add Linux distribution platforms `ALPAQUITA`, `AZURELINUX`, `BAZZITE`, `BLUEFIN`, `ELEMENTARY`, `GARUDA`, `INSTANTOS`, `KDE_NEON`, `OPENCLOUDOS`, `OPENEULER`, `POP_OS`, `UOS` and `ZORIN`, each detected by its `os-release` ID.
+- Add Linux distribution platforms `ALPAQUITA`, `AOSC`, `AZURELINUX`, `BAZZITE`, `BLUEFIN`, `ELEMENTARY`, `GARUDA`, `INSTANTOS`, `KDE_NEON`, `OPENCLOUDOS`, `OPENEULER`, `PALDO`, `POP_OS`, `UOS` and `ZORIN`, each detected by its `os-release` ID.
 - Add the `HARDENEDBSD` platform, detected by its `os-release` ID: `is_freebsd()` no longer matches a HardenedBSD host.
 - Add the `EMSCRIPTEN`, `IOS` and `REDOX` platforms, detected by `sys.platform`.
-- Add the `PALDO` platform, detected by its `os-release` ID.
 - Add the `ZENWALK` platform, detected by its `/etc/zenwalk-version` file: `is_slackware()` no longer matches a Zenwalk host.
-- Add the `DARWIN` group of `IOS` and `MACOS`, and the `BSD_WITHOUT_DARWIN` and `UNIX_WITHOUT_DARWIN` groups that exclude it.
+- Add the `DARWIN` group of `IOS` and `MACOS`, and the `BSD_WITHOUT_DARWIN` and `UNIX_WITHOUT_DARWIN` groups that exclude it: `BSD_WITHOUT_MACOS` and `UNIX_WITHOUT_MACOS` include `IOS`.
 
 ## [`15.1.0` (2026-12-19)](https://github.com/kdeldycke/extra-platforms/compare/v15.0.1...v15.1.0)
 

@@ -45,7 +45,7 @@ Platform(id='macos', name='macOS')
 
 ## Compatibility layers can match at once
 
-Most Linux distributions are identified by the `ID` field of their [`os-release`](https://www.freedesktop.org/software/systemd/man/latest/os-release.html) file, while other systems are recognized through dedicated markers like `sys.platform` values, environment variables or vendor files.
+Most Linux distributions are identified by the `ID` field of their [`os-release`](https://www.freedesktop.org/software/systemd/man/latest/os-release.html) file, while other systems are recognized through dedicated markers like `sys.platform` values, environment variables or vendor files. {func}`~is_hardenedbsd` reads the `os-release` ID too, because HardenedBSD shares its `sys.platform` value with FreeBSD.
 
 A compatibility layer is detected alongside the system it hosts, so two platform detection functions can legitimately return `True` at the same time: inside WSL, both {func}`~is_wsl2` (or {func}`~is_wsl1`) and the hosted distribution's function like {func}`~is_ubuntu` match; inside ChromeOS's Crostini container, both {func}`~is_chromeos` and {func}`~is_debian` do.
 
@@ -481,7 +481,7 @@ print(
 ```{py:currentmodule} extra_platforms
 ```
 
-The `platform_info` module gathers the version and codename details behind {meth}`~Platform.info`. On Linux, it reads `/etc/os-release`. If it cannot read that file, it reads `/usr/lib/os-release`, and if it cannot read either file, it asks `systemd-hostnamed`. On LG's webOS TVs, it also reads the codename from `/etc/starfish-release`, because their `os-release` file has none. On macOS and Windows, it uses their own {mod}`platform` primitives.
+The `platform_info` module gathers the version and codename details behind {meth}`~Platform.info`. It reads `/etc/os-release` on Linux, and on any other system that ships the file, like FreeBSD or HardenedBSD. If it cannot read that file, it reads `/usr/lib/os-release`, and if it cannot read either file, it asks `systemd-hostnamed`. On LG's webOS TVs, it also reads the codename from `/etc/starfish-release`, because their `os-release` file has none. On macOS and Windows, it uses their own {mod}`platform` primitives.
 
 ```{eval-rst}
 .. automodule:: extra_platforms.platform_info

@@ -98,9 +98,7 @@ from extra_platforms import (
     machine_architecture,
     shell_from_path,
 )
-from extra_platforms import (
-    detection as detection_module,
-)
+from extra_platforms import detection as detection_module
 from extra_platforms.pytest import skip_windows, unless_macos
 
 

@@ -14,12 +14,14 @@
 """Platform-specific information gathering.
 
 This module provides utilities to fetch detailed version and codename information
-for all platforms: Linux distributions (via `/etc/os-release`), webOS TV (via
-`/etc/starfish-release` too), macOS and Windows.
+for all platforms. It reads the `os-release` file of any system that ships one,
+like a Linux distribution, FreeBSD or HardenedBSD. On webOS TV, it also reads
+`/etc/starfish-release`. It covers macOS and Windows too.
 
-Linux reads `/etc/os-release`, then `/usr/lib/os-release`. When neither file is
-readable, `_hostnamectl_os_release()` asks `systemd-hostnamed` for the same
-identity over D-Bus and rebuilds the os-release fields from its answer.
+The `os-release` reader tries `/etc/os-release`, then `/usr/lib/os-release`, on
+every system. When neither file is readable, `_hostnamectl_os_release()` asks
+`systemd-hostnamed` for the same identity over D-Bus and rebuilds the os-release
+fields from its answer.
 
 ```{seealso}
 The [`os-release` specification](https://www.freedesktop.org/software/systemd/man/latest/os-release.html)

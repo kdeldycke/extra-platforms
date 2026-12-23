@@ -694,8 +694,9 @@ test-matrix.variations.os = [
   "windows-2022",
 ]
 # tests/test_sphinx_crossrefs.py runs sphinx-build over ./docs, which includes
-# AGENTS.md, and asserts on the result, and tests/test_trait.py checks the
-# rosters and mindmap in readme.md, so a change to any of them must trigger the
+# AGENTS.md, and asserts on the result. tests/test_trait.py checks the rosters
+# and mindmaps in readme.md, and tests/test_docs_examples.py runs the `pycon`
+# examples of readme.md and docs/. So a change to any of them must trigger the
 # test suite. The canonical `paths:` filter tests.yaml inherits lists only
 # source, tests and packaging files.
 workflow.extend-paths."tests.yaml" = [ "AGENTS.md", "docs/**", "readme.md" ]

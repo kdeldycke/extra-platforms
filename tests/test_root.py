@@ -67,39 +67,17 @@ from extra_platforms import (
     is_unknown_shell,
     shell_from_path,
 )
-from extra_platforms import (
-    _types as types_module,
-)
-from extra_platforms import (
-    agent_data as agent_data_module,
-)
-from extra_platforms import (
-    architecture_data as architecture_data_module,
-)
-from extra_platforms import (
-    ci_data as ci_data_module,
-)
-from extra_platforms import (
-    detection as detection_module,
-)
-from extra_platforms import (
-    group as group_module,
-)
-from extra_platforms import (
-    group_data as group_data_module,
-)
-from extra_platforms import (
-    platform_data as platform_data_module,
-)
-from extra_platforms import (
-    shell_data as shell_data_module,
-)
-from extra_platforms import (
-    terminal_data as terminal_data_module,
-)
-from extra_platforms import (
-    trait as trait_module,
-)
+from extra_platforms import _types as types_module
+from extra_platforms import agent_data as agent_data_module
+from extra_platforms import architecture_data as architecture_data_module
+from extra_platforms import ci_data as ci_data_module
+from extra_platforms import detection as detection_module
+from extra_platforms import group as group_module
+from extra_platforms import group_data as group_data_module
+from extra_platforms import platform_data as platform_data_module
+from extra_platforms import shell_data as shell_data_module
+from extra_platforms import terminal_data as terminal_data_module
+from extra_platforms import trait as trait_module
 from extra_platforms._deprecated import DEPRECATED_ALIASES, REMOVAL_VERSION
 from extra_platforms.detection import _CATEGORY_ENV_SIGNALS, _unrecognized_message
 from extra_platforms.pytest import skip_hermetic_build

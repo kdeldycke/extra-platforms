@@ -54,9 +54,7 @@ from extra_platforms import (
     Terminal,
     Trait,
 )
-from extra_platforms import (
-    group_data as group_data_module,
-)
+from extra_platforms import group_data as group_data_module
 
 
 def test_group_class_metadata():

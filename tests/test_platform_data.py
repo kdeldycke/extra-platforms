@@ -52,9 +52,7 @@ from extra_platforms import (
     is_linux,
     is_unknown_platform,
 )
-from extra_platforms import (
-    detection as detection_module,
-)
+from extra_platforms import detection as detection_module
 from extra_platforms.pytest import skip_hermetic_build
 
 

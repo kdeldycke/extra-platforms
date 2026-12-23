@@ -47,6 +47,7 @@ from extra_platforms import (
     CI,
     LINUX,
     LINUX_LIKE,
+    POP_OS,
     UNKNOWN,
     Agent,
     Architecture,
@@ -632,6 +633,20 @@ def test_doc_roster_repeats_icon_and_name(page):
             f"docs/{page} shows name {name!r} for {owner.id!r}, which declares "
             f"{owner.name!r}"
         )
+
+
+def test_trait_table_escapes_names_like_mdformat():
+    """The generated trait table writes a name the way `mdformat` does.
+
+    `mdformat` escapes the underscore of `Pop!_OS`: after a punctuation mark, it
+    can open emphasis. If the generator wrote it bare, the generator and the
+    formatter would rewrite the table at each run.
+    """
+    # The generator needs click-extra, a docs-group dependency.
+    pytest.importorskip("click_extra")
+    from extra_platforms._docs import generate_trait_table
+
+    assert "Pop!\\_OS" in generate_trait_table([POP_OS], include_hint=False)
 
 
 # Roster regions of the readme. The pages above expose Markdown tables, but these
