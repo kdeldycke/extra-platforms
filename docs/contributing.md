@@ -1,6 +1,6 @@
 # {octicon}`git-pull-request` Contribution guide
 
-Two more sets of rules come from [repomatic](https://repomatic.net), which manages this repository: its [dependency policy](https://repomatic.net/dependencies) for version specifiers and floor comments, and its [commit-message rules](https://repomatic.net/commit-messages).
+This page holds the commands and the rules for developing Extra Platforms. The rules are rendered from its [`AGENTS.md`](https://github.com/kdeldycke/extra-platforms/blob/main/AGENTS.md), at the end of this page. Two more sets of rules come from [repomatic](https://repomatic.net), which manages this repository: its [dependency policy](https://repomatic.net/dependencies) for version specifiers and floor comments, and its [commit-message rules](https://repomatic.net/commit-messages).
 
 To add a new Linux distribution, you can get inspiration from these pull requests:
 
@@ -34,20 +34,20 @@ $ uv run --frozen --group test -- pytest --numprocesses=auto
 
 ```shell-session
 $ uv sync --frozen --all-extras --all-groups
-$ uvx --exclude-newer '1 week' repomatic run ty
+$ uv run --frozen --with repomatic -- repomatic run ty
 ```
 
-Pass no file list. The tool runner resolves ty's targets from the repository's Python file inventory, which covers `extra_platforms`, `tests` and `docs`. The Lint workflow also runs `repomatic run ty` with no file list, so naming a single package here would type-check less than CI does. ty reads the types of each dependency from the project virtualenv, so sync every group first, as the Lint workflow does: a missing group turns its imports into `import-not-found` errors. CI pins `repomatic` to the release that its `uses:` refs name.
+Pass no file list. The tool runner resolves ty's targets from the repository's Python file inventory, which covers `extra_platforms`, `tests` and `docs`. The Lint workflow also runs `repomatic run ty` with no file list, so naming a single package here would type-check less than CI does. ty reads the types of each dependency from the project virtualenv, so sync every group first, as the Lint workflow does: a missing group turns its imports into `import-not-found` errors. `uv run` resolves `repomatic` within the cooldown window of `[tool.uv] exclude-newer`, which `uvx` ignores. CI pins `repomatic` to the release that its `uses:` refs name.
 
 ### Build the documentation
 
 Build the documentation on Python 3.12 or newer, the floor the `docs` group sets:
 
 ```shell-session
-$ uv run --frozen --group docs -- sphinx-build -b html --fail-on-warning ./docs ./docs/_build
+$ uv run --frozen --group docs -- sphinx-build -b html --fail-on-warning ./docs "$(mktemp -d)"
 ```
 
-`--fail-on-warning` matches CI, where `[tool.repomatic] sphinx.fail-on-warning` fails the build on any warning.
+Build into a new directory each time, as above: the dead-link check of click-extra reads every HTML file of the output directory, so a page left from an earlier build fails `--fail-on-warning`. Sphinx names the directory on its last line. `--fail-on-warning` matches CI, where `[tool.repomatic] sphinx.fail-on-warning` fails the build on any warning.
 
 ## `AGENTS.md` file
 

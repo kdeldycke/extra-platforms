@@ -32,7 +32,7 @@ agents
 ```
 
 ```{toctree}
-:caption: Traits and groups
+:caption: Data model
 :maxdepth: 2
 :hidden:
 trait
@@ -55,6 +55,8 @@ sphinx
 :maxdepth: 2
 :hidden:
 contributing
+Commit messages <https://repomatic.net/commit-messages>
+Dependency policy <https://repomatic.net/dependencies>
 packaging
 code-of-conduct
 ```

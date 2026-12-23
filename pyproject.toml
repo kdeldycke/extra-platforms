@@ -372,6 +372,8 @@ docs = [
 
 [tool.uv]
 required-version = ">=0.12.22"
+# Sphinx 9.1, the floor of the docs group, requires Python 3.12: on Python 3.11
+# the group does not resolve.
 dependency-groups.docs = { requires-python = ">= 3.12" }
 # Cooldown period: 7-day buffer before using newly released packages.
 # Relative dates are fine here because the Renovate lock-maintenance job
