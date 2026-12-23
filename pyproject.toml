@@ -598,7 +598,7 @@ replace = "date-released: {utcnow:%Y-%m-%d}"
 
 [tool.lychee]
 exclude = [
-  # GitHub issue comment fragments are dynamically loaded and cannot be verified.
+  # GitHub issue comment fragments are dynamically loaded and can't be verified.
   "^https://github.com/.+/issues/[0-9]+#issuecomment-.*$",
   # Evergreen release links (`releases/latest/download/`), which redirect to the
   # asset of the newest release. A link to the asset of one tag stays checked.
@@ -616,15 +616,20 @@ exclude = [
   # bare `x\.com` also swallows every domain ending in it, like cloudlinux.com,
   # which is then silently never checked.
   "^https://(www\\.)?x\\.com(/.*)?$",
-  # VirusTotal analysis pages are a JS app that rate-limits bots.
+  # VirusTotal analysis pages are a JS app that rate-limits bots, and the
+  # binaries page links one per released binary.
   "^https://www\\.virustotal\\.com/gui/.*$",
-  # Bitdefender returns 403 to bots.
+  # Bitdefender returns 403 to bots. The `av-false-positive` skill links its
+  # submission portal from any repository shipping compiled binaries.
   "bitdefender\\.com",
   # Medium returns 403 to anonymous crawlers but serves the full article to a
   # browser, so a link to it stays unarchived for readers. Anchored, like
   # `x\.com` above: a bare `medium\.com` also swallows every Wayback snapshot
   # of a Medium article, which then stops being checked.
   "^https://(www\\.)?medium\\.com(/.*)?$",
+  # Medium also hosts the blogs of authors and publications on its subdomains,
+  # which answer a link checker with the same 403.
+  "^https://[a-z0-9-]+\\.medium\\.com(/.*)?$",
   # npmjs.com returns 403 to bots.
   "^https://www\\.npmjs\\.com/package/.*$",
   # crates.io answers 404 to a request that does not accept `text/html`.
@@ -643,6 +648,10 @@ exclude = [
 # 1.0.1 was frozen but never published to PyPI (the changelog marks it "not
 # available"), so lint-changelog skips it instead of warning it is missing.
 abandoned-versions = [ "1.0.1" ]
+# With this entry, the sync-repomatic job keeps `[tool.lychee]` in sync with the
+# bundled template. Without it, repomatic syncs that section only on awesome-list
+# repositories.
+include = [ "lychee" ]
 # Bundled template entries the seeded tool configs leave out on purpose.
 # lint-repo prints each reason in place of a missing-entry warning.
 lint-repo.declined.pytest.addopts."--cov-report=term" = """\
@@ -657,10 +666,6 @@ lint-repo.declined.pytest.addopts."--dist=loadgroup" = """\
   """
 lint-repo.declined.pytest.markers."once: Tests that only need to run once, not across the full CI matrix." = """\
   No test here is matrix-insensitive yet: nearly every test checks platform-specific behavior on each cell.\
-  """
-lint-repo.declined.ruff.lint.extend-select.PLC0415 = """\
-  Function-level imports are deliberate here: they break the import cycle around the data registries and keep rare \
-  modules off the import path of the package. See Imports in AGENTS.md.\
   """
 # Building the package with Nuitka is overkill.
 nuitka.enabled = false

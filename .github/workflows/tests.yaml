@@ -310,6 +310,7 @@ jobs:
       # job inherits `permissions: {}`, takes no secrets, and only runs the CLI
       # on a throwaway runner.
       UV_EXCLUDE_NEWER: P0D
+    cache-mode: none
     defaults:
       run:
         # Bash on every runner, Windows included: the steps use its syntax. Bash also stops a step at the first
