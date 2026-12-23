@@ -1,0 +1,230 @@
+# Commits that only reformat files. git blame skips each one, and credits its
+# lines to the commit before. The blame view of GitHub reads this file by
+# itself. For a local git blame, run once in each clone:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+#
+# repomatic sync-blame-ignore-revs appends the commit of each merged formatter
+# pull request. It never adds a SHA that this file mentions: to drop an entry
+# for good, comment it out instead of deleting it.
+
+# 2024-08-24 [autofix] Format Markdown (#35)
+e7c85a0387fbfcd50fd144f7cb2b0dd178231dc0
+
+# 2024-10-07 [autofix] Format Python (#82)
+7ce8148c44ddc2df8a8e6afaa1f843ec49f1a955
+
+# 2024-11-10 [autofix] Format Python (#113)
+cb68da441a9d281b8b0af9795b935055395a5c66
+
+# 2024-12-02 [autofix] Format Markdown (#135)
+8dad856b0d9a1184f57e995ae59c415661d6862c
+
+# 2024-12-02 [autofix] Format Python (#139)
+3114aa0892b09feb290e58c6c789046eddfd05e1
+
+# 2024-12-05 [autofix] Format Markdown (#152)
+26536b5200de80330ed0f5cf67710164f7bb4736
+
+# 2024-12-26 [autofix] Format Python (#161)
+a921be34de29118a3995ede240e4ff8738001516
+
+# 2024-12-27 [autofix] Format Markdown (#170)
+825d4baf877d1c46aac91bcb6dcec5da9119a7cb
+
+# 2025-05-16 [autofix] Format Markdown (#241)
+c92e94a377456268f76f81fcf82e89ef68d43e39
+
+# 2025-10-21 [autofix] Format Python (#318)
+af5bc536db7c39a2aab4201de822f165a6935832
+
+# 2025-11-02 [autofix] Format Markdown (#332)
+f09ac981cb8749ac02e51d09a9473bfea75f26eb
+
+# 2025-12-17 [autofix] Format Python (#382)
+78633488a26ed55e3848bd5c3929c02376e750d9
+
+# 2025-12-19 [autofix] Format Markdown (#383)
+e8e16eee8fd654c34d5eed6dc212716b2bf57728
+
+# 2025-12-31 [autofix] Format Markdown (#388)
+a42c7fb98f797570d6978b02393b76eae047f1c8
+
+# 2025-12-31 [autofix] Format Python (#393)
+6ed5d5e64c509fe1764aed930091953500771c2f
+
+# 2026-01-02 [autofix] Format Python (#399)
+dd753bd2a9eef4def866f373fc8ac32329e89ea5
+
+# 2026-01-11 [autofix] Format Markdown (#401)
+182902b5a2ed2861d0ab3613776180fc6e0e8b03
+
+# 2026-01-17 [autofix] Format Markdown (#410)
+f73e7b116cd6701d97afd571e5c2c0b58f11ffa6
+
+# 2026-01-17 [autofix] Format Python (#402)
+c790a8e2ee064cb92158999208004d7923290fea
+
+# 2026-01-17 [autofix] Format Python (#423)
+81d6842787910455f0f25a49dd071f37b504c01a
+
+# 2026-01-19 [autofix] Format Python (#430)
+b70eafa5f9e49b55337eb19fc7fc27b78b2986d8
+
+# 2026-02-01 [autofix] Format `pyproject.toml` (#437)
+7b724b44fb87ae828749898b768d9126451e0a9b
+
+# 2026-02-01 [autofix] Format `pyproject.toml` (#439)
+db46885a4dd9fb8a0932c9d30bab1bcee2de1114
+
+# 2026-02-02 [autofix] Format `pyproject.toml` (#440)
+c27274ec7f9ccdc323b6cfa7fa6007b3b25a0e54
+
+# 2026-02-02 [autofix] Format Markdown (#428)
+8d6001e7e6f05a23ea1d3c00685e34da494c681f
+
+# 2026-02-11 [autofix] Format `pyproject.toml` (#451)
+5a5a00a6fd1a334795acb97d7229d9b8b6dda707
+
+# 2026-02-15 Format Python (#433)
+ae8b4fe41013db8e4137ba255005a96001e376d6
+
+# 2026-02-15 Format `pyproject.toml` (#460)
+73091125e8c3eb4545deeb0bdb09790f86f4d43c
+
+# 2026-02-16 Format Python (#466)
+70f03406f1f546a9cdc6041136bf2284a6bf63d8
+
+# 2026-02-16 Format Python (#467)
+e665ea09d368b940260808b17eeb904937a1da71
+
+# 2026-02-27 Format `pyproject.toml` (#484)
+4fae2b91efdf041c1d7a34c47c409eb8d3845da0
+
+# 2026-02-27 Format Python (#483)
+58dfe61c93406e3d14327b79db3e5914581f02ca
+
+# 2026-03-06 Format `pyproject.toml` (#500)
+f806a4ebb543c692c30976e39953c4a790ce076d
+
+# 2026-03-08 Format Python (#501)
+94d72c9f93f2e499976ee481522a14c37e3bd3b0
+
+# 2026-03-09 Format `pyproject.toml` (#504)
+966f87575f78bff0b7eba05d06f76a5f0c7428d8
+
+# 2026-03-09 Format Python (#506)
+5ba8e8d3df42a93800c1c03e1e70ba45b6c5e67b
+
+# 2026-03-30 Format Python (#513)
+92ac82509fe79d1350406addc8fcfc0c92663c96
+
+# 2026-03-30 Format Python (#530)
+1519b086c6267d114c992550b3db997864d91d62
+
+# 2026-04-01 Format Markdown (#450)
+16cda1542006173d412da68b4db53202467aefb5
+
+# 2026-04-02 Format Python (#535)
+891fb0e3aed4d75ac7342220e2cc702b76d81036
+
+# 2026-04-13 Format `pyproject.toml` (#542)
+ca412ad13e20f6b2515da64f0de6dd280ebaf0ae
+
+# 2026-04-20 Format Python (#547)
+e52fcdf595e1d1583bb52429692bac3aa6a24309
+
+# 2026-04-20 Format `pyproject.toml` (#548)
+4035f26135e55846684b7797b09dd1485082f9ac
+
+# 2026-04-21 Format Python (#551)
+e1613552dd493acca4e607f37c192d6ee53601e6
+
+# 2026-04-21 Format Python (#553)
+fc4ecf4d89e47970b88731239e8f0c0c9285f0c5
+
+# 2026-04-24 Format Markdown (#558)
+8ea51d22ec6fc60b9b5f9fee12b717c12918220a
+
+# 2026-04-24 Format Python (#562)
+49c3d756c990e472531339674404d8aefb452276
+
+# 2026-04-24 Format Markdown (#563)
+df0e149d28257a7ef6278828bddb0ecdadaf07c0
+
+# 2026-04-24 Format Python (#564)
+9da7ca1ec6e3e866d92f69b82789c38021d5f5c9
+
+# 2026-04-24 Format Markdown (#566)
+dbb6e0ce39845b3deff230970f2aeeb47d14512a
+
+# 2026-06-18 Format `pyproject.toml` (#591)
+65b7a751fb090403ab3926fd994af073955a86c5
+
+# 2026-07-07 Format `pyproject.toml` (#602)
+a2e8624d8f657401340bef956f747143cadb1b8c
+
+# 2026-07-08 Format `pyproject.toml` (#603)
+a93bff2e104781152f1566f34ff3475a9c55ce37
+
+# 2026-07-26 Format `pyproject.toml` (#633)
+1a789632c4b413121339f7af62241d05211576f6
+
+# 2026-08-01 Format Python (#649)
+532266b5ece027c6a5f35585c8ae794df8fc52c7
+
+# 2026-08-01 Format `pyproject.toml` (#648)
+5c8f06568a3cc0207775eb054c9c4933dc42fc93
+
+# 2026-08-01 Format Markdown (#646)
+40b8feaf1b2d80d78cb18afc94c8b17ab884eadd
+
+# 2026-09-19 Format `pyproject.toml` (#692)
+c1f2d9b549a2163549abbae9c9e10ae4ae27261c
+
+# 2026-09-19 Format Python (#693)
+368d1da232d6cbeef8a08008a7f135150525abd4
+
+# 2026-10-25 Format Python (#727)
+54840b74d741c96b09c4972351bd84fe4ec399bc
+
+# 2026-10-29 Format Markdown (#734)
+03be1e562f27d9a0223c2cd3e44e5544f63cdf4e
+
+# 2026-11-10 Format Python (#751)
+6d3019fa4f78ff8aff9e27ad4b3f9db3186776d3
+
+# 2026-12-21 Format Python (#794)
+39fe8dabaed465cab1b4e8266ba8ed034050c329
+
+# 2022-12-27 Format Python.
+99df91a18ae7aec2903130f91fd92be7838d94b2
+
+# 2022-12-28 [autofix] Format Python
+243e00af5fde5dea8d3675046a70140ad544b53a
+
+# 2023-04-22 [autofix] Format Python
+e329ab52b67c3fc73e51a748316825504a2ac03c
+
+# 2023-06-04 Lint
+187bc7576b4c7220a119b01aa8d88c98e0b42cbb
+
+# 2024-11-10 Style
+77a0a302da0dd7682a46bbbd3c05cb790c740fba
+
+# 2025-10-21 Layout
+1d2d526f66ed50bc6a5afa6d01fc1f686415b6ee
+
+# 2026-02-15 Update `.gitignore`
+aac6797aeed9942bbb4e9a9f184b73ffaeaabee7
+
+# 2026-03-08 Sync `renovate.json5`
+cc8b4bb6fb3f960f6cf1fdb3489af83926196d24
+
+# 2026-03-10 Sync `renovate.json5`
+34efd7e8f77fe396f1609ad1d4ed73c3c1b3a904
+
+# 2026-04-01 Lint
+8a6cbfc06acde82815f8778e786ed6431126d9f3
+
+# 2026-08-28 Format `pyproject.toml` (#668)
+5e2c4a84653134b5da2f14df0333ca5a32ab22de
