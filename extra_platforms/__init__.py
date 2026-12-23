@@ -527,7 +527,7 @@ from .trait import (
     Trait,
 )
 
-__version__ = "15.2.0"
+__version__ = "15.2.1.dev0"
 
 
 __all__ = (
