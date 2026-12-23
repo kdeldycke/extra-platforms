@@ -1,5 +1,10 @@
 # Changelog
 
+## [`15.2.1.dev0` (unreleased)](https://github.com/kdeldycke/extra-platforms/compare/v15.2.0...main)
+
+> [!WARNING]
+> This version is **not released yet** and is under active development.
+
 ## [`15.2.0` (2026-12-23)](https://github.com/kdeldycke/extra-platforms/compare/v15.1.0...v15.2.0)
 
 - Add Linux distribution platforms `ALPAQUITA`, `AOSC`, `AZURELINUX`, `BAZZITE`, `BLUEFIN`, `ELEMENTARY`, `GARUDA`, `INSTANTOS`, `KDE_NEON`, `OPENCLOUDOS`, `OPENEULER`, `PALDO`, `POP_OS`, `UOS` and `ZORIN`, each detected by its `os-release` ID.
