@@ -66,6 +66,10 @@ $ uv run --frozen --group docs -- sphinx-build -b html --fail-on-warning ./docs 
 
 Build into a new directory each time, as above: the dead-link check of click-extra reads every HTML file of the output directory, so a page left from an earlier build fails `--fail-on-warning`. Sphinx names the directory on its last line. `--fail-on-warning` matches CI, where `[tool.repomatic] sphinx.fail-on-warning` fails the build on any warning.
 
+```{todo}
+Replace the `prune_build_artifacts()` hook of `docs/conf.py` with the one that click-extra [`10.6.0`](https://github.com/kdeldycke/click-extra/releases/tag/v10.6.0) ships, once `uv.lock` holds that release. Delete `prune_build_artifacts()` and `setup()`, set `click_extra_prune_build_artifacts = True`, and delete the imports that only they use. Then raise the `click-extra[sphinx]` floor of the `docs` group to `>=10.6`.
+```
+
 ## `AGENTS.md` file
 
 ```{include} ../AGENTS.md
