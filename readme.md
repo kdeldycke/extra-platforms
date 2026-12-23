@@ -23,7 +23,7 @@ Quickly inspect your current environment without installing anything, thanks to 
 
 ```shell-session
 $ uvx extra-platforms
-extra-platforms 15.1.0
+extra-platforms 15.2.0
 
 ── Architecture ── 📱 ARM64 (AArch64) ──[AARCH64]───────────
             id: aarch64
@@ -70,7 +70,7 @@ $ uvx --with extra-platforms python
 ```pycon
 >>> import extra_platforms
 >>> extra_platforms.__version__
-'15.1.0'
+'15.2.0'
 ```
 
 ## Examples
