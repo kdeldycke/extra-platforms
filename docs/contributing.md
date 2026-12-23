@@ -2,10 +2,27 @@
 
 This page holds the commands and the rules for developing Extra Platforms. The rules are rendered from its [`AGENTS.md`](https://github.com/kdeldycke/extra-platforms/blob/main/AGENTS.md), at the end of this page. Two more sets of rules come from [repomatic](https://repomatic.net), which manages this repository: its [dependency policy](https://repomatic.net/dependencies) for version specifiers and floor comments, and its [commit-message rules](https://repomatic.net/commit-messages).
 
-To add a new Linux distribution, you can get inspiration from these pull requests:
+## Add a platform
 
-- [#156](https://github.com/kdeldycke/extra-platforms/pull/156)
-- [#94](https://github.com/kdeldycke/extra-platforms/pull/94)
+A new platform touches the same files each time. Commit [`dd5f8c5`](https://github.com/kdeldycke/extra-platforms/commit/dd5f8c58d976a7135f92fd9e77b3f88d73f8b673), which added AOSC OS, is the model. Keep each entry in the alphabetical order of the platform's ID:
+
+- `extra_platforms/platform_data.py`: the `Platform` instance.
+- `extra_platforms/detection.py`: the `is_<id>()` detection function.
+- `extra_platforms/group_data.py`: the platform in `ALL_PLATFORMS` and in its family group, like `LINUX` or `BSD`.
+- `extra_platforms/__init__.py`: the import and the `__all__` entry of the platform and of its detection function.
+- `extra_platforms/pytest.py`: the type annotations of the `skip_<id>` and `unless_<id>` decorators.
+- `tests/test_detection.py`: a test that fakes the host and checks what `current_platform()` returns.
+- `readme.md`: the `pycon` examples that list the platforms.
+- `pyproject.toml`: a keyword.
+- `changelog.md`: one entry.
+
+The tables and diagrams of `docs/` and the mindmaps of the readme are generated blocks: never edit them by hand. Regenerate them with:
+
+```shell-session
+$ uv run --frozen --group docs -- click-extra refresh-directives docs/ readme.md
+```
+
+The `update-docs` job of the autofix workflow runs the same refresh in CI. The test suite fails when a readme example or mindmap misses the new platform.
 
 ## Development commands
 
